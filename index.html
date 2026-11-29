@@ -384,6 +384,16 @@ header.top nav a.lb-streak { font-weight: 700; color: #ffb38a; }
 .dc-day.on { background: #e8642c; border-color: #e8642c; } .dc-day.on i { color: #fff; } .dc-day.today { outline: 2px solid var(--accent); outline-offset: 1px; }
 .dc-rule { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 @media (max-width: 760px) { .daily-card { grid-template-columns: 1fr; padding: 18px; } }
+/* Udemy certificate courses */
+.home-udemy { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin-bottom: 20px; }
+.hu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.hu-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); text-decoration: none; }
+a.hu-card:hover { border-color: var(--accent); }
+.hu-card b { font: 700 16px/1.25 "Space Grotesk", sans-serif; }
+.hu-card .hp-meta { margin-top: auto; }
+.hu-card.soon { opacity: .7; }
+.hu-soon-h { margin: 18px 0 10px; font: 500 12px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--label); }
+@media (max-width: 520px) { .home-udemy { padding: 18px; } }
 /* Study plans */
 .home-plans { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin-bottom: 20px; }
 .hp-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; } .hp-head .spacer { flex: 1; }
@@ -731,6 +741,30 @@ header.top nav a.lb-streak { font-weight: 700; color: #ffb38a; }
 
 <div class="wrap">
   <section class="daily-card" id="daily-card" aria-label="Daily challenge" hidden></section>
+  <section class="home-udemy" id="home-udemy" aria-labelledby="hu-title">
+    <div class="hp-head">
+      <div><span class="kicker">// certificate courses</span><h3 id="hu-title">Need a certificate? Take the course on Udemy</h3></div>
+    </div>
+    <p class="hp-sub">The labs stay free. If you want a certificate of completion, Q&amp;A with Vikas and lifetime access to the structured course, enrol in the full course on Udemy.</p>
+    <div class="hu-grid">
+      <a class="hu-card" href="https://www.udemy.com/course/digital-design-with-verilog/?referralCode=9AC67755088686252F3F" target="_blank" rel="noopener"><b>Digital Design with Verilog</b><span class="hp-meta">ZERO TO HERO · UDEMY ↗</span></a>
+      <a class="hu-card" href="https://www.udemy.com/course/vlsi-design-flow/?referralCode=23B2C5528055D8A580F3" target="_blank" rel="noopener"><b>VLSI Design Flow</b><span class="hp-meta">ZERO TO HERO · UDEMY ↗</span></a>
+      <a class="hu-card" href="https://www.udemy.com/course/sta-and-timing-constraints/?referralCode=2818D6C8866B5E2349A0" target="_blank" rel="noopener"><b>STA Basic and Advanced</b><span class="hp-meta">ZERO TO HERO · UDEMY ↗</span></a>
+      <a class="hu-card" href="https://www.udemy.com/course/comprehensive-timing-constraints-sdc/?referralCode=4AAB7E082C7262E0BBE9" target="_blank" rel="noopener"><b>Timing Constraints (SDC)</b><span class="hp-meta">ZERO TO HERO · UDEMY ↗</span></a>
+      <a class="hu-card" href="https://www.udemy.com/course/clock-domain-crossing-design-verification-cdc/?referralCode=C9C4745D42FFB82266A5" target="_blank" rel="noopener"><b>CDC Design and Verification</b><span class="hp-meta">ZERO TO HERO · UDEMY ↗</span></a>
+    </div>
+    <p class="hu-soon-h">Coming soon</p>
+    <div class="hu-grid">
+      <div class="hu-card soon"><b>Digital Logic Design</b><span class="hp-meta">COMING SOON</span></div>
+      <div class="hu-card soon"><b>Complete VHDL</b><span class="hp-meta">COMING SOON</span></div>
+      <div class="hu-card soon"><b>SystemVerilog for Design</b><span class="hp-meta">COMING SOON</span></div>
+      <div class="hu-card soon"><b>SVA and Coverage</b><span class="hp-meta">COMING SOON</span></div>
+      <div class="hu-card soon"><b>Logic Synthesis</b><span class="hp-meta">COMING SOON</span></div>
+      <div class="hu-card soon"><b>Physical Design</b><span class="hp-meta">COMING SOON</span></div>
+      <div class="hu-card soon"><b>Low-Power Design with UPF</b><span class="hp-meta">COMING SOON</span></div>
+      <div class="hu-card soon"><b>SoC Architecture and AXI</b><span class="hp-meta">COMING SOON</span></div>
+    </div>
+  </section>
   <section class="home-plans" id="home-plans" aria-labelledby="hp-title" hidden>
     <div class="hp-head">
       <div><span class="kicker">// study plans</span><h3 id="hp-title">Pick a study plan</h3></div>
