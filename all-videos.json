@@ -1,6 +1,22 @@
 {
-"updated": "2026-11-29T03:50:08+00:00",
+"updated": "2026-11-29T13:36:28+00:00",
 "videos": [
+{
+"id": "1Jm3gaPzUE4",
+"title": "Die size, utilization and aspect ratio | Physical Design Lab Walkthrough"
+},
+{
+"id": "H4Rb8AHB3QA",
+"title": "Synthesis of a counter | Synthesis Lab Walkthrough"
+},
+{
+"id": "mJm7jztQ0gs",
+"title": "Random numbers in Verilog: even, odd, one-hot | Verification Lab Walkthrough"
+},
+{
+"id": "KbmqSnfDCnk",
+"title": "Loadable counter | SystemVerilog Lab Walkthrough"
+},
 {
 "id": "Jw2Ro7CNuy4",
 "title": "Universal gates: NOR only | Digital Logic Lab Walkthrough"
