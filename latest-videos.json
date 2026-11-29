@@ -1,7 +1,12 @@
 {
- "updated": "2026-11-28T17:00:03+00:00",
- "video_count": 593,
+ "updated": "2026-11-29T03:50:04+00:00",
+ "video_count": 594,
  "videos": [
+  {
+   "id": "Jw2Ro7CNuy4",
+   "title": "Universal gates: NOR only | Digital Logic Lab Walkthrough",
+   "published": "2026-11-29T03:30:17+00:00"
+  },
   {
    "id": "ETr9cyzBmAE",
    "title": "Sampling: why assertions see the old value | SVA Lab Walkthrough",
@@ -11,11 +16,6 @@
    "id": "nx8-LUhilVk",
    "title": "False & multicycle paths | STA Lab Walkthrough",
    "published": "2026-11-28T10:30:18+00:00"
-  },
-  {
-   "id": "0GqPmv1K9bI",
-   "title": "Pulse synchronizer | CDC Lab Walkthrough",
-   "published": "2026-11-28T07:30:04+00:00"
   }
  ]
 }

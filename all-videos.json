@@ -1,6 +1,10 @@
 {
-"updated": "2026-11-28T17:00:08+00:00",
+"updated": "2026-11-29T03:50:08+00:00",
 "videos": [
+{
+"id": "Jw2Ro7CNuy4",
+"title": "Universal gates: NOR only | Digital Logic Lab Walkthrough"
+},
 {
 "id": "ETr9cyzBmAE",
 "title": "Sampling: why assertions see the old value | SVA Lab Walkthrough"
