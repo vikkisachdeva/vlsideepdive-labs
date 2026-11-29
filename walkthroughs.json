@@ -850,5 +850,65 @@
   "t": "4-bit comparator with cascade (7485)",
   "m": 1,
   "from": "2026-12-21T09:00+05:30"
+ },
+ "dv-15": {
+  "id": "kwgNkOdNBs0",
+  "t": "Inline constraints, modes, pre/post_randomize and soft",
+  "m": 1,
+  "from": "2026-12-21T11:00+05:30"
+ },
+ "pd-r1": {
+  "id": "F-1_-eTCsHI",
+  "t": "Global routing and congestion",
+  "m": 1,
+  "from": "2026-12-21T13:00+05:30"
+ },
+ "p2-bshift8": {
+  "id": "WCPY_R7NwR0",
+  "t": "8-bit barrel shifter",
+  "m": 1,
+  "from": "2026-12-21T16:00+05:30"
+ },
+ "vh-p2-bshift8": {
+  "id": "WOFWf-UtdKU",
+  "t": "8-bit barrel shifter",
+  "m": 1,
+  "from": "2026-12-21T19:00+05:30"
+ },
+ "ws-lab8": {
+  "id": "jFJ7uZoLw-w",
+  "t": "Hold slack computation",
+  "m": 1,
+  "from": "2026-12-22T09:00+05:30"
+ },
+ "sva-s6": {
+  "id": "hEQ0UANqkso",
+  "t": "and, or, first_match",
+  "m": 1,
+  "from": "2026-12-22T11:00+05:30"
+ },
+ "l14-dec38": {
+  "id": "HI4l0WRduKE",
+  "t": "3-to-8 decoder with enables (74138)",
+  "m": 1,
+  "from": "2026-12-22T13:00+05:30"
+ },
+ "dv-16": {
+  "id": "v5_MdYnYFWk",
+  "t": "Packages and system tasks: counting up or down (week 9 exercise)",
+  "m": 1,
+  "from": "2026-12-22T16:00+05:30"
+ },
+ "pd-r2": {
+  "id": "rXgwO6g29G8",
+  "t": "Detailed routing",
+  "m": 1,
+  "from": "2026-12-22T19:00+05:30"
+ },
+ "p2-alu": {
+  "id": "8axdT-qGCwQ",
+  "t": "ALU",
+  "m": 1,
+  "from": "2026-12-23T09:00+05:30"
  }
 }
