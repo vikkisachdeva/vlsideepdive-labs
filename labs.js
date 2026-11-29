@@ -104,7 +104,7 @@ const HOME_CARDS = [
 })();
 
 // Accounts and leaderboards (/lb.js), on every page
-(function () { const s = document.createElement("script"); s.src = "/lb.js?v=bab1bd88b0"; s.defer = true; document.head.appendChild(s); })();
+(function () { const s = document.createElement("script"); s.src = "/lb.js?v=90099bc967"; s.defer = true; document.head.appendChild(s); })();
 
 // Tip box inside a lab: <div class="lab-tip" data-topics="STA,Constraints"></div>
 (function () {
@@ -205,6 +205,8 @@ window.vddVideo = (function () {
   const jget = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (_) { return {}; } };
   const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
   const badges = () => jget(BKEY);
+  // Short lab walkthrough videos never earn a badge; drop any earned before this rule.
+  (() => { const b = badges(); let ch = false; for (const k in b) if (/lab walkthrough/i.test((b[k] || {}).title || "")) { delete b[k]; ch = true; } if (ch) jset(BKEY, b); })();
   let apiP = null;
   function api() {
     if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
@@ -254,9 +256,9 @@ window.vddVideo = (function () {
       let timer = null, last = null, dirty = false;
       const rec = () => { const all = jget(VKEY); return all[v.id] || { d: 0, s: "" }; };
       let r = rec();
-      const save = () => { if (!dirty) return; const all = jget(VKEY); all[v.id] = r; jset(VKEY, all); dirty = false; label(statusEl, v.id); };
+      const save = () => { if (!dirty) return; const all = jget(VKEY); all[v.id] = r; jset(VKEY, all); dirty = false; if (!v.walk) label(statusEl, v.id); };
       const check = () => {
-        if (badges()[v.id] || !r.d) return;
+        if (v.walk || /lab walkthrough/i.test(v.title || "") || badges()[v.id] || !r.d) return;   // walkthroughs: no badge
         if (share(v.id, r) >= 1) { save(); const b = badges(); b[v.id] = { title: v.title || "vlsideepdive video", course: window.vddCourse(v.title).id, at: Date.now() }; jset(BKEY, b); label(statusEl, v.id); }
       };
       const tick = (p) => {
@@ -275,7 +277,7 @@ window.vddVideo = (function () {
           onReady: (e) => { try { e.target.getIframe().title = v.title || "YouTube video"; e.target.playVideo(); } catch (_) {} },
           onStateChange: (e) => {
             clearInterval(timer);
-            if (e.data === YT.PlayerState.PLAYING) { last = p.getCurrentTime(); timer = setInterval(() => { tick(p); if (!badges()[v.id]) label(statusEl, v.id, r); check(); if (dirty && Math.random() < 0.25) save(); }, 1000); }
+            if (e.data === YT.PlayerState.PLAYING) { last = p.getCurrentTime(); timer = setInterval(() => { tick(p); if (!v.walk && !badges()[v.id]) label(statusEl, v.id, r); check(); if (dirty && Math.random() < 0.25) save(); }, 1000); }
             else { tick(p); last = null; save(); check(); }
           },
         },

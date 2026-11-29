@@ -55,3 +55,6 @@ grant select on public.leaderboard, public.leaderboard_all to anon, authenticate
 
 -- Live counter for the home page: videos watched in full.
 insert into public.counters (name) values ('videos') on conflict (name) do nothing;
+
+-- Nov 29 2026: lab walkthrough videos no longer earn badges. Remove any that were earned before (run once).
+delete from public.badges where title ilike '%lab walkthrough%';
