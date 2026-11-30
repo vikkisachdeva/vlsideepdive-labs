@@ -1,6 +1,10 @@
 {
-"updated": "2026-11-29T13:36:28+00:00",
+"updated": "2026-11-30T03:34:18+00:00",
 "videos": [
+{
+"id": "LPjQWzkTeDM",
+"title": "Full adder: dataflow | Verilog Lab Walkthrough"
+},
 {
 "id": "1Jm3gaPzUE4",
 "title": "Die size, utilization and aspect ratio | Physical Design Lab Walkthrough"
