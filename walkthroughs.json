@@ -910,5 +910,65 @@
   "t": "ALU",
   "m": 1,
   "from": "2026-12-23T09:00+05:30"
+ },
+ "vh-p2-alu": {
+  "id": "Sv1recIHCVI",
+  "t": "ALU",
+  "m": 1,
+  "from": "2026-12-23T11:00+05:30"
+ },
+ "ws-lab10": {
+  "id": "D_QmPCexbv8",
+  "t": "Multiple modes",
+  "m": 1,
+  "from": "2026-12-23T13:00+05:30"
+ },
+ "sva-s7": {
+  "id": "DcqpFy8-Vlc",
+  "t": "Named sequences, arguments and .triggered",
+  "m": 1,
+  "from": "2026-12-23T16:00+05:30"
+ },
+ "l11-dec-fa": {
+  "id": "32pCj_ZwMyg",
+  "t": "Full adder from a decoder",
+  "m": 1,
+  "from": "2026-12-23T19:00+05:30"
+ },
+ "dv-17": {
+  "id": "ojGBFn1e-Es",
+  "t": "FIFO verification 1: test plan and directed tests",
+  "m": 1,
+  "from": "2026-12-24T09:00+05:30"
+ },
+ "pd-r3": {
+  "id": "ozuL9GaI1eo",
+  "t": "Fillers, antennas and extraction",
+  "m": 1,
+  "from": "2026-12-24T11:00+05:30"
+ },
+ "p3-dlatch": {
+  "id": "tnyODimAQQs",
+  "t": "D latch",
+  "m": 1,
+  "from": "2026-12-24T13:00+05:30"
+ },
+ "vh-p3-dlatch": {
+  "id": "mdXY1StNspw",
+  "t": "D latch",
+  "m": 1,
+  "from": "2026-12-24T16:00+05:30"
+ },
+ "ws-lab11": {
+  "id": "3TBdLyiM6D4",
+  "t": "Multiple corners and derates",
+  "m": 1,
+  "from": "2026-12-24T19:00+05:30"
+ },
+ "sva-p1": {
+  "id": "Or2eGISn7-g",
+  "t": "$stable, $changed: a valid/ready handshake",
+  "m": 1,
+  "from": "2026-12-25T09:00+05:30"
  }
 }
