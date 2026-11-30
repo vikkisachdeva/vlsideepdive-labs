@@ -1,21 +1,21 @@
 {
- "updated": "2026-11-30T03:34:13+00:00",
- "video_count": 599,
+ "updated": "2026-11-30T15:50:08+00:00",
+ "video_count": 604,
  "videos": [
   {
-   "id": "LPjQWzkTeDM",
-   "title": "Full adder: dataflow | Verilog Lab Walkthrough",
-   "published": "2026-11-30T03:30:26+00:00"
+   "id": "JE_wYFAAxrE",
+   "title": "Overlapping |-› and non-overlapping |=› implication | SVA Lab Walkthrough",
+   "published": "2026-11-30T13:30:38+00:00"
   },
   {
-   "id": "1Jm3gaPzUE4",
-   "title": "Die size, utilization and aspect ratio | Physical Design Lab Walkthrough",
-   "published": "2026-11-29T13:30:06+00:00"
+   "id": "l_RauKEvc0k",
+   "title": "Advanced STA Part 5 | No Paths Found, Async Clocks and I/O Debug Fixes",
+   "published": "2026-11-30T13:00:31+00:00"
   },
   {
-   "id": "H4Rb8AHB3QA",
-   "title": "Synthesis of a counter | Synthesis Lab Walkthrough",
-   "published": "2026-11-29T10:30:23+00:00"
+   "id": "tBjZrMeJOc8",
+   "title": "Clock latency, uncertainty & OCV | STA Lab Walkthrough",
+   "published": "2026-11-30T10:30:11+00:00"
   }
  ]
 }

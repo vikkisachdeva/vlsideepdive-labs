@@ -1,6 +1,26 @@
 {
-"updated": "2026-11-30T03:34:18+00:00",
+"updated": "2026-11-30T15:50:13+00:00",
 "videos": [
+{
+"id": "JE_wYFAAxrE",
+"title": "Overlapping |-› and non-overlapping |=› implication | SVA Lab Walkthrough"
+},
+{
+"id": "l_RauKEvc0k",
+"title": "Advanced STA Part 5 | No Paths Found, Async Clocks and I/O Debug Fixes"
+},
+{
+"id": "tBjZrMeJOc8",
+"title": "Clock latency, uncertainty & OCV | STA Lab Walkthrough"
+},
+{
+"id": "o17Qtqy5yCY",
+"title": "Bus with synchronized enable | CDC Lab Walkthrough"
+},
+{
+"id": "_il1EK1NtLY",
+"title": "Full adder: dataflow | VHDL Lab Walkthrough"
+},
 {
 "id": "LPjQWzkTeDM",
 "title": "Full adder: dataflow | Verilog Lab Walkthrough"
