@@ -24,7 +24,7 @@
     </div>
     <div class="stack">
       <div class="panel"><h2>Clock latency per flop</h2><p class="mute" style="margin:0 0 6px;font-size:14px">Each clock buffer adds 0.05 ns before that flop's clock pin.</p><div id="ffs"></div></div>
-      <div class="panel" id="ecoBox" hidden><h2>Logic fix</h2><p class="mute" style="margin:0 0 8px;font-size:14px">You get one logic fix in total: −0.08 ns on one path's long route (and −0.02 ns on its short one).</p><div class="row" id="ecos"></div></div>
+      <div class="panel" id="ecoBox" hidden><h2>Speed up one path</h2><p class="mute" style="margin:0 0 8px;font-size:14px">Clock buffers only move time between stages. To add time to the loop you must make a data path itself faster: here, upsizing the slowest gate on one path. It saves 0.08 ns on that path's long route (and 0.02 ns on its short route, which hurts its hold a little). You can do this on one path only.</p><div class="row" id="ecos"></div></div>
       <div class="msg" id="msg" role="status"></div>
       <div class="row"><button class="btn sm ghost" id="reset">Reset level</button></div>
     </div>
@@ -49,7 +49,7 @@ const LV = [
     T: 1.0, ffs: ['F1', 'F2'], paths: [{ a: 'F1', b: 'F2', max: 1.05, min: 0.30 }] },
   { t: 'Pay it forward', d: 'Three stages. Borrowing for F1 → F2 takes time from F2 → F3. Make all four checks pass.',
     T: 1.0, ffs: ['F1', 'F2', 'F3'], paths: [{ a: 'F1', b: 'F2', max: 1.05, min: 0.30 }, { a: 'F2', b: 'F3', max: 0.90, min: 0.12 }] },
-  { t: 'The loop', d: 'F3 feeds back to F1. Skew alone can\'t fix a loop that is short of time overall. Use one logic fix, then balance the clocks.',
+  { t: 'The loop', d: 'F3 feeds back to F1. Clock skew can\'t fix a loop that is short of time overall. First upsize the slowest gate on one path (the "Speed up one path" box), then balance the clocks.',
     T: 1.0, ffs: ['F1', 'F2', 'F3'], eco: true, paths: [{ a: 'F1', b: 'F2', max: 1.05, min: 0.30 }, { a: 'F2', b: 'F3', max: 0.90, min: 0.12 }, { a: 'F3', b: 'F1', max: 0.95, min: 0.20 }] }
 ];
 let L, S;
@@ -101,14 +101,14 @@ function render() {
   $('ffs').querySelectorAll('button').forEach(b => b.onclick = () => { S.lat[b.dataset.f] += +b.dataset.d; render(); });
   $('ecoBox').hidden = !L.eco;
   if (L.eco) {
-    $('ecos').innerHTML = L.paths.map((p, i) => `<button class="btn sm ${S.fix[i] ? '' : 'ghost'}" data-i="${i}" ${S.fix.some(Boolean) && !S.fix[i] ? 'disabled' : ''}>${S.fix[i] ? 'Undo fix ' : 'Fix '}${p.a} → ${p.b}</button>`).join('');
+    $('ecos').innerHTML = L.paths.map((p, i) => `<button class="btn sm ${S.fix[i] ? '' : 'ghost'}" data-i="${i}" ${S.fix.some(Boolean) && !S.fix[i] ? 'disabled' : ''}>${S.fix[i] ? 'Undo: ' : 'Upsize gate on '}${p.a} → ${p.b}</button>`).join('');
     $('ecos').querySelectorAll('button').forEach(b => b.onclick = () => { S.fix[+b.dataset.i] = !S.fix[+b.dataset.i]; render(); });
   }
   const ok = C.every(c => c.su >= 0 && c.ho >= 0);
   let tip = '';
   if (!ok && L.eco && !S.fix.some(Boolean)) {
     const total = L.paths.length * L.T - L.paths.reduce((a, p) => a + p.max + TSU, 0);
-    tip = ` Around the loop the skews cancel: total setup slack is ${fmt(total)} ns whatever you do with the clocks.`;
+    tip = ` Around the loop the skews cancel: total setup slack is ${fmt(total)} ns whatever you do with the clocks. Speed up one path first.`;
   }
   $('msg').className = 'msg ' + (ok ? 'ok' : 'bad');
   $('msg').textContent = ok ? 'Every setup and hold check passes. Level complete!' : `${C.filter(c => c.su < 0).length} setup and ${C.filter(c => c.ho < 0).length} hold check${C.filter(c => c.ho < 0).length === 1 ? '' : 's'} failing.` + tip;
