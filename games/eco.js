@@ -157,8 +157,8 @@ window.ECO = (function () {
     return { s: ss.length ? Math.min(...ss) : null, h: hh.length ? Math.min(...hh) : null, a: E.b.area, l: E.b.leak };
   }
   function effect(fn) {
-    const snap = JSON.stringify(st), m0 = metrics(evaluate());
-    fn(); const m1 = metrics(evaluate()); st = JSON.parse(snap);
+    const orig = st, m0 = metrics(evaluate());
+    st = JSON.parse(JSON.stringify(orig)); fn(); const m1 = metrics(evaluate()); st = orig;
     const sg = (v, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(d);
     const out = [];
     if (m0.s !== null && Math.min(m0.s, m1.s) < 0.5 && Math.abs(m1.s - m0.s) >= 0.005) out.push(`<b class="${m1.s > m0.s ? 'ok' : 'bad'}">setup ${sg(m1.s - m0.s)}</b>`);
