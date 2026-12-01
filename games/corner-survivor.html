@@ -7,7 +7,7 @@
 <meta name="description" content="Close timing in every PVT corner at once: setup at the slow corner, hold at the fast corner, one set of ECOs. A free STA game by vlsideepdive.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=71faa5e256">
 </head>
 <body>
 <div class="gk-band" id="gk-top"></div>
@@ -21,8 +21,8 @@
     <div><b>Shared cells are traps</b><p>Speeding up a cell that the short path also uses helps setup and breaks hold. Fix setup on cells only the long path uses.</p></div>
   </div>
 </div>
-<script src="kit.js"></script>
-<script src="eco.js"></script>
+<script src="kit.js?v=ecbe2ee452"></script>
+<script src="eco.js?v=1dd6bf5bba"></script>
 <script>
 {
 const ff = (base, tsu, th, x = {}) => Object.assign({ type: 'DFF', base, tsu, th, lock: true }, x);
