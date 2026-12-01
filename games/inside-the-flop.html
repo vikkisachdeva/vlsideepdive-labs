@@ -130,7 +130,7 @@ input:disabled{opacity:.35}
 const TSU=30,THO=10,CQ=100,CLK0=10,STEP=15;
 const $=id=>document.getElementById(id);
 const LV=[
- {t:'Find the window',d:'Clean-capture the new value with D arriving no more than 8 ps before the setup limit.',lock:['st','dd'],init:{st:1,dd:30,td:-80}},
+ {t:'Find the window',d:'The red box on the D pin row is the flop\'s setup/hold window. Drag the cyan D edge to the right, as close to the red box as you dare, then press Fire clock. You win when the flop captures 1 and D changed no more than 8 ps before the box. Too far right and you land in the window: metastable.',lock:['st','dd'],init:{st:1,dd:30,td:-80}},
  {t:'Make setup negative',d:'Add clock buffers inside the cell until setup is negative, then capture with D arriving after the clock pin edge.',lock:['dd'],init:{st:1,dd:30,td:-60}},
  {t:'The price',d:'Reach setup of −15 ps or less while keeping hold at 60 ps or less, then capture cleanly.',lock:[],init:{st:1,dd:30,td:-60}},
  {t:'Break physics?',d:'Try to make setup and hold both negative. Then answer: why can\'t you?',lock:[],init:{st:3,dd:30,td:-40},quiz:true},
@@ -155,7 +155,8 @@ function fire(){
  const r=td<=-c.su?'new':td>=c.ho?'old':'meta';
  S.last={td,r,at:performance.now()};
  const msg={new:`Captured the new value 1. D reached the latch ${(c.dC-TSU)-(td+c.dD)} ps before it had to.`,old:'Too late: D changed after the hold limit, so the flop kept the old value 0.',meta:`Metastable! D changed inside the ${c.su+c.ho} ps window; the latch could resolve either way.`}[r];
- $('res').textContent=msg;$('res').style.color=r==='new'?'var(--ok)':r==='meta'?'var(--win)':'#cfe3e6';
+ let m2=msg;if(S.lv===0){const mg=-c.su-td;if(r==='new'&&mg>8)m2=`Captured 1, but D changed ${mg} ps before the window. Drag it closer to the red box (8 ps or less) and fire again.`;if(r==='meta')m2='You landed inside the window: metastable. Move D a little to the left and fire again.';}
+ $('res').textContent=m2;$('res').style.color=r==='new'?'var(--ok)':r==='meta'?'var(--win)':'#cfe3e6';
  render();anim();
 }
 function win(){
