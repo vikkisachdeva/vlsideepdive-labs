@@ -27,6 +27,7 @@
   </div>
   <div id="l2" class="grid2" hidden>
     <div class="stack">
+      <div class="panel"><h2>The circuit</h2><div class="schw"><svg id="sch2" viewBox="0 0 660 240" style="min-width:560px" role="img" aria-label="Enable flop, enable logic gates, clock gate and the clock tree"></svg></div></div>
       <div class="panel"><h2>Clock gating setup check</h2><div id="bar2"></div><div class="tblw" style="margin-top:12px"><table class="t" id="math2"></table></div></div>
     </div>
     <div class="stack">
@@ -126,6 +127,52 @@ function calc2() {
   const arr = lff + cq + logic, req = T + licg - tcg;
   return { T, lff, cq, logic, licg, tcg, arr, req, su: Math.round((req - arr) * 100) / 100, copies: 1 + S.down };
 }
+
+function draw2(c) {
+  const ink = 'var(--text)', mute = 'var(--muted)';
+  const andG = (x, y, big, lab) => { const w = big ? 44 : 36, h = big ? 34 : 28; return `<path d="M${x} ${y - h / 2} H${x + w * .45} A${h / 2} ${h / 2} 0 0 1 ${x + w * .45} ${y + h / 2} H${x} Z" fill="#3d7bd9" stroke="${ink}" stroke-width="1.5"/>${lab}`; };
+  const orG = (x, y, big, lab) => { const w = big ? 46 : 38, h = big ? 34 : 28; return `<path d="M${x} ${y - h / 2} Q${x + w * .3} ${y} ${x} ${y + h / 2} Q${x + w * .7} ${y + h / 2} ${x + w} ${y} Q${x + w * .7} ${y - h / 2} ${x} ${y - h / 2} Z" fill="#3d7bd9" stroke="${ink}" stroke-width="1.5"/>${lab}`; };
+  const gates = [['AND2', andG], ['OR2', orG], ['AND3', andG]];
+  const yE = 70, nAfter = 3 - S.ret;
+  let g = '';
+  // gates moved before the flop (retimed)
+  let x = 14;
+  g += `<text x="${x}" y="${yE - 34}" fill="${mute}" font-size="12">inputs</text><path d="M${x} ${yE} H${x + 20}" stroke="${ink}" stroke-width="2"/>`;
+  x += 20;
+  for (let i = 0; i < S.ret; i++) { const [n, f] = gates[i]; g += f(x, yE, false, `<text x="${x + 18}" y="${yE - 22}" text-anchor="middle" fill="${ink}" font-size="12" font-weight="700">${n}</text><text x="${x + 18}" y="${yE + 30}" text-anchor="middle" fill="var(--ok)" font-size="12" font-weight="700">retimed</text>`); g += `<path d="M${x + 38} ${yE} H${x + 58}" stroke="${ink}" stroke-width="2"/>`; x += 58; }
+  // enable flop
+  g += `<rect x="${x}" y="${yE - 26}" width="48" height="52" rx="4" fill="#6d4ad6" stroke="${ink}" stroke-width="1.5"/><text x="${x + 24}" y="${yE + 4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">EN FF</text><path d="M${x} ${yE + 12} l9 6 l-9 6" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+  const ffClkX = x + 8; x += 48;
+  // enable logic after the flop
+  for (let i = S.ret; i < 3; i++) {
+    const [n, f] = gates[i], big = S.size && i === 2;
+    g += `<path d="M${x} ${yE} H${x + 22}" stroke="${ink}" stroke-width="2"/>`; x += 22;
+    g += f(x, yE, big, `<text x="${x + 20}" y="${yE - 22}" text-anchor="middle" fill="${ink}" font-size="12" font-weight="700">${n}${big ? ' X2' : ''}</text>`);
+    x += big ? 46 : 38;
+  }
+  const icgX = Math.max(x + 60, 400 + S.down * 30);
+  g += `<path d="M${x} ${yE} H${icgX}" stroke="${ink}" stroke-width="2"/><text x="${(x + icgX) / 2}" y="${yE - 8}" text-anchor="middle" fill="var(--dat)" font-size="12">EN ${c.arr.toFixed(2)} ns</text>`;
+  // ICG: latch + AND
+  const iy = 120;
+  g += `<rect x="${icgX}" y="${yE - 22}" width="86" height="${iy - yE + 62}" rx="10" fill="var(--panel)" stroke="${ink}" stroke-width="2"/>
+    <text x="${icgX + 43}" y="${yE - 28}" text-anchor="middle" fill="${ink}" font-size="12" font-weight="700">ICG${c.copies > 1 ? ' ×' + c.copies : ''}</text>
+    <rect x="${icgX + 10}" y="${yE - 12}" width="30" height="34" rx="3" fill="var(--soft)" stroke="${ink}"/><text x="${icgX + 25}" y="${yE + 9}" text-anchor="middle" font-size="12" fill="${ink}">latch</text>
+    <path d="M${icgX + 50} ${iy - 14} H${icgX + 62} A14 14 0 0 1 ${icgX + 62} ${iy + 14} H${icgX + 50} Z" fill="#3d7bd9" stroke="${ink}" stroke-width="1.5"/>
+    <path d="M${icgX + 40} ${yE + 4} H${icgX + 46} V${iy - 6} H${icgX + 50}" fill="none" stroke="${ink}" stroke-width="1.5"/>`;
+  // gated clock to the flops
+  const gx = icgX + 76;
+  g += `<path d="M${gx} ${iy} H${gx + 60}" stroke="var(--clk)" stroke-width="3"/><text x="${gx + 30}" y="${iy - 8}" text-anchor="middle" fill="var(--clk)" font-size="12">GCLK</text>`;
+  for (let k = 0; k < 3; k++) g += `<rect x="${gx + 64 + k * 6}" y="${iy - 22 + k * 6}" width="64" height="40" rx="6" fill="#6d4ad6" stroke="${ink}" stroke-width="1.5"/>`;
+  g += `<text x="${gx + 102}" y="${iy + 6}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">32 flops</text>`;
+  // clock tree
+  const yc = 210, nb = 2 + S.down;
+  g += `<circle cx="20" cy="${yc}" r="8" fill="var(--clk)"/><text x="34" y="${yc + 24}" fill="${mute}" font-size="12">clock root</text>`;
+  g += `<path d="M28 ${yc} H${icgX + 56} V${iy + 14}" fill="none" stroke="var(--clk)" stroke-width="3"/>`;
+  for (let j = 0; j < nb; j++) { const bx = 230 + j * Math.min(34, (icgX - 250) / nb); g += `<path d="M${bx} ${yc - 9} l16 9 l-16 9z" fill="var(--clk)"/>`; }
+  g += `<text x="${(230 + icgX) / 2}" y="${yc - 16}" text-anchor="middle" fill="var(--clk)" font-size="13">${nb} buffers to the ICG: ${c.licg.toFixed(2)} ns</text>`;
+  g += `<path d="M120 ${yc} V${yE + 40} H${ffClkX}  V${yE + 26}" fill="none" stroke="var(--clk)" stroke-width="2" stroke-dasharray="5 4"/><text x="${ffClkX + 12}" y="${yE + 58}" fill="var(--clk)" font-size="12">0.60 ns to the EN flop</text>`;
+  $('sch2').innerHTML = g;
+}
 function render2() {
   const c = calc2(), fmt = v => (v < -0.004 ? '−' : '') + Math.abs(v).toFixed(2);
   const span = Math.max(c.arr, c.req) * 1.08;
@@ -133,6 +180,7 @@ function render2() {
     <div class="track"><div class="segs" style="width:${c.arr / span * 100}%"><div class="seg wire" style="flex:${c.lff}"><span>clock to flop</span></div><div class="seg ff" style="flex:${c.cq}"><span>clk→Q</span></div><div class="seg" style="flex:${c.logic}"><span>enable logic</span></div></div>
     <div class="req" style="left:${c.req / span * 100}%"><i>required ${c.req.toFixed(2)}</i></div></div></div>`;
   $('math2').innerHTML = `<tr><th>Term</th><th class="r">ns</th></tr><tr><td>Next clock edge at the ICG (T + ICG latency ${c.licg.toFixed(2)})</td><td class="r num">${(c.T + c.licg).toFixed(2)}</td></tr><tr><td>Gating setup time of the ICG</td><td class="r num">−${c.tcg.toFixed(2)}</td></tr><tr><td>EN arrival (flop clock ${c.lff} + clk→Q ${c.cq} + logic ${c.logic.toFixed(2)})</td><td class="r num">−${c.arr.toFixed(2)}</td></tr><tr><td><b>Slack</b></td><td class="r num ${c.su < 0 ? 'bad' : 'ok'}"><b>${fmt(c.su)}</b></td></tr>`;
+  draw2(c);
   $('su2').textContent = fmt(c.su) + ' ns'; $('su2').className = c.su < 0 ? 'bad' : 'ok';
   $('cp2').textContent = `${c.copies} / ${L.copyMax}`; $('rt2').textContent = `${S.ret} / ${L.retMax}`;
   $('down').disabled = c.copies >= L.copyMax; $('upicg').disabled = !S.down; $('retime').disabled = S.ret >= L.retMax; $('size').disabled = S.size >= (L.sizeMax || 0);
