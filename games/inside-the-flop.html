@@ -94,8 +94,6 @@ input:disabled{opacity:.35}
       <div class="ctl" id="ctl">
         <label>Clock buffers inside the cell <output id="o-st"></output>
           <input type="range" id="st" min="0" max="8" step="1"><small>Each inverter pair delays the internal clock by 15 ps.</small></label>
-        <label>D arrives at the pin <output id="o-td"></output>
-          <input type="range" id="td" min="-150" max="150" step="1"><small>Relative to the clock pin edge at 0 ps. You can also drag the cyan edge on the scope.</small></label>
       </div>
       <div id="extra"></div>
     </section>
@@ -128,10 +126,10 @@ input:disabled{opacity:.35}
 const TSU=30,THO=10,CQ=100,CLK0=10,STEP=15;
 const $=id=>document.getElementById(id);
 const LV=[
- {t:'Make setup negative',d:'The D path inside the flop is fixed at 30 ps. Move the "Clock buffers inside the cell" slider right until the Setup readout under the scope goes negative (it turns green). Then drag the cyan D edge just past the 0 ps line, so D changes after the clock edge, and press Fire clock. The flop should still capture 1.',lock:['dd'],init:{st:1,dd:30,td:-60}},
- {t:'The price',d:'Push Setup to −25 ps or lower with the clock buffers, then capture a clean 1 with D arriving after the clock edge. Watch the Hold readout: it grows by exactly what Setup loses.',lock:[],init:{st:1,dd:30,td:-60}},
- {t:'Break physics?',d:'Try every clock buffer setting to make Setup and Hold both negative. You will find you can\'t. Then pick the right reason below.',lock:[],init:{st:3,dd:30,td:-40},quiz:true},
- {t:'Use it in STA',d:'The table below shows a long path that fails setup and a short path for hold. Add clock buffers until this flop\'s setup is negative enough for the long path, then press Add hold buffer until hold slack is positive too. Both slacks must be 0 or more.',lock:[],init:{st:1,dd:30,td:-60},sta:true}
+ {t:'Make setup negative',d:'D changes at +5 ps, just after the clock edge. With the default cell the flop misses it and keeps the old value 0. Move the "Clock buffers inside the cell" slider right until Setup goes negative (it turns green), then press Fire clock. The flop should capture the new value 1.',lock:['dd'],init:{st:1,dd:30,td:5}},
+ {t:'The price',d:'Push Setup to −25 ps or lower with the clock buffers and press Fire clock. Watch the Hold readout: it grows by exactly what Setup loses.',lock:[],init:{st:1,dd:30,td:5}},
+ {t:'Break physics?',d:'Try every clock buffer setting to make Setup and Hold both negative. You will find you can\'t. Then pick the right reason below.',lock:[],init:{st:3,dd:30,td:5},quiz:true},
+ {t:'Use it in STA',d:'The table below shows a long path that fails setup and a short path for hold. Add clock buffers until this flop\'s setup is negative enough for the long path, then press Add hold buffer until hold slack is positive too. Both slacks must be 0 or more.',lock:[],init:{st:1,dd:30,td:5},sta:true}
 ];
 let S={lv:0,st:1,dd:30,td:-80,hb:0,last:null,done:[],quiz:null};
 try{const v=JSON.parse(localStorage.getItem('gk-done-inside-the-flop')||'[]');if(Array.isArray(v))S.done=v}catch(e){}
@@ -225,7 +223,6 @@ function wave(c,phase){
   if(L2.r==='meta'){const XX=X,X2=t=>Math.min(Wd-R,Math.max(L,XX(t)));const mid=(hi(4)+lo(4))/2;let d=`M${L} ${lo(4)} H${X2(qt)}`;const n=14;for(let k=1;k<=n;k++){const t=qt+k*8;if(k/n>p)break;d+=` L${X2(t)} ${mid+(k%2?-1:1)*(rowH*.18)*(1-k/n)}`}if(p>=1)d+=` L${X2(qt+120)} ${hi(4)} H${Wd-R}`;g+=`<path d="${d}" fill="none" stroke="var(--win)" stroke-width="2.5"/>`}
   else g+=L2.r==='new'?step(4,qt,'var(--ok)'):`<path d="M${L} ${lo(4)} H${Wd-R}" stroke="#cfe3e6" stroke-width="2.5"/>`;}
  else g+=`<path d="M${L} ${lo(4)} H${Wd-R}" stroke="#4a6368" stroke-width="2.5"/>`;
- g+=`<circle cx="${X(S.td)}" cy="${(hi(2)+lo(2))/2}" r="9" fill="var(--dat)" stroke="#0e1a1c" stroke-width="3" style="cursor:ew-resize"/>`;
  g+=`${Wd<520?'':`<text x="${Wd-R}" y="15" text-anchor="end" fill="#7d9ca1" font-size="12">time in ps · clock edge at 0</text>`}`;
  s.innerHTML=g;s._X=X;s._L=L;s._R=R;
 }
@@ -233,8 +230,8 @@ let af=null;
 function anim(){cancelAnimationFrame(af);const t0=performance.now();const f=()=>{const p=(performance.now()-t0)/700;wave(calc(),p);if(p<1)af=requestAnimationFrame(f)};f()}
 function render(){
  const c=calc();
- $('st').value=S.st;$('td').value=S.td;
- $('o-st').textContent=`${S.st} × 2 inv · ${c.dC} ps`;$('o-td').textContent=ms(S.td);
+ $('st').value=S.st;
+ $('o-st').textContent=`${S.st} × 2 inv · ${c.dC} ps`;
  $('r-su').textContent=ps(c.su);$('r-su').className=c.su<0?'neg':'';
  $('r-ho').textContent=ps(c.ho);$('r-ho').className=c.ho<0?'neg':'';
  $('r-w').textContent=(c.su+c.ho)+' ps';$('r-cq').textContent=c.cq+' ps';
@@ -243,13 +240,7 @@ function render(){
  win();
 }
 $('st').oninput=e=>{S.st=+e.target.value;S.last=null;render()};
-$('td').oninput=e=>{S.td=+e.target.value;S.last=null;render()};
 $('fireb').onclick=fire;$('resetb').onclick=()=>load(S.lv);
-const sv=$('wave');let drag=false;
-const setT=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left,X=sv._X;if(!X)return;const t=W.t0+(x-sv._L)/(r.width-sv._L-sv._R)*(W.t1-W.t0);S.td=Math.round(Math.max(-150,Math.min(150,t)));S.last=null;render()};
-sv.addEventListener('pointerdown',e=>{drag=true;sv.setPointerCapture(e.pointerId);setT(e)});
-sv.addEventListener('pointermove',e=>{if(drag)setT(e)});
-sv.addEventListener('pointerup',()=>drag=false);
 const ro=new ResizeObserver(()=>wave(calc()));ro.observe($('fig'));
 load(0);
 }
