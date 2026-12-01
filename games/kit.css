@@ -63,3 +63,5 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .req{position:absolute;top:-6px;bottom:-6px;width:0;border-left:3px solid var(--bad)}
 .req i{position:absolute;top:-20px;left:-4px;font:600 12px Inter,sans-serif;color:var(--bad);white-space:nowrap;font-style:normal;transform:translateX(-50%)}
 .chip small{font-weight:500;opacity:.8}
+.schw{overflow-x:auto;margin:2px 0 4px}
+.schw svg{display:block;width:100%;height:auto;max-height:150px}

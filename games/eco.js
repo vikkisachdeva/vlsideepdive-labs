@@ -27,13 +27,13 @@ window.ECO = (function () {
           if (typeof n === 'string') { const nc = st.cells[n]; if (nc.removed) { d += (nc.rmPenalty || 0) * f; continue; } d += 0.05 * f * steps(nc.size || 1); break; }
           if (n.wire) break;
         }
-        segs.push({ n: c.name || it, d, kind: c.type === 'DFF' ? 'ff' : c.buf ? 'buf' : 'gate' });
+        segs.push({ n: c.name || it, d, kind: c.type === 'DFF' ? 'ff' : c.buf ? 'buf' : 'gate', type: c.type, size: c.size || 1, vt: c.vt || 'S' });
         t += d;
       } else if (it.slot) {
-        for (const x of st.slots[it.slot]) { const d = DLY[x].d * f; segs.push({ n: x, d, kind: 'dly' }); t += d; }
+        for (const x of st.slots[it.slot]) { const d = DLY[x].d * f; segs.push({ n: x, d, kind: 'dly', type: 'DLY' }); t += d; }
       } else if (it.wire) {
         const w = st.wires[it.wire]; const d = (w.buffered ? w.bufd : w.d) * f;
-        segs.push({ n: w.buffered ? 'wire + BUF' : 'long wire', d, kind: 'wire' }); t += d;
+        segs.push({ n: w.buffered ? 'wire + BUF' : 'long wire', d, kind: 'wire', type: w.buffered ? 'BWIRE' : 'WIRE' }); t += d;
       }
     }
     const cap = st.cells[p.to], latC = (L.lat && L.lat[p.to]) || 0, unc = p.unc || 0;
@@ -73,6 +73,65 @@ window.ECO = (function () {
   function undo() { if (!hist.length) return; st = JSON.parse(hist.pop()); render(); }
   const fmt = v => (v < -1e-9 ? '−' : '') + Math.abs(v).toFixed(2);
 
+
+  // ---- schematic drawing: real gate symbols in a row, wired together
+  const VTF = { H: '#9cc3f5', S: '#3d7bd9', L: '#1d4596' };
+  function sym(sg, x, cy) {
+    const t = sg.type || 'GATE', sc = { 1: 1, 2: 1.14, 4: 1.28 }[sg.size || 1] || 1;
+    const w = 40 * sc, h = 30 * sc, y = cy - h / 2;
+    const fill = t === 'DFF' ? '#6d4ad6' : t === 'DLY' ? '#d97706' : VTF[sg.vt || 'S'];
+    const st = `fill="${fill}" stroke="var(--text)" stroke-width="1.5"`;
+    const bub = bx => `<circle cx="${bx + 4}" cy="${cy}" r="4" fill="var(--panel)" stroke="var(--text)" stroke-width="1.5"/>`;
+    let g = '', out = x + w;
+    if (t === 'DFF') {
+      g = `<rect x="${x}" y="${cy - 26}" width="46" height="52" rx="4" ${st}/><path d="M${x} ${cy + 12} l9 6 l-9 6" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${x + 5}" y="${cy - 8}" fill="#fff" font-size="11" font-weight="700">D</text><text x="${x + 33}" y="${cy - 8}" fill="#fff" font-size="11" font-weight="700">Q</text>`;
+      out = x + 46;
+    } else if (/^N?AND/.test(t)) {
+      g = `<path d="M${x} ${y} H${x + w * 0.5} A${h / 2} ${h / 2} 0 0 1 ${x + w * 0.5} ${y + h} H${x} Z" ${st}/>`;
+      if (t.startsWith('NAND')) { g += bub(x + w * 0.5 + h / 2); out = x + w * 0.5 + h / 2 + 8; } else out = x + w * 0.5 + h / 2;
+    } else if (/^X?N?OR|^XOR/.test(t)) {
+      const ox = t.startsWith('X') ? 6 : 0;
+      g = `<path d="M${x + ox} ${y} Q${x + ox + w * 0.3} ${cy} ${x + ox} ${y + h} Q${x + ox + w * 0.7} ${y + h} ${x + ox + w} ${cy} Q${x + ox + w * 0.7} ${y} ${x + ox} ${y} Z" ${st}/>`;
+      if (ox) g += `<path d="M${x} ${y} Q${x + w * 0.3} ${cy} ${x} ${y + h}" fill="none" stroke="var(--text)" stroke-width="1.5"/>`;
+      out = x + ox + w;
+      if (t === 'NOR2' || t === 'XNOR2') { g += bub(out); out += 8; }
+    } else if (t === 'INV' || t === 'BUF') {
+      g = `<path d="M${x} ${y} L${x + w * 0.8} ${cy} L${x} ${y + h} Z" ${st}/>`; out = x + w * 0.8;
+      if (t === 'INV') { g += bub(out); out += 8; }
+    } else if (t === 'DLY') {
+      g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" ${st}/><text x="${x + w / 2}" y="${cy + 4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${GK.esc(sg.n)}</text>`;
+    } else if (t === 'WIRE' || t === 'BWIRE') {
+      const L2 = 70; let d = `M${x} ${cy}`;
+      for (let i = 1; i <= 7; i++) d += ` Q${x + (i - 0.5) * L2 / 7} ${cy + (i % 2 ? -7 : 7)} ${x + i * L2 / 7} ${cy}`;
+      g = `<path d="${d}" fill="none" stroke="#7b8a91" stroke-width="3"/>`;
+      if (t === 'BWIRE') g += `<path d="M${x + 26} ${cy - 11} l18 11 l-18 11z" fill="#2a9d8f" stroke="var(--text)" stroke-width="1.5"/>`;
+      out = x + L2;
+    } else {
+      // compound gate (AOI, OAI ...): labelled body with an inverting output
+      g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ${st}/><text x="${x + w / 2}" y="${cy + 4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${GK.esc(t)}</text>`;
+      g += bub(x + w); out = x + w + 8;
+    }
+    return { g, out, w: out - x };
+  }
+  function schematic(p, tm) {
+    const items = [...tm.segs, { n: p.to, type: 'DFF', cap: true, d: 0 }];
+    const gap = 26, cy = 58;
+    let x = 10, g = '', prev = null;
+    for (const sg of items) {
+      const s = sym(sg, x, cy);
+      if (prev !== null) g += `<path d="M${prev} ${cy} H${x}" stroke="var(--text)" stroke-width="2"/>`;
+      g += s.g;
+      const mid = (x + s.out) / 2;
+      g += `<text x="${mid}" y="${cy - 30}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">${GK.esc(sg.type === 'WIRE' || sg.type === 'BWIRE' ? (sg.type === 'BWIRE' ? 'wire+BUF' : 'wire') : sg.n)}</text>`;
+      if (!sg.cap) g += `<text x="${mid}" y="${cy + 38}" text-anchor="middle" fill="var(--muted)" font-size="12">${sg.d.toFixed(2)}</text>`;
+      if (sg.size > 1 && sg.type !== 'DFF') g += `<text x="${mid}" y="${cy + 52}" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">X${sg.size}</text>`;
+      if (sg.vt && sg.vt !== 'S' && sg.type !== 'DLY') g += `<text x="${mid}" y="${cy + (sg.size > 1 ? 64 : 52)}" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">${VTN[sg.vt]}</text>`;
+      prev = s.out; x = s.out + gap;
+    }
+    const W = x - gap + 12;
+    return `<div class="schw"><svg viewBox="0 0 ${W} 124" style="min-width:${Math.round(W * 0.82)}px;max-width:${Math.round(W * 1.05)}px" role="img" aria-label="Schematic of ${GK.esc(p.n)}">${g}</svg></div>`;
+  }
+
   function bar(rowsFor) {
     // timeline of the worst setup corner for each path
     return L.paths.map(p => {
@@ -87,7 +146,8 @@ window.ECO = (function () {
       const sTxt = setupRow ? `<span class="chip ${setupRow.s < 0 ? 'bad' : 'ok'}">setup ${fmt(setupRow.s)} ns <small>${setupRow.cor.n}</small></span>` : '';
       const hTxt = holdRow ? `<span class="chip ${holdRow.h < 0 ? 'bad' : 'ok'}">hold ${fmt(holdRow.h)} ns <small>${holdRow.cor.n}</small></span>` : '';
       return `<div class="pth"><div class="row" style="justify-content:space-between"><b>${GK.esc(p.n)}</b><span class="row">${sTxt}${hTxt}</span></div>
-        <div class="track"><div class="segs" style="width:${fill}%">${segs}</div><div class="req" style="left:${reqPct}%"><i>${setupRow ? 'required' : 'hold limit'} ${(setupRow ? tm.req : tm.holdReq).toFixed(2)}</i></div></div>
+        ${schematic(p, tm)}
+        <div class="track"><div class="segs" style="width:${fill}%">${segs}</div><div class="req" style="left:${reqPct}%"><i style="transform:translateX(${reqPct > 75 ? -100 : -50}%)">${setupRow ? 'required' : 'hold limit'} ${(setupRow ? tm.req : tm.holdReq).toFixed(2)}</i></div></div>
         <div class="mute" style="font-size:13px">arrival ${tm.arr.toFixed(2)} ns${setupRow ? ` · required ${tm.req.toFixed(2)} ns (${setupRow.cor.n})` : ''}</div></div>`;
     }).join('');
   }
