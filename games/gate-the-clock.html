@@ -26,8 +26,9 @@
     </div>
   </div>
   <div id="l2" class="grid2" hidden>
+    <div class="panel" style="grid-column:1/-1"><h2>The circuit</h2><div class="schw"><svg id="sch2" viewBox="0 0 660 240" style="min-width:620px;max-width:960px;margin:0 auto" role="img" aria-label="Enable flop, enable logic gates, clock gate and the clock tree"></svg></div></div>
     <div class="stack">
-      <div class="panel"><h2>The circuit</h2><div class="schw"><svg id="sch2" viewBox="0 0 660 240" style="min-width:560px" role="img" aria-label="Enable flop, enable logic gates, clock gate and the clock tree"></svg></div></div>
+      
       <div class="panel"><h2>Clock gating setup check</h2><div id="bar2"></div><div class="tblw" style="margin-top:12px"><table class="t" id="math2"></table></div></div>
     </div>
     <div class="stack">
@@ -170,7 +171,7 @@ function draw2(c) {
   g += `<path d="M28 ${yc} H${icgX + 56} V${iy + 14}" fill="none" stroke="var(--clk)" stroke-width="3"/>`;
   for (let j = 0; j < nb; j++) { const bx = 230 + j * Math.min(34, (icgX - 250) / nb); g += `<path d="M${bx} ${yc - 9} l16 9 l-16 9z" fill="var(--clk)"/>`; }
   g += `<text x="${(230 + icgX) / 2}" y="${yc - 16}" text-anchor="middle" fill="var(--clk)" font-size="13">${nb} buffers to the ICG: ${c.licg.toFixed(2)} ns</text>`;
-  g += `<path d="M120 ${yc} V${yE + 40} H${ffClkX}  V${yE + 26}" fill="none" stroke="var(--clk)" stroke-width="2" stroke-dasharray="5 4"/><text x="${ffClkX + 18}" y="${yE + 58}" fill="var(--clk)" font-size="12">0.60 ns to the EN flop</text>`;
+  g += `<path d="M120 ${yc} V${yE + 40} H${ffClkX}  V${yE + 26}" fill="none" stroke="var(--clk)" stroke-width="2" stroke-dasharray="5 4"/><text x="128" y="${yE + 58}" fill="var(--clk)" font-size="12">0.60 ns to the EN flop</text>`;
   $('sch2').innerHTML = g;
 }
 function render2() {
