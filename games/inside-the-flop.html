@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Flop · VLSI games</title>
+<meta name="description" content="Open up a flip-flop to see where setup and hold come from, and make setup time negative. A free STA game by vlsideepdive.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>[hidden]{display:none!important}
+.back{font:600 14px Inter,sans-serif;text-decoration:none;color:var(--acc);display:inline-block;margin-bottom:10px}
+
+/* VOICE everyday learning game, a bench instrument you play with
+   IDEA a lab bench: the flop opened up on the left, an oscilloscope on the right
+   PICTURE the scope trace: CLK and D at the pin and at the hidden master latch, with the capture window
+   COLOUR white bench, dark scope glass #0e1a1c, clock amber, data cyan, window red, pass green
+   TYPE Space Grotesk 700 + Inter, JetBrains Mono for readouts
+   LAYOUT laptop: title row, then flop | scope side by side, goal bar under; phone: title, scope, flop, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1012);--ink:light-dark(#11181b,#e7eef0);--mute:light-dark(#5b676c,#93a3a8);--line:light-dark(#dfe5e7,#24313a);--panel:light-dark(#f4f7f8,#121b1f);--glass:#0e1a1c;--clk:#ffb020;--dat:#3fd0e6;--win:#ff5a5f;--ok:#2fd27a;--acc:light-dark(#d9480f,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,50px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0}
+h2{font:700 22px/1.2 'Space Grotesk',sans-serif;margin:0 0 6px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.top p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.levels{display:flex;flex-wrap:wrap;gap:6px}
+.levels button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.levels button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.levels button.done::after{content:" ✓";color:var(--ok)}
+.goal{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.goal .n{font:700 28px 'Space Grotesk';color:var(--acc)}
+.goal b{display:block;font:700 18px 'Space Grotesk'}
+.goal span{color:var(--mute)}
+.badge{font:700 14px Inter;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--mute) 18%,transparent);white-space:nowrap}
+.badge.win{background:var(--ok);color:#05210f}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel)}
+.scope{background:var(--glass);border-radius:16px;padding:14px;color:#cfe3e6;display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;min-height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.sch{position:relative;min-height:250px}.sch>svg{position:absolute;inset:0;width:100%;height:100%}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.read div{background:#13262a;border-radius:10px;padding:8px 10px}
+.read small{display:block;font-size:13px;color:#8fb0b5}
+.read output{font:500 20px 'JetBrains Mono',monospace;white-space:nowrap}
+.neg{color:var(--ok)}
+.fire{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:700 16px 'Space Grotesk',sans-serif;border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--clk);color:#1c1300}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:#cfe3e6;border:1px solid #2c4449}
+#res{font:600 16px Inter;flex:1 1 200px}
+.ctl{display:grid;gap:14px;margin-top:12px}
+.ctl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-weight:600;font-size:15px}
+.ctl label output{font:500 15px 'JetBrains Mono',monospace;white-space:nowrap}
+.ctl small{grid-column:1/-1;color:var(--mute);font-weight:400;font-size:13px}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px}
+input:disabled{opacity:.35}
+.lock{font-size:13px;color:var(--mute)}
+.quiz{display:grid;gap:8px;margin-top:12px}
+.quiz button{text-align:left;font:15px/1.4 Inter;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer}
+.quiz button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.quiz button.wrong{border-color:var(--win)}
+.sta{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.sta td{padding:6px 4px;border-top:1px solid var(--line)}
+.sta td:last-child{text-align:right;font:500 15px 'JetBrains Mono',monospace;white-space:nowrap}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.learn div{border-top:3px solid var(--acc);padding-top:10px}
+.learn p{margin:4px 0 0;color:var(--mute)}
+.fig{flex:1}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.scope{order:-1}.card{display:flex;flex-direction:column}.card .sch{order:3}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.goal{grid-template-columns:minmax(0,1fr)}.goal .n{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="band"><a class="back" href="/games/">← All games</a>
+  <div class="top">
+    <div>
+      <h1>Inside the Flop</h1>
+      <p>Setup and hold are measured at the pins, but they come from a latch hidden inside the cell. Change the cell's internal delays and drag the D edge on the scope.</p>
+    </div>
+    <nav class="levels" id="levels" aria-label="Levels"></nav>
+  </div>
+
+  <div class="goal" id="goalbox"><div class="n" id="gn">1</div><div><b id="gt"></b><span id="gd"></span></div><div class="badge" id="gs">In progress</div></div>
+
+  <div class="main">
+    <section class="card">
+      <h2>The flop, opened up</h2>
+      <div class="sch"><svg id="sch" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Flop internals: D path and clock buffer chain into the master latch"></svg></div>
+      <div class="ctl" id="ctl">
+        <label>Clock buffers inside the cell <output id="o-st"></output>
+          <input type="range" id="st" min="0" max="8" step="1"><small>Each inverter pair delays the internal clock by 15 ps.</small></label>
+        <label>Internal D path delay <output id="o-dd"></output>
+          <input type="range" id="dd" min="10" max="80" step="5"><small>Input buffer from the D pin to the master latch.</small></label>
+        <label>D arrives at the pin <output id="o-td"></output>
+          <input type="range" id="td" min="-150" max="150" step="1"><small>Relative to the clock pin edge at 0 ps. You can also drag the cyan edge on the scope.</small></label>
+      </div>
+      <div id="extra"></div>
+    </section>
+
+    <section class="scope" aria-label="Oscilloscope">
+      <div class="fig" id="fig"><svg id="wave"></svg></div>
+      <div class="read">
+        <div><small>Setup (pin)</small><output id="r-su"></output></div>
+        <div><small>Hold (pin)</small><output id="r-ho"></output></div>
+        <div><small>Window width</small><output id="r-w"></output></div>
+        <div><small>Clock → Q</small><output id="r-cq"></output></div>
+      </div>
+      <div class="fire"><button class="btn" id="fireb">Fire clock</button><button class="btn ghost" id="resetb">Reset level</button><div id="res" role="status">Press Fire clock to capture D.</div></div>
+    </section>
+  </div>
+</div>
+
+<div class="band">
+  <h2>What the game is teaching</h2>
+  <div class="learn">
+    <div><b>The window is the latch's</b><p>The master latch needs data steady 30 ps before its own clock edge and 10 ps after. That 40 ps aperture never changes.</p></div>
+    <div><b>Pins see a shifted window</b><p>Pin setup = 30 + D path − clock path. Pin hold = 10 − D path + clock path. Delay the internal clock and the whole window slides later.</p></div>
+    <div><b>Negative setup is real</b><p>When the clock path is longer than the D path, data may arrive after the clock pin edge. Library .lib tables really do contain negative setup or hold values.</p></div>
+    <div><b>It is never free</b><p>Hold grows by exactly what setup loses, and clock → Q gets slower. Setup + hold can never drop below zero.</p></div>
+  </div>
+</div>
+
+<script>
+{
+const TSU=30,THO=10,CQ=100,CLK0=10,STEP=15;
+const $=id=>document.getElementById(id);
+const LV=[
+ {t:'Make setup negative',d:'Move the "Clock buffers inside the cell" slider right until the Setup readout under the scope goes negative (it turns green). Then drag the cyan D edge just past the 0 ps line, so D changes after the clock edge, but keep it left of the red box. Press Fire clock: the flop should still capture 1.',lock:['dd'],init:{st:1,dd:30,td:-60}},
+ {t:'The price',d:'Use both sliders (clock buffers and D path delay) to get Setup to −15 ps or lower while Hold stays at 60 ps or lower. Watch Hold grow as Setup shrinks. Then capture a clean 1 with Fire clock.',lock:[],init:{st:1,dd:30,td:-60}},
+ {t:'Break physics?',d:'Try every slider setting to make Setup and Hold both negative. You will find you can\'t. Then pick the right reason below.',lock:[],init:{st:3,dd:30,td:-40},quiz:true},
+ {t:'Use it in STA',d:'The table below shows a long path that fails setup and a short path for hold. Use the sliders to give this flop a negative setup, then press Add hold buffer until hold slack is positive too. Both slacks must be 0 or more.',lock:[],init:{st:1,dd:30,td:-60},sta:true}
+];
+let S={lv:0,st:1,dd:30,td:-80,hb:0,last:null,done:[],quiz:null};
+try{const v=JSON.parse(localStorage.getItem('gk-done-inside-the-flop')||'[]');if(Array.isArray(v))S.done=v}catch(e){}
+const calc=()=>{const dC=CLK0+STEP*S.st,dD=S.dd;return{dC,dD,su:TSU+dD-dC,ho:THO-dD+dC,cq:CQ+dC}};
+const ms=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+' ps';
+const ps=v=>(v<0?'−':'')+Math.abs(v)+' ps';
+function sta(c){const per=500,longArr=520,shortArr=40+20*S.hb;return{per,longArr,shortArr,ss:per-longArr-c.su,hs:shortArr-c.ho}}
+function check(){
+ const c=calc(),L=S.last,lv=S.lv;
+ if(lv===0)return c.su<0&&L&&L.r==='new'&&L.td>0;
+ if(lv===1)return c.su<=-15&&c.ho<=60&&L&&L.r==='new';
+ if(lv===2)return S.quiz===0;
+ if(lv===3){const s=sta(c);return s.ss>=0&&s.hs>=0}
+}
+function fire(){
+ const c=calc(),td=S.td;
+ const r=td<=-c.su?'new':td>=c.ho?'old':'meta';
+ S.last={td,r,at:performance.now()};
+ const msg={new:`Captured the new value 1. D reached the latch ${(c.dC-TSU)-(td+c.dD)} ps before it had to.`,old:'Too late: D changed after the hold limit, so the flop kept the old value 0.',meta:`Metastable! D changed inside the ${c.su+c.ho} ps window; the latch could resolve either way.`}[r];
+ $('res').textContent=msg;$('res').style.color=r==='new'?'var(--ok)':r==='meta'?'var(--win)':'#cfe3e6';
+ render();anim();
+}
+function win(){
+ const ok=!!check();const b=$('gs');
+ b.textContent=ok?'Level complete':'In progress';b.className='badge'+(ok?' win':'');
+ if(ok&&!S.done.includes(S.lv)){S.done.push(S.lv);try{localStorage.setItem('gk-done-inside-the-flop',JSON.stringify(S.done))}catch(e){}levels()}
+}
+function levels(){
+ $('levels').innerHTML=LV.map((l,i)=>`<button data-i="${i}" aria-current="${i===S.lv}" class="${S.done.includes(i)?'done':''}">${i+1}. ${l.t}</button>`).join('');
+ $('levels').querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.i));
+}
+function load(i){
+ const L=LV[i];S.lv=i;Object.assign(S,L.init);S.hb=0;S.last=null;S.quiz=null;
+ $('gn').textContent=i+1;$('gt').textContent=L.t;$('gd').textContent=L.d;
+ ['st','dd'].forEach(k=>{$(k).disabled=L.lock.includes(k)});
+ $('res').textContent='Press Fire clock to capture D.';$('res').style.color='#cfe3e6';
+ extra();levels();render();
+}
+function extra(){
+ const L=LV[S.lv],e=$('extra');
+ if(L.quiz){e.innerHTML=`<div class="quiz">${['STA tools refuse negative numbers, so the library clamps them.','Setup + hold is the latch\'s own capture aperture. Internal delays slide the window but cannot shrink it below the latch\'s 40 ps.','Hold can only be negative on slow corners.'].map((q,i)=>`<button data-q="${i}">${q}</button>`).join('')}</div>`;
+  e.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.quiz=+b.dataset.q===1?0:-1;b.className=S.quiz===0?'right':'wrong';win()});}
+ else if(L.sta){e.innerHTML=`<table class="sta" id="statab"></table><div class="fire" style="margin-top:10px"><button class="btn" id="hbb">Add hold buffer (+20 ps)</button><button class="btn ghost" id="hbr" style="color:var(--ink);border-color:var(--line)">Remove</button></div>`;
+  $('hbb').onclick=()=>{S.hb=Math.min(6,S.hb+1);render()};$('hbr').onclick=()=>{S.hb=Math.max(0,S.hb-1);render()};}
+ else e.innerHTML='';
+}
+function schem(c){
+ const n=S.st*2,neg=c.su<0;
+ let inv='';const x0=110,w=Math.min(34,300/Math.max(n,1));
+ for(let i=0;i<n;i++){const x=x0+i*w;inv+=`<path d="M${x} 186 l${w-8} 12 l-${w-8} 12z" fill="${neg?'var(--clk)':'none'}" stroke="var(--clk)" stroke-width="2"/><circle cx="${x+w-4}" cy="198" r="3.5" fill="var(--panel)" stroke="var(--clk)" stroke-width="2"/>`}
+ const ce=x0+n*w+(n?0:10);
+ const dl=60+c.dD*2.6;
+ $('sch').innerHTML=`
+ <text x="8" y="66" fill="var(--dat)" font-size="16" font-weight="700">D</text>
+ <path d="M28 60 H${dl}" stroke="var(--dat)" stroke-width="3"/>
+ <path d="M60 50 l22 10 l-22 10z" fill="var(--dat)"/>
+ <text x="${(28+dl)/2}" y="44" text-anchor="middle" fill="var(--mute)" font-size="13">D path ${c.dD} ps</text>
+ <path d="M${dl} 60 H330" stroke="var(--dat)" stroke-width="3"/>
+ <rect x="330" y="30" width="110" height="80" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="385" y="64" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Master</text>
+ <text x="385" y="84" text-anchor="middle" fill="var(--mute)" font-size="13">needs 30 / 10 ps</text>
+ <path d="M440 70 H470" stroke="var(--ink)" stroke-width="3"/>
+ <rect x="470" y="30" width="90" height="80" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="515" y="74" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">Slave</text>
+ <path d="M560 70 H592" stroke="var(--ink)" stroke-width="3"/><text x="580" y="58" fill="var(--ink)" font-size="16" font-weight="700">Q</text>
+ <text x="8" y="204" fill="var(--clk)" font-size="16" font-weight="700">CLK</text>
+ <path d="M48 198 H${x0}" stroke="var(--clk)" stroke-width="3"/>${inv}
+ <path d="M${ce} 198 H385 V110 M385 198 H515 V110" fill="none" stroke="var(--clk)" stroke-width="3"/>
+ <text x="${x0}" y="236" fill="var(--mute)" font-size="13">${S.st} buffer pair${S.st===1?'':'s'} · clock path ${c.dC} ps</text>`;
+}
+const W={t0:-200,t1:200};
+function wave(c,phase){
+ const s=$('wave'),Wd=s.clientWidth,H=s.clientHeight;if(!Wd||!H)return;
+ const L=70,R=14,T=26,rowH=(H-T-28)/5;
+ const X=t=>L+(t-W.t0)/(W.t1-W.t0)*(Wd-L-R);
+ const lo=i=>T+i*rowH+rowH*.78,hi=i=>T+i*rowH+rowH*.22;
+ const step=(i,t,col,from=0)=>{const x=Math.max(L,Math.min(Wd-R,X(t)));const a=from?hi(i):lo(i),b=from?lo(i):hi(i);return `<path d="M${L} ${a} H${x} V${b} H${Wd-R}" fill="none" stroke="${col}" stroke-width="2.5"/>`};
+ let g='';
+ for(let t=-200;t<=200;t+=50){const x=X(t);g+=`<line x1="${x}" x2="${x}" y1="${T-6}" y2="${H-24}" stroke="#1f3438" ${t===0?'stroke-width="2" stroke="#36555b"':''}/>`;if(Wd>520||t%100===0)g+=`<text x="${x}" y="${H-8}" text-anchor="middle" fill="#7d9ca1" font-size="13">${t}</text>`}
+ const names=['CLK pin','CLK at latch','D pin','D at latch','Q'];
+ names.forEach((n,i)=>g+=`<text x="6" y="${T+i*rowH+rowH*.58}" fill="#9fbfc4" font-size="13">${n}</text>`);
+ // windows
+ g+=`<rect x="${X(-c.su)}" y="${hi(2)-6}" width="${Math.max(1,X(c.ho)-X(-c.su))}" height="${lo(2)-hi(2)+12}" fill="var(--win)" opacity=".28"/>`;
+ g+=`<rect x="${X(c.dC-TSU)}" y="${hi(3)-6}" width="${X(c.dC+THO)-X(c.dC-TSU)}" height="${lo(3)-hi(3)+12}" fill="var(--win)" opacity=".28"/>`;
+ g+=`<text x="${X(-c.su)}" y="${hi(2)-10}" fill="var(--win)" font-size="13">setup ${ps(c.su)}</text>`;
+ g+=step(0,0,'var(--clk)')+step(1,c.dC,'var(--clk)');
+ g+=step(2,S.td,'var(--dat)')+step(3,S.td+c.dD,'var(--dat)');
+ g+=`<path d="M${X(c.dC)} ${hi(1)-4} V${lo(3)+6}" stroke="var(--clk)" stroke-dasharray="4 4" opacity=".7"/>`;
+ // Q
+ const L2=S.last,qt=c.cq;
+ if(L2){const p=Math.min(1,phase??1);
+  if(L2.r==='meta'){const mid=(hi(4)+lo(4))/2;let d=`M${L} ${lo(4)} H${X(qt)}`;const n=14;for(let k=1;k<=n;k++){const t=qt+k*8;if(k/n>p)break;d+=` L${X(t)} ${mid+(k%2?-1:1)*(rowH*.18)*(1-k/n)}`}if(p>=1)d+=` L${X(qt+120)} ${hi(4)} H${Wd-R}`;g+=`<path d="${d}" fill="none" stroke="var(--win)" stroke-width="2.5"/>`}
+  else g+=L2.r==='new'?step(4,qt,'var(--ok)'):`<path d="M${L} ${lo(4)} H${Wd-R}" stroke="#cfe3e6" stroke-width="2.5"/>`;}
+ else g+=`<path d="M${L} ${lo(4)} H${Wd-R}" stroke="#4a6368" stroke-width="2.5"/>`;
+ g+=`<circle cx="${X(S.td)}" cy="${(hi(2)+lo(2))/2}" r="9" fill="var(--dat)" stroke="#0e1a1c" stroke-width="3" style="cursor:ew-resize"/>`;
+ g+=`<text x="${Wd-R}" y="16" text-anchor="end" fill="#7d9ca1" font-size="13">time (ps) · clock pin edge at 0</text>`;
+ s.innerHTML=g;s._X=X;s._L=L;s._R=R;
+}
+let af=null;
+function anim(){cancelAnimationFrame(af);const t0=performance.now();const f=()=>{const p=(performance.now()-t0)/700;wave(calc(),p);if(p<1)af=requestAnimationFrame(f)};f()}
+function render(){
+ const c=calc();
+ $('st').value=S.st;$('dd').value=S.dd;$('td').value=S.td;
+ $('o-st').textContent=`${S.st} × 2 inv · ${c.dC} ps`;$('o-dd').textContent=c.dD+' ps';$('o-td').textContent=ms(S.td);
+ $('r-su').textContent=ps(c.su);$('r-su').className=c.su<0?'neg':'';
+ $('r-ho').textContent=ps(c.ho);$('r-ho').className=c.ho<0?'neg':'';
+ $('r-w').textContent=(c.su+c.ho)+' ps';$('r-cq').textContent=c.cq+' ps';
+ schem(c);wave(c);
+ if(LV[S.lv].sta){const s=sta(c);$('statab').innerHTML=`<tr><td>Clock period</td><td>${s.per} ps</td></tr><tr><td>Long path arrives at capture D</td><td>${s.longArr} ps</td></tr><tr><td><b>Setup slack</b> = period − arrival − setup</td><td style="color:${s.ss<0?'var(--win)':'var(--ok)'}">${ps(s.ss)}</td></tr><tr><td>Short path arrives (${S.hb} hold buffer${S.hb===1?'':'s'})</td><td>${s.shortArr} ps</td></tr><tr><td><b>Hold slack</b> = arrival − hold</td><td style="color:${s.hs<0?'var(--win)':'var(--ok)'}">${ps(s.hs)}</td></tr>`}
+ win();
+}
+$('st').oninput=e=>{S.st=+e.target.value;S.last=null;render()};
+$('dd').oninput=e=>{S.dd=+e.target.value;S.last=null;render()};
+$('td').oninput=e=>{S.td=+e.target.value;S.last=null;render()};
+$('fireb').onclick=fire;$('resetb').onclick=()=>load(S.lv);
+const sv=$('wave');let drag=false;
+const setT=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left,X=sv._X;if(!X)return;const t=W.t0+(x-sv._L)/(r.width-sv._L-sv._R)*(W.t1-W.t0);S.td=Math.round(Math.max(-150,Math.min(150,t)));S.last=null;render()};
+sv.addEventListener('pointerdown',e=>{drag=true;sv.setPointerCapture(e.pointerId);setT(e)});
+sv.addEventListener('pointermove',e=>{if(drag)setT(e)});
+sv.addEventListener('pointerup',()=>drag=false);
+const ro=new ResizeObserver(()=>wave(calc()));ro.observe($('fig'));
+load(0);
+}
+</script>
+
+</body>
+</html>
