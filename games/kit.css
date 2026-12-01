@@ -90,3 +90,21 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .wl li{margin:3px 0}.wl li.ok{color:var(--ok);list-style:none;margin-left:-18px}
 pre.raw{font:12px/1.45 'JetBrains Mono',monospace;max-height:320px;overflow:auto;background:var(--soft);padding:10px;border-radius:8px;white-space:pre}
 .spec{margin-top:10px;font-size:15px;background:var(--accent-soft);border-radius:10px;padding:10px 14px}
+.gk-media{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.gk-yt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;background:#0f0f0f;color:#fff;border-radius:16px;padding:14px;text-decoration:none}
+.gk-thumb{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#222}
+.gk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gk-play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#ff0000;border-radius:14px}
+.gk-play::after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.gk-yt-txt{display:grid;gap:8px}
+.gk-yt-txt small{font:600 13px Inter;color:#aaa}
+.gk-yt-txt b{font:700 clamp(18px,2vw,24px)/1.2 'Space Grotesk',sans-serif}
+.gk-ytbtn{justify-self:start;background:#ff0000;color:#fff;font:700 15px Inter;padding:10px 16px;border-radius:999px}
+.gk-yt:hover .gk-ytbtn{background:#cc0000}
+.gk-ud{display:grid;gap:8px;align-content:center;background:var(--accent-soft);border:1px solid var(--accent);border-radius:16px;padding:18px;text-decoration:none;color:var(--text)}
+.gk-ud small{font:600 13px Inter;color:var(--accent)}
+.gk-ud b{font:700 22px/1.2 'Space Grotesk',sans-serif}
+.gk-ud span{color:var(--muted);font-size:15px}
+.gk-ud .gk-udbtn{justify-self:start;background:var(--accent);color:#fff;font:700 15px Inter;padding:10px 16px;border-radius:999px}
+@media(max-width:900px){.gk-media{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.gk-yt{grid-template-columns:minmax(0,1fr)}}

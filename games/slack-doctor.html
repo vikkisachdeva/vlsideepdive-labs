@@ -7,7 +7,7 @@
 <meta name="description" content="Fix a failing setup path with a limited number of ECO moves: upsize cells, swap threshold voltage, buffer long wires. A free STA game by vlsideepdive.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kit.css?v=f8430e3c4d">
+<link rel="stylesheet" href="kit.css?v=56e510f1f9">
 </head>
 <body>
 <div class="gk-band" id="gk-top"></div>
@@ -21,7 +21,7 @@
     <div><b>Watch the other check</b><p>Speeding up a launch flop helps every path it starts, including the short ones that hold depends on.</p></div>
   </div>
 </div>
-<script src="kit.js?v=ecbe2ee452"></script>
+<script src="kit.js?v=cf3b0de1be"></script>
 <script src="eco.js?v=1dd6bf5bba"></script>
 <script>
 {
@@ -45,7 +45,7 @@ const LV = [
               { n: 'F1 → F3 (short)', from: 'F1', to: 'F3', T: 2.2, unc: 0.05, check: ['hold'], stages: ['F1', 'U6'] }],
       corners: tt, actions: ['size', 'vt'], budget: { moves: 4, area: 16.4, leak: 33 } } }
 ];
-GK.mount({ id: 'slack-doctor', title: 'Slack Doctor',
+GK.mount({ id: 'slack-doctor', video: { id: 'VMsCLNT9mfg', title: 'Advanced STA Part 4: How to Fix Setup and Hold Violations' }, udemy: { title: 'STA Basic and Advanced: Zero to Hero', href: 'https://www.udemy.com/course/sta-and-timing-constraints/?referralCode=2818D6C8866B5E2349A0' }, title: 'Slack Doctor',
   lede: 'A path fails setup. You have a few ECO moves: upsize a cell, swap its threshold voltage or buffer a long wire. Get the slack positive without breaking hold or the budgets.',
   levels: LV,
   onLevel: (i, L) => ECO.start(L.eco, document.getElementById('board'), E => GK.win(E.ok)) });

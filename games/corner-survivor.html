@@ -7,7 +7,7 @@
 <meta name="description" content="Close timing in every PVT corner at once: setup at the slow corner, hold at the fast corner, one set of ECOs. A free STA game by vlsideepdive.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kit.css?v=f8430e3c4d">
+<link rel="stylesheet" href="kit.css?v=56e510f1f9">
 </head>
 <body>
 <div class="gk-band" id="gk-top"></div>
@@ -21,7 +21,7 @@
     <div><b>Shared cells are traps</b><p>Speeding up a cell that the short path also uses helps setup and breaks hold. Fix setup on cells only the long path uses.</p></div>
   </div>
 </div>
-<script src="kit.js?v=ecbe2ee452"></script>
+<script src="kit.js?v=cf3b0de1be"></script>
 <script src="eco.js?v=1dd6bf5bba"></script>
 <script>
 {
@@ -45,7 +45,7 @@ const LV = [
   { t: 'The shared cell', d: 'S1 sits on both paths. It is the slowest cell on the long path, which makes it tempting. Fix setup at SS and hold at FF within area 20.4 and leakage 24.', eco: shared(C3, { moves: 6, area: 20.4, leak: 24 }) },
   { t: 'Five corners', d: 'Signoff now has two slow and two fast corners, a leakage budget of 24 and five moves. One set of changes must pass all of them.', eco: shared(C5, { moves: 5, area: 24, leak: 24 }) }
 ];
-GK.mount({ id: 'corner-survivor', title: 'Corner Survivor',
+GK.mount({ id: 'corner-survivor', video: { id: '1dKjcrhjOQc', title: 'STA Advanced Part 1: STA Flow, Slack, Slew & PVT Corners' }, udemy: { title: 'STA Basic and Advanced: Zero to Hero', href: 'https://www.udemy.com/course/sta-and-timing-constraints/?referralCode=2818D6C8866B5E2349A0' }, title: 'Corner Survivor',
   lede: 'Silicon has to work at every process, voltage and temperature corner. Setup is checked where cells are slowest, hold where they are fastest. Find one set of ECOs that passes them all.',
   levels: LV,
   onLevel: (i, L) => ECO.start(L.eco, document.getElementById('board'), E => GK.win(E.ok)) });

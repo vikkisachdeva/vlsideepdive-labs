@@ -571,3 +571,33 @@ window.vddQuizNudge = function () {
   }, true);
   window.vddSearch = (q) => { open(); if (typeof q === "string" && q) { input.value = q; render(); } };
 })();
+
+// Udemy certificate card on every lab page, under the tip box
+(function () {
+  const U = {
+    logic: ["Digital Logic Design", "https://www.udemy.com/course/digital-logic-design-zero-to-hero/?referralCode=F86C344F8AF5A283DF30"],
+    verilog: ["Digital Design with Verilog", "https://www.udemy.com/course/digital-design-with-verilog/?referralCode=9AC67755088686252F3F"],
+    vhdl: ["Complete VHDL", "https://www.udemy.com/course/complete-vhdl-course-zero-to-hero-for-digital-design/?referralCode=D645A9E7FB13C84AFCDC"],
+    systemverilog: ["SystemVerilog for Design", "https://www.udemy.com/course/systemverilog-for-digital-design-zero-to-hero/?referralCode=AF5964D53965CD3B82D4"],
+    sva: ["SVA and Coverage", "https://www.udemy.com/course/systemverilog-assertions-sva-and-coverage-zero-to-hero/?referralCode=0600A11D80C07BFA5B67"],
+    dv: ["SVA and Coverage", "https://www.udemy.com/course/systemverilog-assertions-sva-and-coverage-zero-to-hero/?referralCode=0600A11D80C07BFA5B67"],
+    synth: ["Logic Synthesis", "https://www.udemy.com/course/vlsi-logic-synthesis-zero-to-hero/?referralCode=6B0843EB8DD534F3AF7D"],
+    pd: ["VLSI Design Flow", "https://www.udemy.com/course/vlsi-design-flow/?referralCode=23B2C5528055D8A580F3"],
+    sta: ["STA Basic and Advanced", "https://www.udemy.com/course/sta-and-timing-constraints/?referralCode=2818D6C8866B5E2349A0"],
+    cdc: ["CDC Basic and Advanced", "https://www.udemy.com/course/clock-domain-crossing-design-verification-cdc/?referralCode=C9C4745D42FFB82266A5"],
+    "interview-labs": ["all certificate courses", "/#home-udemy"]
+  };
+  const sec = location.pathname.split("/")[1];
+  const c = U[sec];
+  const tip = document.querySelector(".lab-tip");
+  if (!c || !tip || document.querySelector(".lab-cert")) return;
+  const st = document.createElement("style");
+  st.textContent = ".lab-cert{display:block;margin-top:12px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.5}.lab-cert:hover{border-color:var(--label)}.lab-cert b{display:block;font:700 15px 'Space Grotesk',sans-serif}.lab-cert span{color:var(--muted)}.lab-cert i{font-style:normal;font-weight:600;color:var(--label)}";
+  document.head.appendChild(st);
+  const a = document.createElement("a");
+  a.className = "lab-cert"; a.href = c[1];
+  if (/^https?:/.test(c[1])) { a.target = "_blank"; a.rel = "noopener"; }
+  a.innerHTML = '<b>Need a certificate?</b><span>The labs stay free. For a certificate of completion, Q&amp;A with Vikas and lifetime access, take </span><i></i>';
+  a.querySelector("i").textContent = (c[1].startsWith("/") ? "" : "the ") + c[0] + (c[1].startsWith("/") ? " →" : " course on Udemy ↗");
+  tip.insertAdjacentElement("afterend", a);
+})();
