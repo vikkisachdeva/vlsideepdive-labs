@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VLSI Games · vlsideepdive</title>
-<meta name="description" content="Free browser games that teach STA, CDC, SDC, SVA, synthesis and physical design by making you fix real timing problems. By vlsideepdive.">
+<meta name="description" content="Free browser games that teach static timing analysis by making you fix real timing problems: setup, hold, skew, corners, OCV and clock gating. By vlsideepdive.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kit.css?v=71faa5e256">
+<link rel="stylesheet" href="kit.css?v=f8430e3c4d">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
 .hero p{color:var(--muted);font-size:18px;max-width:52ch}
@@ -31,7 +31,7 @@
   <div class="hero">
     <div>
       <h1>VLSI games</h1>
-      <p>Every game hands you something broken: a failing path, a racing short path, a glitching clock. You win by fixing it, and the numbers come from a real timing model.</p>
+      <p>Every game hands you something broken: a failing path, a racing short path, a glitching clock. You win by fixing it within a budget. More games on SDC, CDC, FIFOs, SVA, synthesis and physical design are on the way.</p>
     </div>
     <div class="mini" aria-hidden="true">
       <svg viewBox="0 0 400 150">
@@ -57,13 +57,7 @@ const A = [
     ['skew-surfer', 'Skew Surfer', 'Borrow time between stages with clock skew.', 3],
     ['corner-survivor', 'Corner Survivor', 'One set of ECOs that passes every PVT corner.', 3],
     ['ocv-squeeze', 'OCV Squeeze', 'Win back derate pessimism with CPPR.', 3],
-    ['gate-the-clock', 'Gate the Clock', 'Glitch-free clock gating and its setup check.', 3]], soon: [] },
-  { n: 'SDC and constraints', g: [], soon: ['Constrain the Clocks', 'IO Budget', 'Multicycle Mayhem', 'False Path Detective', 'Clock Groups Sorter', 'Mode Merge', 'Constraint Lint Cleanup'] },
-  { n: 'Clock domain crossing', g: [], soon: ['Synchronizer Builder', 'Bus Crossing Trap', 'Reconvergence Riddle', 'Pulse Catcher', 'Glitch on the Crossing', 'Reset Release Race'] },
-  { n: 'FIFOs', g: [], soon: ['FIFO Depth Calculator', 'Flag Fixer', 'Gray Pointer Crossing', 'Almost Full Tuner', 'Producer vs Consumer'] },
-  { n: 'SVA and coverage', g: [], soon: ['Catch the Bug', 'False Alarm Fixer', 'Vacuous Trap', 'Handshake Guardian', 'Sequence Builder', 'Coverage Closer', 'Liveness Hunt'] },
-  { n: 'Synthesis', g: [], soon: ['Synthesize This', 'Latch Hunter', 'Area vs Timing Tug', 'Share the Multiplier', 'Optimized Away', 'Pipeline It', 'FSM Encoding Shootout'] },
-  { n: 'Physical design', g: [], soon: ['Floorplan Packer', 'Congestion Traffic Jam', 'IR Drop City', 'Clock Tree Builder', 'Antenna Lightning', 'Crosstalk Neighbors', 'Tapeout Rush'] }
+    ['gate-the-clock', 'Gate the Clock', 'Glitch-free clock gating and its setup check.', 3]], soon: [] }
 ];
 const done = id => { try { return JSON.parse(localStorage.getItem('gk-done-' + id) || '[]').length; } catch (e) { return 0; } };
 document.getElementById('areas').innerHTML = A.map(a => `<section class="area"><h2>${a.n}</h2>
