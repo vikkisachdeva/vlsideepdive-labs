@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold Fixer · VLSI games</title>
+<meta name="description" content="Fix hold violations with delay cells without breaking setup or the area budget. A free STA game by vlsideepdive.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="gk-band" id="gk-top"></div>
+<div class="gk-band" style="padding-top:0"><div id="board"></div></div>
+<div class="gk-band">
+  <h2>What you are practising</h2>
+  <div class="learn">
+    <div><b>Hold is about the fast path</b><p>Hold fails when new data races through a short path and overwrites the value the capture flop is still holding.</p></div>
+    <div><b>Where you insert matters</b><p>A delay cell at the endpoint slows every path into that flop, long ones too. On the short branch it slows only the racer.</p></div>
+    <div><b>Fix hold, then re-check setup</b><p>A hold fix can push a long path into a setup violation. Recover it on the part of the long path that the short path does not share.</p></div>
+    <div><b>Corners pull apart</b><p>Hold is signed off at the fast corner, where your delay cells are weaker too. Setup is signed off at the slow corner.</p></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script src="eco.js"></script>
+<script>
+{
+const ff = (base, tsu, th) => ({ type: 'DFF', base, tsu, th, lock: true });
+const g = (type, base, x = {}) => Object.assign({ type, base, size: 1, vt: 'S' }, x);
+const lk = (base) => g('BUF', base, { lock: true });
+const tt = [{ n: 'TT', f: 1, checks: ['setup', 'hold'] }];
+function build(n, corners, T, budget) {
+  const cells = { F0: ff(0.35, 0.1, 0.05), F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), F3: ff(0.35, 0.1, 0.05),
+    C1: ff(0.35, 0.1, 0.46), C2: ff(0.35, 0.1, 0.46), C3: ff(0.35, 0.1, 0.51), B1: lk(0.06), B2: lk(0.03), B3: lk(0.04),
+    X1: g('AND2', 0.60), X2: g('OAI22', 0.70), Y1: g('AND2', 0.60), Y2: g('OAI22', 0.84), Z1: g('AND2', 0.60), Z2: g('OAI22', 0.80) };
+  const slots = { a1: { name: 'Short branch to C1', note: 'only F1 → C1 goes through here' }, e1: { name: 'C1 / D pin', note: 'every path into C1' },
+    e2: { name: 'C2 / D pin', note: 'every path into C2 (no private branch)' },
+    a3: { name: 'Short branch to C3', note: 'only F3 → C3' }, e3: { name: 'C3 / D pin', note: 'every path into C3' } };
+  const paths = [
+    { n: 'F1 → C1 (short)', from: 'F1', to: 'C1', T, unc: 0.05, check: ['hold'], stages: ['F1', 'B1', { slot: 'a1' }, { slot: 'e1' }] },
+    { n: 'F0 → C1 (long)', from: 'F0', to: 'C1', T, unc: 0.05, check: ['setup'], stages: ['F0', 'X1', 'X2', { slot: 'e1' }] },
+    { n: 'F2 → C2 (short)', from: 'F2', to: 'C2', T, unc: 0.05, check: ['hold'], stages: ['F2', 'B2', { slot: 'e2' }] },
+    { n: 'F0 → C2 (long)', from: 'F0', to: 'C2', T, unc: 0.05, check: ['setup'], stages: ['F0', 'Y1', 'Y2', { slot: 'e2' }] },
+    { n: 'F3 → C3 (short)', from: 'F3', to: 'C3', T, unc: 0.05, check: ['hold'], stages: ['F3', 'B3', { slot: 'a3' }, { slot: 'e3' }] },
+    { n: 'F0 → C3 (long)', from: 'F0', to: 'C3', T, unc: 0.05, check: ['setup'], stages: ['F0', 'Z1', 'Z2', { slot: 'e3' }] }];
+  const keep = n === 1 ? [0, 1] : [0, 1, 2, 3, 4, 5];
+  const P = keep.map(i => paths[i]);
+  const used = new Set(); P.forEach(p => p.stages.forEach(s => typeof s === 'string' ? used.add(s) : s.slot && used.add('slot:' + s.slot)));
+  const C = {}; for (const k in cells) if (used.has(k) || k.startsWith('C')) C[k] = cells[k];
+  const S = {}; for (const k in slots) if (used.has('slot:' + k)) S[k] = slots[k];
+  return { cells: C, slots: S, paths: P, corners, actions: ['size'], budget };
+}
+const LV = [
+  { t: 'One racer', d: 'F1 → C1 fails hold by 0.05 ns. Add delay where it only slows the short path. Area budget 9.', eco: build(1, tt, 2.0, { area: 9, moves: 3 }) },
+  { t: 'Three racers', d: 'Three hold violations. C2 has no private branch, so its fix also slows a long path with only 0.06 ns of setup slack. Area budget 31, five moves.', eco: build(3, tt, 2.0, { area: 31, moves: 5 }) },
+  { t: 'Fast and slow corners', d: 'Same design, now signed off for hold at FF (delays × 0.75) and setup at SS (× 1.25). Delay cells are weaker at FF too.', eco: build(3, [{ n: 'SS', f: 1.25, checks: ['setup'] }, { n: 'FF', f: 0.75, checks: ['hold'] }], 2.45, { area: 33, moves: 6 }) }
+];
+GK.mount({ id: 'hold-fixer', title: 'Hold Fixer',
+  lede: 'Short paths race new data into flops that are still holding the old value. Slow them down with delay cells, but every cell costs area and may hurt setup on the long paths.',
+  levels: LV,
+  onLevel: (i, L) => ECO.start(L.eco, document.getElementById('board'), E => GK.win(E.ok)) });
+}
+</script>
+</body>
+</html>

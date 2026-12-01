@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skew Surfer · VLSI games</title>
+<meta name="description" content="Borrow time between pipeline stages with clock skew. Add clock-tree buffers so every setup and hold check passes. A free STA game by vlsideepdive.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+.ff{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ff:first-child{border-top:0}
+.lat{font:500 18px 'JetBrains Mono',monospace;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="gk-band" id="gk-top"></div>
+<div class="gk-band" style="padding-top:0">
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel"><h2>Clock tree and data paths</h2><div class="fig" id="fig" style="min-height:360px"><svg id="tree" role="img" aria-label="Clock tree with buffers to each flop and data paths between flops"></svg></div></div>
+      <div class="panel"><h2>Checks</h2><div class="tblw"><table class="t" id="checks"></table></div></div>
+    </div>
+    <div class="stack">
+      <div class="panel"><h2>Clock latency per flop</h2><p class="mute" style="margin:0 0 6px;font-size:14px">Each clock buffer adds 0.05 ns before that flop's clock pin.</p><div id="ffs"></div></div>
+      <div class="panel" id="ecoBox" hidden><h2>Logic fix</h2><p class="mute" style="margin:0 0 8px;font-size:14px">You get one logic fix in total: −0.08 ns on one path's long route (and −0.02 ns on its short one).</p><div class="row" id="ecos"></div></div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="row"><button class="btn sm ghost" id="reset">Reset level</button></div>
+    </div>
+  </div>
+</div>
+<div class="gk-band">
+  <h2>What you are practising</h2>
+  <div class="learn">
+    <div><b>Setup likes a late capture clock</b><p>Delaying the capture flop's clock gives its incoming path more time: setup slack goes up by the skew.</p></div>
+    <div><b>Hold hates it</b><p>The same delay makes the capture flop hold the old value longer, so its hold slack goes down by exactly the same amount.</p></div>
+    <div><b>Borrowing has a neighbour</b><p>A later clock on F2 also launches F2's outgoing path later, taking time from the next stage.</p></div>
+    <div><b>Loops can't borrow</b><p>Around a loop the skews add up to zero. If the loop as a whole is short of time, only a real logic fix helps.</p></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const STEP = 0.05, TSU = 0.05, TH = 0.05;
+const LV = [
+  { t: 'Borrow from the clock', d: 'F1 → F2 fails setup by 0.10 ns. Add buffers in F2\'s clock branch until both setup and hold pass.',
+    T: 1.0, ffs: ['F1', 'F2'], paths: [{ a: 'F1', b: 'F2', max: 1.05, min: 0.30 }] },
+  { t: 'Pay it forward', d: 'Three stages. Borrowing for F1 → F2 takes time from F2 → F3. Make all four checks pass.',
+    T: 1.0, ffs: ['F1', 'F2', 'F3'], paths: [{ a: 'F1', b: 'F2', max: 1.05, min: 0.30 }, { a: 'F2', b: 'F3', max: 0.90, min: 0.12 }] },
+  { t: 'The loop', d: 'F3 feeds back to F1. Skew alone can\'t fix a loop that is short of time overall. Use one logic fix, then balance the clocks.',
+    T: 1.0, ffs: ['F1', 'F2', 'F3'], eco: true, paths: [{ a: 'F1', b: 'F2', max: 1.05, min: 0.30 }, { a: 'F2', b: 'F3', max: 0.90, min: 0.12 }, { a: 'F3', b: 'F1', max: 0.95, min: 0.20 }] }
+];
+let L, S;
+const fmt = v => (v < -0.004 ? '−' : '') + Math.abs(v).toFixed(2);
+function checks() {
+  return L.paths.map((p, i) => {
+    const fx = S.fix[i] ? 1 : 0, la = S.lat[p.a] * STEP, lb = S.lat[p.b] * STEP;
+    const mx = p.max - 0.08 * fx, mn = p.min - 0.02 * fx;
+    const su = Math.round((L.T + lb - la - mx - TSU) * 100) / 100, ho = Math.round((la + mn - lb - TH) * 100) / 100;
+    return { p, i, su, ho, mx, mn };
+  });
+}
+function draw() {
+  const s = $('tree'), W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+  const n = L.ffs.length, C = checks();
+  const fx = i => W * (i + 0.5) / n, fy = H * 0.72, root = { x: W / 2, y: 28 };
+  let g = `<circle cx="${root.x}" cy="${root.y}" r="10" fill="var(--clk)"/><text x="${root.x + 16}" y="${root.y + 5}" fill="var(--muted)" font-size="13">clock root</text>`;
+  L.ffs.forEach((f, i) => {
+    const x = fx(i), k = S.lat[f], top = root.y + 10, mid = top + 30, bot = fy - 36;
+    g += `<path d="M${root.x} ${top} V${mid} H${x} V${bot}" fill="none" stroke="var(--clk)" stroke-width="3"/>`;
+    const sp = (bot - mid - 10) / Math.max(k, 1);
+    for (let j = 0; j < k; j++) { const y = mid + 8 + j * Math.min(sp, 22); g += `<path d="M${x - 9} ${y} h18 l-9 14z" fill="var(--clk)" stroke="var(--panel)" stroke-width="1.5"/>`; }
+    g += `<rect x="${x - 34}" y="${fy - 36}" width="68" height="56" rx="10" fill="var(--panel)" stroke="var(--text)" stroke-width="2"/>
+      <text x="${x}" y="${fy - 4}" text-anchor="middle" font-weight="700" font-size="16" fill="var(--text)">${f}</text>
+      <text x="${x}" y="${fy + 13}" text-anchor="middle" font-size="12" fill="var(--muted)">+${(k * STEP).toFixed(2)} ns</text>`;
+  });
+  C.forEach(c => {
+    const ia = L.ffs.indexOf(c.p.a), ib = L.ffs.indexOf(c.p.b), ok = c.su >= 0 && c.ho >= 0;
+    const col = ok ? 'var(--ok)' : 'var(--bad)';
+    if (ib > ia) {
+      const x1 = fx(ia) + 34, x2 = fx(ib) - 34, y = fy - 8;
+      g += `<path d="M${x1} ${y} H${x2 - 8}" stroke="${col}" stroke-width="3"/><path d="M${x2 - 10} ${y - 6} l10 6 l-10 6z" fill="${col}"/>`;
+      g += `<text x="${(x1 + x2) / 2}" y="${y - 10}" text-anchor="middle" font-size="12" fill="${col}">${c.mx.toFixed(2)} ns</text>`;
+    } else {
+      const x1 = fx(ia), x2 = fx(ib), y = fy + 20, yb = Math.min(H - 14, fy + 54);
+      g += `<path d="M${x1} ${y} V${yb} H${x2} V${y + 10}" fill="none" stroke="${col}" stroke-width="3"/><path d="M${x2 - 6} ${y + 12} l6 -10 l6 10z" fill="${col}"/>`;
+      g += `<text x="${(x1 + x2) / 2}" y="${yb - 6}" text-anchor="middle" font-size="12" fill="${col}">loop path ${c.mx.toFixed(2)} ns</text>`;
+    }
+  });
+  s.innerHTML = g;
+}
+function render() {
+  const C = checks();
+  $('checks').innerHTML = `<tr><th>Path</th><th class="r">Logic max / min</th><th class="r">Setup</th><th class="r">Hold</th></tr>` + C.map(c =>
+    `<tr><td>${c.p.a} → ${c.p.b}</td><td class="r num">${c.mx.toFixed(2)} / ${c.mn.toFixed(2)}</td><td class="r num ${c.su < 0 ? 'bad' : 'ok'}">${fmt(c.su)}</td><td class="r num ${c.ho < 0 ? 'bad' : 'ok'}">${fmt(c.ho)}</td></tr>`).join('') +
+    `<tr><td colspan="4" class="mute" style="font-size:13px">Period ${L.T.toFixed(2)} ns · setup = T + L<sub>capture</sub> − L<sub>launch</sub> − max − ${TSU} · hold = L<sub>launch</sub> + min − L<sub>capture</sub> − ${TH}</td></tr>`;
+  $('ffs').innerHTML = L.ffs.map(f => `<div class="ff"><div><b>${f}</b> <span class="lat">${(S.lat[f] * STEP).toFixed(2)} ns</span><div class="mute" style="font-size:13px">${S.lat[f]} buffer${S.lat[f] === 1 ? '' : 's'}</div></div>
+    <div class="row"><button class="btn sm ghost" data-f="${f}" data-d="-1" ${S.lat[f] ? '' : 'disabled'}>− buffer</button><button class="btn sm ghost" data-f="${f}" data-d="1" ${S.lat[f] >= 12 ? 'disabled' : ''}>+ buffer</button></div></div>`).join('');
+  $('ffs').querySelectorAll('button').forEach(b => b.onclick = () => { S.lat[b.dataset.f] += +b.dataset.d; render(); });
+  $('ecoBox').hidden = !L.eco;
+  if (L.eco) {
+    $('ecos').innerHTML = L.paths.map((p, i) => `<button class="btn sm ${S.fix[i] ? '' : 'ghost'}" data-i="${i}" ${S.fix.some(Boolean) && !S.fix[i] ? 'disabled' : ''}>${S.fix[i] ? 'Undo fix ' : 'Fix '}${p.a} → ${p.b}</button>`).join('');
+    $('ecos').querySelectorAll('button').forEach(b => b.onclick = () => { S.fix[+b.dataset.i] = !S.fix[+b.dataset.i]; render(); });
+  }
+  const ok = C.every(c => c.su >= 0 && c.ho >= 0);
+  let tip = '';
+  if (!ok && L.eco && !S.fix.some(Boolean)) {
+    const total = L.paths.length * L.T - L.paths.reduce((a, p) => a + p.max + TSU, 0);
+    tip = ` Around the loop the skews cancel: total setup slack is ${fmt(total)} ns whatever you do with the clocks.`;
+  }
+  $('msg').className = 'msg ' + (ok ? 'ok' : 'bad');
+  $('msg').textContent = ok ? 'Every setup and hold check passes. Level complete!' : `${C.filter(c => c.su < 0).length} setup and ${C.filter(c => c.ho < 0).length} hold check${C.filter(c => c.ho < 0).length === 1 ? '' : 's'} failing.` + tip;
+  draw(); GK.win(ok);
+}
+$('reset').onclick = () => GK.load(GK.level());
+new ResizeObserver(draw).observe($('fig'));
+GK.mount({ id: 'skew-surfer', title: 'Skew Surfer',
+  lede: 'Clock skew moves time from one pipeline stage to the next. Add buffers in the clock tree so slow stages borrow from fast ones, without letting any hold check fail.',
+  levels: LV, onLevel: (i, l) => { L = l; S = { lat: Object.fromEntries(l.ffs.map(f => [f, 0])), fix: l.paths.map(() => false) }; render(); } });
+}
+</script>
+</body>
+</html>

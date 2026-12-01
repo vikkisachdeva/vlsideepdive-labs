@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate the Clock · VLSI games</title>
+<meta name="description" content="Make a glitch-free gated clock, then fix a late enable with a clock gating setup check. A free STA game by vlsideepdive.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>.scope{background:var(--glass);border-radius:16px;padding:14px;color:var(--gink)}.seg-tog{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg-tog button{border:0;background:transparent;color:var(--text);font:600 14px Inter;padding:10px 14px;min-height:44px;cursor:pointer}.seg-tog button[aria-pressed=true]{background:var(--text);color:var(--bg)}</style>
+</head>
+<body>
+<div class="gk-band" id="gk-top"></div>
+<div class="gk-band" style="padding-top:0">
+  <div id="l1" class="grid2">
+    <div class="scope"><div class="fig" id="fig" style="min-height:300px"><svg id="wave" role="img" aria-label="Waveforms of CLK, EN, latched enable and gated clock"></svg></div></div>
+    <div class="stack">
+      <div class="panel"><h2>Clock gate</h2>
+        <div class="seg-tog" role="group" aria-label="Gate type"><button data-g="and">Plain AND gate</button><button data-g="icg">Latch + AND (ICG)</button></div>
+        <label style="display:block;margin-top:14px;font-weight:600">EN switches at <span class="num" id="teo"></span><input type="range" id="te" min="5" max="245" step="1"></label>
+        <p class="mute" style="font-size:14px;margin:4px 0 0">Drag to change when the enable rises (it falls again 120 time units later).</p>
+        <div class="row" style="margin-top:12px"><button class="btn" id="stress">Run stress test</button></div>
+      </div>
+      <div class="msg" id="msg1" role="status"></div>
+    </div>
+  </div>
+  <div id="l2" class="grid2" hidden>
+    <div class="stack">
+      <div class="panel"><h2>Clock gating setup check</h2><div id="bar2"></div><div class="tblw" style="margin-top:12px"><table class="t" id="math2"></table></div></div>
+    </div>
+    <div class="stack">
+      <div class="panel"><h2>Your moves</h2>
+        <div class="stack">
+          <div class="row"><button class="btn sm ghost" id="down">Move ICG closer to flops (+0.10 ns clock)</button><button class="btn sm ghost" id="upicg">Move back</button></div>
+          <div class="row"><button class="btn sm ghost" id="retime">Retime a gate before the enable flop (−0.15 ns)</button></div>
+          <div class="row"><button class="btn sm ghost" id="size">Upsize enable logic (−0.05 ns)</button></div>
+        </div>
+        <div class="meter" style="margin-top:12px"><div><small>Gating setup slack</small><output id="su2"></output></div><div><small>ICG copies</small><output id="cp2"></output></div><div><small>Flop changes</small><output id="rt2"></output></div></div>
+      </div>
+      <div class="msg" id="msg2" role="status"></div>
+      <div class="row"><button class="btn sm ghost" id="reset2">Reset level</button></div>
+    </div>
+  </div>
+</div>
+<div class="gk-band">
+  <h2>What you are practising</h2>
+  <div class="learn">
+    <div><b>An AND gate can chop the clock</b><p>If EN changes while CLK is high, the output pulse is cut short. That runt pulse can clock some flops and not others.</p></div>
+    <div><b>The latch holds EN steady</b><p>An integrated clock gate latches EN while CLK is low, so EN can only change the gated clock between pulses.</p></div>
+    <div><b>Clock gating setup</b><p>EN must reach the ICG before the clock edge at the ICG. ICGs usually sit near the root, so their clock arrives early and the check is tight.</p></div>
+    <div><b>Moving the ICG has a cost</b><p>Placing the gate nearer the flops gives EN more time, but needs a copy of the ICG for each group of flops.</p></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const P = 100, HI = 50, LEN = 120;
+const LV = [
+  { t: 'Glitch hunt', d: 'Make the plain AND gate chop a clock pulse, then switch to the ICG and pass the stress test with zero glitches.', k: 1 },
+  { t: 'The late enable', d: 'EN reaches the ICG 0.30 ns after its clock edge. Make the gating setup slack positive with at most 3 ICG copies and 1 retiming.', k: 2, retMax: 1, copyMax: 3 },
+  { t: 'Tight budget', d: 'The same check with a 0.9 ns period. Two ICG copies, two retimings, one upsize.', k: 2, T: 0.9, retMax: 2, copyMax: 2, sizeMax: 1 }
+];
+let L, S;
+// ---- level 1: waveforms
+const clk = t => (t % P) < HI ? 1 : 0;
+const en = (t, te) => (t >= te && t < te + LEN) ? 1 : 0;
+function sim(te, gate) {
+  const out = [], enl = [];
+  let latched = 0;
+  for (let t = 0; t <= 300; t++) {
+    if (!clk(t)) latched = en(t, te);
+    const e = gate === 'icg' ? latched : en(t, te);
+    enl.push(e); out.push(clk(t) & e);
+  }
+  // glitch = a high pulse on GCLK that is not exactly HI long (inside the window)
+  let glitches = 0, run = 0;
+  for (let t = 0; t <= 300; t++) { if (out[t]) run++; else { if (run && run !== HI) glitches++; run = 0; } }
+  return { out, enl, glitches };
+}
+function draw1() {
+  const s = $('wave'), W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+  const L0 = 64, R = 12, T = 14, rh = (H - T - 10) / 4;
+  const X = t => L0 + t / 300 * (W - L0 - R);
+  const r = sim(S.te, S.gate);
+  const trace = (f, i, col) => { let d = '', prev = null; for (let t = 0; t <= 300; t++) { const v = f(t); const y = T + i * rh + (v ? rh * .2 : rh * .75); if (prev === null) d += `M${X(t)} ${y}`; else if (v !== prev) d += ` H${X(t)} V${y}`; prev = v; } d += ` H${X(300)}`; return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5"/>`; };
+  let g = '';
+  ['CLK', 'EN', S.gate === 'icg' ? 'EN latched' : 'EN at gate', 'GCLK'].forEach((n, i) => g += `<text x="6" y="${T + i * rh + rh * .55}" fill="var(--gmute)" font-size="13">${n}</text>`);
+  for (let c = 0; c < 3; c++) g += `<rect x="${X(c * P)}" y="${T}" width="${X(c * P + HI) - X(c * P)}" height="${H - T - 10}" fill="#ffffff" opacity=".035"/>`;
+  g += trace(clk, 0, 'var(--clk)') + trace(t => en(t, S.te), 1, 'var(--dat)') + trace(t => r.enl[t], 2, 'var(--dat)');
+  g += trace(t => r.out[t], 3, r.glitches ? 'var(--win)' : 'var(--ok)');
+  g += `<circle cx="${X(S.te)}" cy="${T + rh + rh * .47}" r="8" fill="var(--dat)" stroke="var(--glass)" stroke-width="3"/>`;
+  if (r.glitches) g += `<text x="${W - R}" y="${H - 14}" text-anchor="end" fill="var(--win)" font-size="14" font-weight="700">${r.glitches} chopped pulse${r.glitches > 1 ? 's' : ''}</text>`;
+  s.innerHTML = g; s._X = X; s._L = L0; s._R = R;
+}
+function render1() {
+  document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === S.gate));
+  $('te').value = S.te; $('teo').textContent = S.te;
+  const r = sim(S.te, S.gate);
+  if (S.gate === 'and' && r.glitches) S.saw = true;
+  const m = $('msg1');
+  if (S.pass) { m.className = 'msg ok'; m.textContent = 'Stress test: 241 enable timings, zero glitches. Level complete!'; }
+  else if (S.fail) { m.className = 'msg bad'; m.textContent = S.fail; }
+  else { m.className = 'msg ' + (r.glitches ? 'bad' : ''); m.textContent = r.glitches ? 'EN changed while CLK was high: the gated clock pulse was chopped.' : S.saw ? 'You found the glitch. Now switch to the ICG and run the stress test.' : 'Clean so far. Move EN into a high phase of CLK.'; }
+  draw1(); GK.win(S.pass);
+}
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.gate = b.dataset.g; S.pass = false; S.fail = ''; render1(); });
+$('te').oninput = e => { S.te = +e.target.value; S.pass = false; S.fail = ''; render1(); };
+$('stress').onclick = () => {
+  let bad = 0; for (let te = 5; te <= 245; te++) bad += sim(te, S.gate).glitches ? 1 : 0;
+  if (!S.saw) { S.fail = 'First find a glitch with the plain AND gate.'; S.pass = false; }
+  else if (bad) { S.fail = `${bad} of 241 enable timings chopped a clock pulse.`; S.pass = false; }
+  else { S.pass = true; S.fail = ''; }
+  render1();
+};
+const sv = $('wave'); let drag = false;
+const setT = e => { const r = sv.getBoundingClientRect(); const t = (e.clientX - r.left - sv._L) / (r.width - sv._L - sv._R) * 300; S.te = Math.round(Math.max(5, Math.min(245, t))); S.pass = false; S.fail = ''; render1(); };
+sv.addEventListener('pointerdown', e => { drag = true; sv.setPointerCapture(e.pointerId); setT(e); });
+sv.addEventListener('pointermove', e => drag && setT(e));
+sv.addEventListener('pointerup', () => drag = false);
+new ResizeObserver(() => L && L.k === 1 && draw1()).observe($('fig'));
+// ---- level 2/3: clock gating setup
+function calc2() {
+  const T = L.T || 1.0, lff = 0.6, cq = 0.30, logic = 0.52 - 0.15 * S.ret - 0.05 * S.size, licg = 0.2 + 0.1 * S.down, tcg = 0.08;
+  const arr = lff + cq + logic, req = T + licg - tcg;
+  return { T, lff, cq, logic, licg, tcg, arr, req, su: Math.round((req - arr) * 100) / 100, copies: 1 + S.down };
+}
+function render2() {
+  const c = calc2(), fmt = v => (v < -0.004 ? '−' : '') + Math.abs(v).toFixed(2);
+  const span = Math.max(c.arr, c.req) * 1.08;
+  $('bar2').innerHTML = `<div class="pth"><div class="row" style="justify-content:space-between"><b>Enable flop → ICG / EN</b><span class="chip ${c.su < 0 ? 'bad' : 'ok'}">gating setup ${fmt(c.su)} ns</span></div>
+    <div class="track"><div class="segs" style="width:${c.arr / span * 100}%"><div class="seg wire" style="flex:${c.lff}"><span>clock to flop</span></div><div class="seg ff" style="flex:${c.cq}"><span>clk→Q</span></div><div class="seg" style="flex:${c.logic}"><span>enable logic</span></div></div>
+    <div class="req" style="left:${c.req / span * 100}%"><i>required ${c.req.toFixed(2)}</i></div></div></div>`;
+  $('math2').innerHTML = `<tr><th>Term</th><th class="r">ns</th></tr><tr><td>Next clock edge at the ICG (T + ICG latency ${c.licg.toFixed(2)})</td><td class="r num">${(c.T + c.licg).toFixed(2)}</td></tr><tr><td>Gating setup time of the ICG</td><td class="r num">−${c.tcg.toFixed(2)}</td></tr><tr><td>EN arrival (flop clock ${c.lff} + clk→Q ${c.cq} + logic ${c.logic.toFixed(2)})</td><td class="r num">−${c.arr.toFixed(2)}</td></tr><tr><td><b>Slack</b></td><td class="r num ${c.su < 0 ? 'bad' : 'ok'}"><b>${fmt(c.su)}</b></td></tr>`;
+  $('su2').textContent = fmt(c.su) + ' ns'; $('su2').className = c.su < 0 ? 'bad' : 'ok';
+  $('cp2').textContent = `${c.copies} / ${L.copyMax}`; $('rt2').textContent = `${S.ret} / ${L.retMax}`;
+  $('down').disabled = c.copies >= L.copyMax; $('upicg').disabled = !S.down; $('retime').disabled = S.ret >= L.retMax; $('size').disabled = S.size >= (L.sizeMax || 0);
+  const ok = c.su >= 0;
+  $('msg2').className = 'msg ' + (ok ? 'ok' : 'bad');
+  $('msg2').textContent = ok ? 'EN arrives in time and every flop still gets a clean gated clock. Level complete!' : `EN is ${Math.abs(c.su).toFixed(2)} ns late at the ICG.`;
+  GK.win(ok);
+}
+$('down').onclick = () => { S.down++; render2(); }; $('upicg').onclick = () => { S.down--; render2(); };
+$('retime').onclick = () => { S.ret++; render2(); }; $('size').onclick = () => { S.size++; render2(); };
+$('reset2').onclick = () => GK.load(GK.level());
+GK.mount({ id: 'gate-the-clock', title: 'Gate the Clock',
+  lede: 'Clock gating saves power by stopping the clock to idle flops. Done with a plain AND gate it chops pulses; done right it adds a timing check of its own.',
+  levels: LV, onLevel: (i, l) => { L = l; $('l1').hidden = l.k !== 1; $('l2').hidden = l.k !== 2;
+    if (l.k === 1) { S = { gate: 'and', te: 20, saw: false, pass: false, fail: '' }; render1(); } else { S = { down: 0, ret: 0, size: 0 }; render2(); } } });
+}
+</script>
+</body>
+</html>

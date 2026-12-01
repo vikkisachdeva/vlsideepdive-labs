@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLSI Games · vlsideepdive</title>
+<meta name="description" content="Free browser games that teach STA, CDC, SDC, SVA, synthesis and physical design by making you fix real timing problems. By vlsideepdive.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{color:var(--muted);font-size:18px;max-width:52ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+.card{display:grid;gap:6px;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card b{font:700 20px 'Space Grotesk',sans-serif}
+.card span{color:var(--muted);font-size:15px}
+.card small{font:600 13px Inter;color:var(--accent)}
+.area{margin-top:30px}
+.soon{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.soon span{font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:4px 10px}
+.mini{background:var(--glass);border-radius:16px;padding:16px;color:var(--gink)}
+.mini svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="gk-band">
+  <a class="gk-back" href="/">← vlsideepdive labs</a>
+  <div class="hero">
+    <div>
+      <h1>VLSI games</h1>
+      <p>Every game hands you something broken: a failing path, a racing short path, a glitching clock. You win by fixing it, and the numbers come from a real timing model.</p>
+    </div>
+    <div class="mini" aria-hidden="true">
+      <svg viewBox="0 0 400 150">
+        <text x="0" y="22" fill="#8fb0b5" font-size="13" font-family="Inter">setup slack</text>
+        <rect x="0" y="34" width="400" height="34" rx="8" fill="#13262a"/>
+        <rect x="0" y="34" width="70" height="34" rx="6" fill="#6d4ad6"/><rect x="72" y="34" width="90" height="34" rx="6" fill="#3d7bd9"/><rect x="164" y="34" width="60" height="34" rx="6" fill="#2a9d8f"/><rect x="226" y="34" width="110" height="34" rx="6" fill="#3d7bd9"/>
+        <line x1="320" y1="26" x2="320" y2="76" stroke="#e5484d" stroke-width="3"/>
+        <text x="324" y="96" fill="#e5484d" font-size="13" font-family="Inter">−0.16 ns</text>
+        <path d="M30 120 H120 V100 H210 V120 H300 V100 H390" fill="none" stroke="#ffb020" stroke-width="3"/>
+        <text x="0" y="145" fill="#8fb0b5" font-size="13" font-family="Inter">fix it to win</text>
+      </svg>
+    </div>
+  </div>
+  <div id="areas"></div>
+</div>
+<script>
+{
+const A = [
+  { n: 'Static timing analysis', g: [
+    ['inside-the-flop', 'Inside the Flop', 'Open a flop, find its setup window and make setup negative.', 5],
+    ['slack-doctor', 'Slack Doctor', 'Fix a failing setup path with a few ECO moves.', 3],
+    ['hold-fixer', 'Hold Fixer', 'Slow the racing short paths without breaking setup.', 3],
+    ['skew-surfer', 'Skew Surfer', 'Borrow time between stages with clock skew.', 3],
+    ['corner-survivor', 'Corner Survivor', 'One set of ECOs that passes every PVT corner.', 3],
+    ['ocv-squeeze', 'OCV Squeeze', 'Win back derate pessimism with CPPR.', 3],
+    ['gate-the-clock', 'Gate the Clock', 'Glitch-free clock gating and its setup check.', 3]], soon: [] },
+  { n: 'SDC and constraints', g: [], soon: ['Constrain the Clocks', 'IO Budget', 'Multicycle Mayhem', 'False Path Detective', 'Clock Groups Sorter', 'Mode Merge', 'Constraint Lint Cleanup'] },
+  { n: 'Clock domain crossing', g: [], soon: ['Synchronizer Builder', 'Bus Crossing Trap', 'Reconvergence Riddle', 'Pulse Catcher', 'Glitch on the Crossing', 'Reset Release Race'] },
+  { n: 'FIFOs', g: [], soon: ['FIFO Depth Calculator', 'Flag Fixer', 'Gray Pointer Crossing', 'Almost Full Tuner', 'Producer vs Consumer'] },
+  { n: 'SVA and coverage', g: [], soon: ['Catch the Bug', 'False Alarm Fixer', 'Vacuous Trap', 'Handshake Guardian', 'Sequence Builder', 'Coverage Closer', 'Liveness Hunt'] },
+  { n: 'Synthesis', g: [], soon: ['Synthesize This', 'Latch Hunter', 'Area vs Timing Tug', 'Share the Multiplier', 'Optimized Away', 'Pipeline It', 'FSM Encoding Shootout'] },
+  { n: 'Physical design', g: [], soon: ['Floorplan Packer', 'Congestion Traffic Jam', 'IR Drop City', 'Clock Tree Builder', 'Antenna Lightning', 'Crosstalk Neighbors', 'Tapeout Rush'] }
+];
+const done = id => { try { return JSON.parse(localStorage.getItem('gk-done-' + id) || '[]').length; } catch (e) { return 0; } };
+document.getElementById('areas').innerHTML = A.map(a => `<section class="area"><h2>${a.n}</h2>
+  ${a.g.length ? `<div class="cards">${a.g.map(([id, t, d, n]) => { const k = done(id); return `<a class="card" href="${id}.html"><b>${t}</b><span>${d}</span><small>${k ? `${k} of ${n} levels done` : `${n} levels`}</small></a>`; }).join('')}</div>` : ''}
+  ${a.soon.length ? `<div class="soon">${a.soon.map(s => `<span>${s} · coming soon</span>`).join('')}</div>` : ''}</section>`).join('');
+}
+</script>
+</body>
+</html>

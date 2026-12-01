@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCV Squeeze · VLSI games</title>
+<meta name="description" content="On-chip variation derates eat your slack. Recover it with CPPR and a smarter clock tree. A free STA game by vlsideepdive.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="gk-band" id="gk-top"></div>
+<div class="gk-band" style="padding-top:0">
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel"><h2>Clock tree</h2><div class="fig" id="fig" style="min-height:330px"><svg id="tree" role="img" aria-label="Clock tree with a common trunk splitting to the launch and capture flops"></svg></div></div>
+      <div class="panel"><h2>How the slack is computed</h2><div class="tblw"><table class="t" id="math"></table></div></div>
+    </div>
+    <div class="stack">
+      <div class="panel"><h2>Your moves</h2>
+        <div class="stack">
+          <div class="row"><button class="btn sm ghost" id="cppr"></button><span class="mute" style="font-size:14px">Common path pessimism removal</span></div>
+          <div class="row"><button class="btn sm ghost" id="down">Move split down ↓</button><button class="btn sm ghost" id="up">Move split up ↑</button></div>
+          <p class="mute" style="font-size:14px;margin:0">Moving the split down turns one buffer of each branch into one shared trunk buffer. Total latency stays the same.</p>
+          <div class="row"><button class="btn sm ghost" id="opt">Optimize data path (−0.05 ns)</button><span class="mute" style="font-size:14px" id="optn"></span></div>
+        </div>
+        <div class="meter" style="margin-top:12px"><div><small>Setup slack</small><output id="su"></output></div><div id="hoBox"><small>Hold slack</small><output id="ho"></output></div><div><small>Moves</small><output id="mv"></output></div></div>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="row"><button class="btn sm ghost" id="reset">Reset level</button></div>
+    </div>
+  </div>
+</div>
+<div class="gk-band">
+  <h2>What you are practising</h2>
+  <div class="learn">
+    <div><b>Derates assume the worst</b><p>For setup, STA makes the launch clock and data late (here ×1.10) and the capture clock early (×0.90). Real silicon is rarely that unlucky everywhere.</p></div>
+    <div><b>A shared buffer can't be both</b><p>A buffer in the common trunk can't be slow for the launch flop and fast for the capture flop at the same moment. CPPR gives that pessimism back.</p></div>
+    <div><b>Split late</b><p>The more of the clock tree two flops share, the more CPPR recovers. Clock tree synthesis tries to keep related flops on the same branch.</p></div>
+    <div><b>Hold gets it too</b><p>Hold uses the opposite derates and needs the same credit. CPPR applies to both checks.</p></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const BUF = 0.20, TSU = 0.05, TH = 0.05, UNC = 0.10;
+const LV = [
+  { t: 'Turn on CPPR', d: 'With ×1.10 / ×0.90 derates the path fails setup by 0.07 ns. Recover it without touching the data path.', T: 1.5, D: 1.15, Dmin: 0.4, depth: 4, common: 1, late: 1.1, early: 0.9, hold: false, moves: 4, opt: 0 },
+  { t: 'Split later', d: 'Now 0.12 ns short. CPPR alone is not enough: share more of the tree. Keep hold clean too.', T: 1.5, D: 1.19, Dmin: 0.12, depth: 4, common: 1, late: 1.1, early: 0.9, hold: true, moves: 5, opt: 0 },
+  { t: 'Tight signoff', d: 'A 12% derate, a short hold path and only three moves. One data-path optimization is allowed.', T: 1.5, D: 1.10, Dmin: 0.20, depth: 4, common: 0, late: 1.12, early: 0.88, hold: true, moves: 3, opt: 1 }
+];
+let L, S;
+const fmt = v => (v < -0.004 ? '−' : '') + Math.abs(v).toFixed(2);
+function calc() {
+  const com = S.common * BUF, br = (L.depth - S.common) * BUF, D = L.D - 0.05 * S.opt, Dmin = L.Dmin;
+  const launchL = (com + br) * L.late, dataL = D * L.late, capE = (com + br) * L.early;
+  const cppr = S.cppr ? com * (L.late - L.early) : 0;
+  const su = L.T + capE - UNC - TSU - launchL - dataL + cppr;
+  const launchE = (com + br) * L.early, dataE = Dmin * L.early, capL = (com + br) * L.late;
+  const ho = launchE + dataE - capL - TH + cppr;
+  return { com, br, D, launchL, dataL, capE, cppr, su: Math.round(su * 100) / 100, ho: Math.round(ho * 100) / 100, launchE, dataE, capL };
+}
+function draw() {
+  const s = $('tree'), W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+  const n = L.depth, cm = S.common, c = calc();
+  const step = Math.min(56, (H - 120) / (n + 1)), x0 = W / 2, y0 = 26;
+  let g = `<circle cx="${x0}" cy="${y0}" r="10" fill="var(--clk)"/><text x="${x0 + 16}" y="${y0 + 5}" font-size="13" fill="var(--muted)">clock root</text>`;
+  const ySplit = y0 + 16 + cm * step;
+  if (cm) g += `<rect x="${x0 - 46}" y="${y0 + 12}" width="92" height="${cm * step}" rx="10" fill="${S.cppr ? 'var(--okfill)' : 'var(--soft)'}"/><text x="${x0 + 54}" y="${y0 + 18 + cm * step / 2}" font-size="13" fill="${S.cppr ? 'var(--ok)' : 'var(--muted)'}">common ${cm}×${BUF.toFixed(2)} ns${S.cppr ? ' · CPPR +' + c.cppr.toFixed(3) : ''}</text>`;
+  g += `<path d="M${x0} ${y0 + 10} V${ySplit}" stroke="var(--clk)" stroke-width="3"/>`;
+  for (let j = 0; j < cm; j++) { const y = y0 + 18 + j * step; g += `<path d="M${x0 - 10} ${y} h20 l-10 16z" fill="var(--clk)"/>`; }
+  const xl = W * 0.22, xr = W * 0.78, yf = H - 70;
+  g += `<path d="M${x0} ${ySplit} H${xl} V${yf} M${x0} ${ySplit} H${xr} V${yf}" fill="none" stroke="var(--clk)" stroke-width="3"/><circle cx="${x0}" cy="${ySplit}" r="5" fill="var(--clk)"/>`;
+  const nb = n - cm, sp = (yf - ySplit - 20) / Math.max(nb, 1);
+  for (let j = 0; j < nb; j++) { const y = ySplit + 10 + j * Math.min(sp, step); g += `<path d="M${xl - 10} ${y} h20 l-10 16z" fill="var(--clk)"/><path d="M${xr - 10} ${y} h20 l-10 16z" fill="var(--clk)"/>`; }
+  g += `<text x="${xl - 16}" y="${ySplit + 18}" text-anchor="end" font-size="13" fill="var(--bad)">late ×${L.late.toFixed(2)}</text><text x="${xr + 16}" y="${ySplit + 18}" font-size="13" fill="var(--dat)">early ×${L.early.toFixed(2)}</text>`;
+  g += `<rect x="${xl - 40}" y="${yf}" width="80" height="44" rx="10" fill="var(--panel)" stroke="var(--text)" stroke-width="2"/><text x="${xl}" y="${yf + 27}" text-anchor="middle" font-weight="700" fill="var(--text)">Launch</text>`;
+  g += `<rect x="${xr - 40}" y="${yf}" width="80" height="44" rx="10" fill="var(--panel)" stroke="var(--text)" stroke-width="2"/><text x="${xr}" y="${yf + 27}" text-anchor="middle" font-weight="700" fill="var(--text)">Capture</text>`;
+  g += `<path d="M${xl + 40} ${yf + 22} H${xr - 48}" stroke="${c.su >= 0 ? 'var(--ok)' : 'var(--bad)'}" stroke-width="3"/><path d="M${xr - 50} ${yf + 16} l10 6 l-10 6z" fill="${c.su >= 0 ? 'var(--ok)' : 'var(--bad)'}"/>`;
+  g += `<text x="${(xl + xr) / 2}" y="${yf + 14}" text-anchor="middle" font-size="13" fill="var(--muted)">data ${c.D.toFixed(2)} ns</text>`;
+  s.innerHTML = g;
+}
+function render() {
+  const c = calc();
+  $('cppr').textContent = S.cppr ? 'CPPR: on' : 'CPPR: off';
+  $('cppr').className = 'btn sm ' + (S.cppr ? '' : 'ghost');
+  $('down').disabled = S.common >= L.depth - 1 || S.mv >= L.moves; $('up').disabled = S.common <= 0 || S.mv >= L.moves;
+  $('cppr').disabled = S.mv >= L.moves && !S.cppr;
+  $('opt').disabled = S.opt >= L.opt || S.mv >= L.moves; $('optn').textContent = L.opt ? `${L.opt - S.opt} left` : 'not allowed this level';
+  $('su').textContent = fmt(c.su) + ' ns'; $('su').className = c.su < 0 ? 'bad' : 'ok';
+  $('hoBox').hidden = !L.hold; $('ho').textContent = fmt(c.ho) + ' ns'; $('ho').className = c.ho < 0 ? 'bad' : 'ok';
+  $('mv').textContent = `${S.mv} / ${L.moves}`;
+  $('math').innerHTML = `<tr><th>Setup term</th><th class="r">ns</th></tr>
+    <tr><td>Clock period</td><td class="r num">+${L.T.toFixed(2)}</td></tr>
+    <tr><td>Capture clock, early ×${L.early}</td><td class="r num">+${c.capE.toFixed(3)}</td></tr>
+    <tr><td>Launch clock, late ×${L.late}</td><td class="r num">−${c.launchL.toFixed(3)}</td></tr>
+    <tr><td>Data path, late ×${L.late}</td><td class="r num">−${c.dataL.toFixed(3)}</td></tr>
+    <tr><td>Setup time + uncertainty</td><td class="r num">−${(TSU + UNC).toFixed(3)}</td></tr>
+    <tr><td>CPPR credit (common × ${(L.late - L.early).toFixed(2)})</td><td class="r num ok">+${c.cppr.toFixed(3)}</td></tr>
+    <tr><td><b>Setup slack</b></td><td class="r num ${c.su < 0 ? 'bad' : 'ok'}"><b>${fmt(c.su)}</b></td></tr>`;
+  const ok = c.su >= 0 && (!L.hold || c.ho >= 0);
+  $('msg').className = 'msg ' + (ok ? 'ok' : 'bad');
+  $('msg').textContent = ok ? 'Slack recovered. Level complete!' : S.mv >= L.moves ? 'Out of moves. Reset and try another order.' : c.su < 0 ? `Setup still short by ${Math.abs(c.su).toFixed(2)} ns.` : 'Setup passes, but hold fails.';
+  draw(); GK.win(ok);
+}
+const mv = f => () => { if (S.mv >= L.moves) return; f(); S.mv++; render(); };
+$('cppr').onclick = mv(() => S.cppr = !S.cppr);
+$('down').onclick = mv(() => S.common++);
+$('up').onclick = mv(() => S.common--);
+$('opt').onclick = mv(() => S.opt++);
+$('reset').onclick = () => GK.load(GK.level());
+new ResizeObserver(draw).observe($('fig'));
+GK.mount({ id: 'ocv-squeeze', title: 'OCV Squeeze',
+  lede: 'On-chip variation derates assume the launch side is slow and the capture side is fast, even on buffers both flops share. Win back that pessimism with CPPR and a clock tree that splits later.',
+  levels: LV, onLevel: (i, l) => { L = l; S = { common: l.common, cppr: false, opt: 0, mv: 0 }; render(); } });
+}
+</script>
+</body>
+</html>

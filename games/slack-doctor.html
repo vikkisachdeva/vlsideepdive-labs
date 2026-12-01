@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slack Doctor · VLSI games</title>
+<meta name="description" content="Fix a failing setup path with a limited number of ECO moves: upsize cells, swap threshold voltage, buffer long wires. A free STA game by vlsideepdive.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="gk-band" id="gk-top"></div>
+<div class="gk-band" style="padding-top:0"><div id="board"></div></div>
+<div class="gk-band">
+  <h2>What you are practising</h2>
+  <div class="learn">
+    <div><b>Upsizing is not free</b><p>A bigger cell drives faster, but its larger input loads the stage before it. Upsize the stage whose own delay is largest.</p></div>
+    <div><b>Low-Vt is fast and leaky</b><p>Each LVT swap speeds a cell by about 18% and triples its leakage. A leakage budget makes you choose.</p></div>
+    <div><b>Long wires want buffers</b><p>Wire delay grows with the square of length. One buffer in the middle often saves more than any cell swap.</p></div>
+    <div><b>Watch the other check</b><p>Speeding up a launch flop helps every path it starts, including the short ones that hold depends on.</p></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script src="eco.js"></script>
+<script>
+{
+const ff = (base, tsu, th, x = {}) => Object.assign({ type: 'DFF', base, tsu, th, lock: true }, x);
+const g = (type, base, x = {}) => Object.assign({ type, base, size: 1, vt: 'S' }, x);
+const tt = [{ n: 'TT', f: 1, checks: ['setup', 'hold'] }];
+const LV = [
+  { t: 'First aid', d: 'F1 → F2 fails setup by 0.15 ns. Fix it in 5 moves or fewer.',
+    eco: { cells: { F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), U1: g('NAND2', 0.30), U2: g('XOR2', 0.45), U3: g('AOI21', 0.40), U4: g('INV', 0.15), U5: g('NOR2', 0.35) },
+      paths: [{ n: 'F1 → F2', from: 'F1', to: 'F2', T: 2.0, unc: 0.05, stages: ['F1', 'U1', 'U2', 'U3', 'U4', 'U5'] }],
+      corners: tt, actions: ['size', 'vt'], budget: { moves: 5 } } },
+  { t: 'The long wire', d: 'Now −0.40 ns, with a long route in the middle and a leakage budget of 24. Four moves.',
+    eco: { cells: { F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), U1: g('NAND2', 0.30), U2: g('XOR2', 0.45), U3: g('AOI21', 0.40), U4: g('INV', 0.15), U5: g('NOR2', 0.35) },
+      wires: { w1: { name: 'Route U2 → U3 (900 µm)', d: 0.45, bufd: 0.25 } },
+      paths: [{ n: 'F1 → F2', from: 'F1', to: 'F2', T: 2.2, unc: 0.05, stages: ['F1', 'U1', 'U2', { wire: 'w1' }, 'U3', 'U4', 'U5'] }],
+      corners: tt, actions: ['size', 'vt'], budget: { moves: 4, leak: 24 } } },
+  { t: 'Don\'t break hold', d: 'Same fix, but F1 also launches a short path to F3. The launch flop can be swapped to LVT. Is that a good idea?',
+    eco: { cells: { F1: ff(0.35, 0.1, 0.05, { vtOnly: true }), F2: ff(0.35, 0.1, 0.05), F3: ff(0.35, 0.1, 0.40), U1: g('NAND2', 0.30), U2: g('XOR2', 0.45), U3: g('AOI21', 0.40), U4: g('INV', 0.15), U5: g('NOR2', 0.35), U6: g('BUF', 0.08, { lock: true }) },
+      wires: { w1: { name: 'Route U2 → U3 (900 µm)', d: 0.45, bufd: 0.25 } },
+      paths: [{ n: 'F1 → F2 (long)', from: 'F1', to: 'F2', T: 2.2, unc: 0.05, stages: ['F1', 'U1', 'U2', { wire: 'w1' }, 'U3', 'U4', 'U5'] },
+              { n: 'F1 → F3 (short)', from: 'F1', to: 'F3', T: 2.2, unc: 0.05, check: ['hold'], stages: ['F1', 'U6'] }],
+      corners: tt, actions: ['size', 'vt'], budget: { moves: 4, leak: 27 } } }
+];
+GK.mount({ id: 'slack-doctor', title: 'Slack Doctor',
+  lede: 'A path fails setup. You have a few ECO moves: upsize a cell, swap its threshold voltage or buffer a long wire. Get the slack positive without breaking hold or the budgets.',
+  levels: LV,
+  onLevel: (i, L) => ECO.start(L.eco, document.getElementById('board'), E => GK.win(E.ok)) });
+}
+</script>
+</body>
+</html>

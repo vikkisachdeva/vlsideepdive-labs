@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Survivor · VLSI games</title>
+<meta name="description" content="Close timing in every PVT corner at once: setup at the slow corner, hold at the fast corner, one set of ECOs. A free STA game by vlsideepdive.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<div class="gk-band" id="gk-top"></div>
+<div class="gk-band" style="padding-top:0"><div id="board"></div></div>
+<div class="gk-band">
+  <h2>What you are practising</h2>
+  <div class="learn">
+    <div><b>Slow corner signs off setup</b><p>Low voltage and (usually) high temperature make every cell slow. The longest paths fail there first.</p></div>
+    <div><b>Fast corner signs off hold</b><p>High voltage and low temperature make data race. The flop's hold requirement barely changes, so short paths fail there.</p></div>
+    <div><b>One netlist, all corners</b><p>Every ECO changes every corner at once. A delay cell is 30% stronger at SS and 25% weaker at FF.</p></div>
+    <div><b>Shared cells are traps</b><p>Speeding up a cell that the short path also uses helps setup and breaks hold. Fix setup on cells only the long path uses.</p></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script src="eco.js"></script>
+<script>
+{
+const ff = (base, tsu, th, x = {}) => Object.assign({ type: 'DFF', base, tsu, th, lock: true }, x);
+const g = (type, base, x = {}) => Object.assign({ type, base, size: 1, vt: 'S' }, x);
+const C3 = [{ n: 'SS 125°C', f: 1.3, ff: 1, checks: ['setup'] }, { n: 'TT 25°C', f: 1, ff: 1, checks: ['setup', 'hold'] }, { n: 'FF −40°C', f: 0.75, ff: 1, checks: ['hold'] }];
+const C5 = [{ n: 'SS 125°C', f: 1.3, ff: 1, checks: ['setup'] }, { n: 'SS −40°C', f: 1.22, ff: 1, checks: ['setup'] }, { n: 'TT 25°C', f: 1, ff: 1, checks: ['setup', 'hold'] }, { n: 'FF −40°C', f: 0.75, ff: 1, checks: ['hold'] }, { n: 'FF 125°C', f: 0.82, ff: 1, checks: ['hold'] }];
+const shared = (corners, budget) => ({
+  cells: { F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), F3: ff(0.35, 0.1, 0.80), U1: g('NAND2', 0.30), U2: g('XOR2', 0.55), U3: g('AOI21', 0.40), S1: g('OAI21', 0.45), B1: g('BUF', 0.05, { lock: true }) },
+  slots: { a: { name: 'Short branch before S1', note: 'only F1 → F3 goes through here' } },
+  paths: [{ n: 'F1 → F2 (long)', from: 'F1', to: 'F2', T: 2.6, unc: 0.05, check: ['setup'], stages: ['F1', 'U1', 'U2', 'U3', 'S1'] },
+          { n: 'F1 → F3 (short)', from: 'F1', to: 'F3', T: 2.6, unc: 0.05, check: ['hold'], stages: ['F1', 'B1', { slot: 'a' }, 'S1'] }],
+  corners, actions: ['size', 'vt'], budget });
+const LV = [
+  { t: 'Two corners, two problems', d: 'The long path fails setup only at SS; the short path fails hold only at FF. Fix both. Six moves.',
+    eco: { cells: { F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), F3: ff(0.35, 0.1, 0.38), U1: g('NAND2', 0.30), U2: g('XOR2', 0.45), U3: g('AOI21', 0.40), U4: g('INV', 0.15), U5: g('NOR2', 0.35), B1: g('BUF', 0.05, { lock: true }) },
+      slots: { e: { name: 'F3 / D pin', note: 'only the short path ends at F3' } },
+      paths: [{ n: 'F1 → F2 (long)', from: 'F1', to: 'F2', T: 2.5, unc: 0.05, check: ['setup'], stages: ['F1', 'U1', 'U2', 'U3', 'U4', 'U5'] },
+              { n: 'F1 → F3 (short)', from: 'F1', to: 'F3', T: 2.5, unc: 0.05, check: ['hold'], stages: ['F1', 'B1', { slot: 'e' }] }],
+      corners: C3, actions: ['size', 'vt'], budget: { moves: 6 } } },
+  { t: 'The shared cell', d: 'S1 sits on both paths. It is the slowest cell on the long path, which makes it tempting. Fix setup at SS and hold at FF.', eco: shared(C3, { moves: 6, area: 24 }) },
+  { t: 'Five corners', d: 'Signoff now has two slow and two fast corners, a leakage budget of 24 and five moves. One set of changes must pass all of them.', eco: shared(C5, { moves: 5, area: 24, leak: 24 }) }
+];
+GK.mount({ id: 'corner-survivor', title: 'Corner Survivor',
+  lede: 'Silicon has to work at every process, voltage and temperature corner. Setup is checked where cells are slowest, hold where they are fastest. Find one set of ECOs that passes them all.',
+  levels: LV,
+  onLevel: (i, L) => ECO.start(L.eco, document.getElementById('board'), E => GK.win(E.ok)) });
+}
+</script>
+</body>
+</html>
