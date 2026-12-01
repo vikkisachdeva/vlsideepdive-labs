@@ -970,5 +970,65 @@
   "t": "$stable, $changed: a valid/ready handshake",
   "m": 1,
   "from": "2026-12-25T09:00+05:30"
+ },
+ "l15-enc83": {
+  "id": "RWyJajlubGU",
+  "t": "8-to-3 encoder and priority encoder | Digital Logic Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-25T11:00+05:30"
+ },
+ "p3-dlatch-rst": {
+  "id": "1HRbXE9h8HU",
+  "t": "D latch with asynchronous reset | Verilog Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-25T19:00+05:30"
+ },
+ "vh-p3-dlatch-rst": {
+  "id": "e5YkXMCu-k4",
+  "t": "D latch with asynchronous reset | VHDL Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-26T09:00+05:30"
+ },
+ "ws-lab13": {
+  "id": "2kIEHg3GbvA",
+  "t": "Multiple clocks and multicycle paths | STA Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-26T11:00+05:30"
+ },
+ "sva-p2": {
+  "id": "hR2fEVRvnR8",
+  "t": "$past and the expression width gotcha | SVA Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-26T13:00+05:30"
+ },
+ "l13-mux-demux": {
+  "id": "wyn9mzA-pRg",
+  "t": "8-to-1 mux and 1-to-8 demux | Digital Logic Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-26T16:00+05:30"
+ },
+ "dv-19": {
+  "id": "4V5jIePoZhA",
+  "t": "FIFO verification 3: assertions for what the scoreboard misses | Verification Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-26T19:00+05:30"
+ },
+ "pd-s1": {
+  "id": "aH_H6jIx3qc",
+  "t": "Signoff STA with extracted parasitics | Physical Design Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-25T16:00+05:30"
+ },
+ "pd-s2": {
+  "id": "Wja0BHSvxOo",
+  "t": "IR drop and electromigration | Physical Design Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-27T09:00+05:30"
+ },
+ "dv-18": {
+  "id": "f5An16S-59M",
+  "t": "FIFO verification 2: random tests and coverage closure | Verification Lab Walkthrough",
+  "m": 1,
+  "from": "2026-12-25T13:00+05:30"
  }
 }
