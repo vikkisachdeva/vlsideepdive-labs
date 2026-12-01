@@ -507,6 +507,11 @@ header.top nav a.lb-streak { font-weight: 700; color: #ffb38a; }
 .search { width: 100%; margin-bottom: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font: 15px Inter, sans-serif; color: var(--text); }
 .tip { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin-bottom: 16px; }
 .tip h2 { margin: 0 0 4px; font: 700 22px/1.25 "Space Grotesk", sans-serif; letter-spacing: -0.01em; }
+.tip .try { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-top: 12px; font-size: 13px; }
+.tip .try span { color: var(--muted); font: 500 12px "JetBrains Mono", monospace; }
+.tip .try a { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--text); text-decoration: none; }
+.tip .try a:hover { border-color: var(--accent); }
+.lab-only { margin: 0 0 14px; color: var(--muted); }
 .tip .topic { display: inline-block; font: 500 12px "JetBrains Mono", monospace; color: var(--label); margin-bottom: 10px; }
 .tip .body { line-height: 1.65; }
 .tip .body p { margin: 0 0 12px; }
@@ -558,7 +563,7 @@ header.top nav a.lb-streak { font-weight: 700; color: #ffb38a; }
   <span>© 2026 vlsideepdive · All courses free on <a href="https://www.youtube.com/@vlsideepdive">YouTube</a> · Training enquiries: <a href="mailto:vlsideepdive@gmail.com">vlsideepdive@gmail.com</a></span>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
-<script src="/labs.js?v=d2c257d0d2"></script>
+<script src="/labs.js?v=05b1d2953b"></script>
 <script>
 (async function () {
   const box = document.getElementById("tips");
@@ -570,17 +575,23 @@ header.top nav a.lb-streak { font-weight: 700; color: #ffb38a; }
   for (const part of md.split(/^## /m).slice(1)) {
     const lines = part.split("\n");
     const title = lines.shift().trim();
-    let topic = "";
-    while (lines.length && !lines[0].trim()) lines.shift();
-    const m = /^topic:\s*(.+)$/i.exec((lines[0] || "").trim());
-    if (m) { topic = m[1].trim(); lines.shift(); }
+    let topic = "", labs = [];
+    for (;;) {
+      while (lines.length && !lines[0].trim()) lines.shift();
+      const l = (lines[0] || "").trim(), m = /^topic:\s*(.+)$/i.exec(l), k = /^labs:\s*(.+)$/i.exec(l);
+      if (m) { topic = m[1].trim(); lines.shift(); } else if (k) { labs = k[1].split(",").map((x) => x.trim()).filter(Boolean); lines.shift(); } else break;
+    }
     const body = lines.join("\n").trim();
-    if (title) tips.push({ title, topic, body, id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") });
+    if (title) tips.push({ title, topic, labs, body, id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") });
   }
   if (!tips.length) {
     box.innerHTML = '<div class="empty"><b>The first tips are on the way</b>Check back soon, or follow the <a href="https://www.youtube.com/@vlsideepdive">YouTube channel</a>.</div>';
     return;
   }
+  let LI = {};
+  try { const r = await fetch("/share-index.json", { cache: "no-cache" }); if (r.ok) LI = await r.json(); } catch (_) {}
+  const labUrl = (id) => { const l = LI[id]; if (!l) return null; return /[?&]lab=/.test(l.u) ? l.u : l.u + (l.u.includes("?") ? "&" : "?") + "lab=" + encodeURIComponent(id); };
+  const onlyLab = new URLSearchParams(location.search).get("lab") || "";
   const render = (text) => (window.marked ? window.marked.parse(text) : text.split(/\n{2,}/).map((p) => "<p>" + p.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + "</p>").join(""));
   for (const t of tips) {
     const el = document.createElement("article");
@@ -590,6 +601,14 @@ header.top nav a.lb-streak { font-weight: 700; color: #ffb38a; }
     el.append(a, h);
     if (t.topic) { const s = document.createElement("span"); s.className = "topic"; s.textContent = "// " + t.topic; el.appendChild(s); }
     const b = document.createElement("div"); b.className = "body"; b.innerHTML = render(t.body); el.appendChild(b);
+    el.dataset.labs = " " + t.labs.join(" ") + " ";
+    const links = t.labs.filter((id) => LI[id]).slice(0, 8);
+    if (links.length) {
+      const tl = document.createElement("div"); tl.className = "try";
+      tl.appendChild(Object.assign(document.createElement("span"), { textContent: "Try it in the lab:" }));
+      for (const id of links) { const a2 = document.createElement("a"); a2.href = labUrl(id); a2.textContent = LI[id].n; tl.appendChild(a2); }
+      el.appendChild(tl);
+    }
     box.appendChild(el);
   }
   const topics = [...new Set(tips.map((t) => t.topic).filter(Boolean))];
@@ -597,7 +616,7 @@ header.top nav a.lb-streak { font-weight: 700; color: #ffb38a; }
   let active = "";
   const apply = () => {
     const q = search.value.trim().toLowerCase();
-    for (const el of box.children) el.hidden = (active && el.dataset.topic !== active) || (q && !el.dataset.text.includes(q));
+    for (const el of box.children) el.hidden = (active && el.dataset.topic !== active) || (q && !el.dataset.text.includes(q)) || (onlyLab && !el.dataset.labs.includes(" " + onlyLab + " "));
   };
   if (tips.length > 3) { search.hidden = false; search.addEventListener("input", apply); }
   if (topics.length > 1) {
@@ -608,6 +627,12 @@ header.top nav a.lb-streak { font-weight: 700; color: #ffb38a; }
       b.addEventListener("click", () => { active = name === "All" ? "" : name; f.querySelectorAll(".filter").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); apply(); });
       f.appendChild(b);
     }
+  }
+  if (onlyLab) {
+    const n = document.createElement("p"); n.className = "lab-only";
+    n.innerHTML = 'Showing the tips for the lab <b></b>. <a href="/tips/">Show all tips</a>';
+    n.querySelector("b").textContent = LI[onlyLab] ? LI[onlyLab].n : onlyLab;
+    box.before(n); apply();
   }
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 })();

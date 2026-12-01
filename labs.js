@@ -110,6 +110,8 @@ const HOME_CARDS = [
 (function () { const s = document.createElement("script"); s.src = "/lb.js?v=69b0450bc1"; s.defer = true; document.head.appendChild(s); })();
 
 // Tip box inside a lab: <div class="lab-tip" data-topics="STA,Constraints"></div>
+// Tips come from /tips/tips.md. A tip's "Labs:" line ties it to lab ids: those tips show first
+// for that lab (window.vddCurrentLab, set by each lab app, or ?lab=), then tips on the page's topics.
 (function () {
   const boxes = document.querySelectorAll(".lab-tip");
   if (!boxes.length) return;
@@ -123,34 +125,47 @@ const HOME_CARDS = [
     const code = /^```\w*\n([\s\S]*?)\n?```$/.exec(block.trim());
     return code ? `<pre>${esc(code[1])}</pre>` : `<p>${inline(block.trim())}</p>`;
   }).join("");
+  const curLab = () => window.vddCurrentLab || new URLSearchParams(location.search).get("lab") || "";
   fetch("/tips/tips.md", { cache: "no-cache" }).then((r) => (r.ok ? r.text() : "")).then((md) => {
     md = md.replace(/<!--[\s\S]*?-->/g, "");
     const tips = [];
     for (const part of md.split(/^## /m).slice(1)) {
       const lines = part.split("\n");
       const title = lines.shift().trim();
-      while (lines.length && !lines[0].trim()) lines.shift();
-      const m = /^topic:\s*(.+)$/i.exec((lines[0] || "").trim());
-      const topic = m ? m[1].trim() : "";
-      if (m) lines.shift();
+      let topic = "", labs = [];
+      for (;;) {
+        while (lines.length && !lines[0].trim()) lines.shift();
+        const l = (lines[0] || "").trim(), m = /^topic:\s*(.+)$/i.exec(l), k = /^labs:\s*(.+)$/i.exec(l);
+        if (m) { topic = m[1].trim(); lines.shift(); } else if (k) { labs = k[1].split(",").map((x) => x.trim()).filter(Boolean); lines.shift(); } else break;
+      }
       const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      if (title) tips.push({ title, topic, id, body: lines.join("\n").trim() });
+      if (title) tips.push({ title, topic, labs, id, body: lines.join("\n").trim() });
     }
     boxes.forEach((box) => {
       const want = (box.dataset.topics || "").split(",").map((t) => t.trim().toLowerCase()).filter(Boolean);
-      const list = want.length ? tips.filter((t) => want.includes(t.topic.toLowerCase())) : tips;
-      if (!list.length) return;
-      let i = Math.floor(Math.random() * list.length);
+      const byTopic = want.length ? tips.filter((t) => want.includes(t.topic.toLowerCase())) : tips;
+      let lab = null, list = [], nLab = 0, i = 0;
+      const build = () => {
+        lab = curLab();
+        const mine = lab ? tips.filter((t) => t.labs.includes(lab)) : [];
+        const rest = byTopic.filter((t) => !mine.includes(t));
+        for (let k = rest.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [rest[k], rest[j]] = [rest[j], rest[k]]; }
+        list = mine.concat(rest); nLab = mine.length;
+        i = nLab ? 0 : Math.floor(Math.random() * Math.max(1, list.length));
+      };
       const show = () => {
-        const t = list[i];
-        box.innerHTML = `<div class="lab-tip-head"><span class="lab-tip-label">// Vikas's tip${t.topic ? " · " + esc(t.topic) : ""}</span></div>
+        if (!list.length) { box.hidden = true; return; }
+        const t = list[i], forLab = i < nLab;
+        const more = forLab && nLab > 1 ? ` · ${i + 1} of ${nLab}` : "";
+        box.innerHTML = `<div class="lab-tip-head"><span class="lab-tip-label">// Vikas's tip${forLab ? " for this lab" + more : t.topic ? " · " + esc(t.topic) : ""}</span></div>
           <h3>${esc(t.title)}</h3><div class="lab-tip-body">${toHtml(t.body)}</div>
-          <div class="lab-tip-foot">${list.length > 1 ? '<button type="button" class="btn small lab-tip-next">Next tip</button>' : ""}<a href="/tips/#${t.id}">All tips →</a></div>`;
+          <div class="lab-tip-foot">${list.length > 1 ? '<button type="button" class="btn small lab-tip-next">Next tip</button>' : ""}<a href="/tips/${lab && nLab ? "?lab=" + encodeURIComponent(lab) : ""}#${t.id}">${lab && nLab ? "All tips for this lab →" : "All tips →"}</a></div>`;
         const next = box.querySelector(".lab-tip-next");
         if (next) next.addEventListener("click", () => { i = (i + 1) % list.length; show(); });
+        box.hidden = false;
       };
-      show();
-      box.hidden = false;
+      build(); show();
+      setInterval(() => { if (curLab() !== lab) { build(); show(); } }, 800);   // the lab apps switch labs without a page load
     });
   }).catch(() => {});
 })();
