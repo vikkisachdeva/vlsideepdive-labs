@@ -29,21 +29,21 @@ const ff = (base, tsu, th, x = {}) => Object.assign({ type: 'DFF', base, tsu, th
 const g = (type, base, x = {}) => Object.assign({ type, base, size: 1, vt: 'S' }, x);
 const tt = [{ n: 'TT', f: 1, checks: ['setup', 'hold'] }];
 const LV = [
-  { t: 'First aid', d: 'F1 → F2 fails setup by 0.15 ns. Fix it in 5 moves or fewer.',
+  { t: 'First aid', d: 'F1 → F2 fails setup by 0.15 ns. You have 3 moves, an area budget of 11.2 and a leakage budget of 24: one upsize uses most of the area, one LVT swap most of the leakage. Choose which cells get them.',
     eco: { cells: { F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), U1: g('NAND2', 0.30), U2: g('XOR2', 0.45), U3: g('AOI21', 0.40), U4: g('INV', 0.15), U5: g('NOR2', 0.35) },
       paths: [{ n: 'F1 → F2', from: 'F1', to: 'F2', T: 2.0, unc: 0.05, stages: ['F1', 'U1', 'U2', 'U3', 'U4', 'U5'] }],
-      corners: tt, actions: ['size', 'vt'], budget: { moves: 5 } } },
-  { t: 'The long wire', d: 'Now −0.40 ns, with a long route in the middle and a leakage budget of 24. Four moves.',
+      corners: tt, actions: ['size', 'vt'], budget: { moves: 3, area: 11.2, leak: 24 } } },
+  { t: 'The long wire', d: 'Now −0.40 ns, with a long route in the middle. Four moves, area 14.4, leakage 30. Upsizing everything blows the area; LVT everywhere blows the leakage. Mix them.',
     eco: { cells: { F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), U1: g('NAND2', 0.30), U2: g('XOR2', 0.45), U3: g('AOI21', 0.40), U4: g('INV', 0.15), U5: g('NOR2', 0.35) },
       wires: { w1: { name: 'Route U2 → U3 (900 µm)', d: 0.45, bufd: 0.25 } },
       paths: [{ n: 'F1 → F2', from: 'F1', to: 'F2', T: 2.2, unc: 0.05, stages: ['F1', 'U1', 'U2', { wire: 'w1' }, 'U3', 'U4', 'U5'] }],
-      corners: tt, actions: ['size', 'vt'], budget: { moves: 4, leak: 24 } } },
+      corners: tt, actions: ['size', 'vt'], budget: { moves: 4, area: 14.4, leak: 30 } } },
   { t: 'Don\'t break hold', d: 'Same fix, but F1 also launches a short path to F3. The launch flop can be swapped to LVT. Is that a good idea?',
     eco: { cells: { F1: ff(0.35, 0.1, 0.05, { vtOnly: true }), F2: ff(0.35, 0.1, 0.05), F3: ff(0.35, 0.1, 0.40), U1: g('NAND2', 0.30), U2: g('XOR2', 0.45), U3: g('AOI21', 0.40), U4: g('INV', 0.15), U5: g('NOR2', 0.35), U6: g('BUF', 0.08, { lock: true }) },
       wires: { w1: { name: 'Route U2 → U3 (900 µm)', d: 0.45, bufd: 0.25 } },
       paths: [{ n: 'F1 → F2 (long)', from: 'F1', to: 'F2', T: 2.2, unc: 0.05, stages: ['F1', 'U1', 'U2', { wire: 'w1' }, 'U3', 'U4', 'U5'] },
               { n: 'F1 → F3 (short)', from: 'F1', to: 'F3', T: 2.2, unc: 0.05, check: ['hold'], stages: ['F1', 'U6'] }],
-      corners: tt, actions: ['size', 'vt'], budget: { moves: 4, leak: 27 } } }
+      corners: tt, actions: ['size', 'vt'], budget: { moves: 4, area: 16.4, leak: 33 } } }
 ];
 GK.mount({ id: 'slack-doctor', title: 'Slack Doctor',
   lede: 'A path fails setup. You have a few ECO moves: upsize a cell, swap its threshold voltage or buffer a long wire. Get the slack positive without breaking hold or the budgets.',

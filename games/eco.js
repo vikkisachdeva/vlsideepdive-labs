@@ -243,5 +243,5 @@ window.ECO = (function () {
     for (const k in (L.wires || {})) st.wires[k] = { d: L.wires[k].d, bufd: L.wires[k].bufd, buffered: false };
     render();
   }
-  return { start, evaluate: () => evaluate(), state: () => st };
+  return { start, evaluate: () => evaluate(), state: () => st, _set: v => { st = v; }, _L: () => L };
 })();

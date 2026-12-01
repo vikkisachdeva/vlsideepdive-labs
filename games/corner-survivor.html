@@ -36,13 +36,13 @@ const shared = (corners, budget) => ({
           { n: 'F1 → F3 (short)', from: 'F1', to: 'F3', T: 2.6, unc: 0.05, check: ['hold'], stages: ['F1', 'B1', { slot: 'a' }, 'S1'] }],
   corners, actions: ['size', 'vt'], budget });
 const LV = [
-  { t: 'Two corners, two problems', d: 'The long path fails setup only at SS; the short path fails hold only at FF. Fix both. Six moves.',
+  { t: 'Two corners, two problems', d: 'The long path fails setup only at SS; the short path fails hold only at FF. Fix both with six moves, area 20.2 and leakage 30.',
     eco: { cells: { F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), F3: ff(0.35, 0.1, 0.38), U1: g('NAND2', 0.30), U2: g('XOR2', 0.45), U3: g('AOI21', 0.40), U4: g('INV', 0.15), U5: g('NOR2', 0.35), B1: g('BUF', 0.05, { lock: true }) },
       slots: { e: { name: 'F3 / D pin', note: 'only the short path ends at F3' } },
       paths: [{ n: 'F1 → F2 (long)', from: 'F1', to: 'F2', T: 2.5, unc: 0.05, check: ['setup'], stages: ['F1', 'U1', 'U2', 'U3', 'U4', 'U5'] },
               { n: 'F1 → F3 (short)', from: 'F1', to: 'F3', T: 2.5, unc: 0.05, check: ['hold'], stages: ['F1', 'B1', { slot: 'e' }] }],
-      corners: C3, actions: ['size', 'vt'], budget: { moves: 6 } } },
-  { t: 'The shared cell', d: 'S1 sits on both paths. It is the slowest cell on the long path, which makes it tempting. Fix setup at SS and hold at FF.', eco: shared(C3, { moves: 6, area: 24 }) },
+      corners: C3, actions: ['size', 'vt'], budget: { moves: 6, area: 20.2, leak: 30 } } },
+  { t: 'The shared cell', d: 'S1 sits on both paths. It is the slowest cell on the long path, which makes it tempting. Fix setup at SS and hold at FF within area 20.4 and leakage 24.', eco: shared(C3, { moves: 6, area: 20.4, leak: 24 }) },
   { t: 'Five corners', d: 'Signoff now has two slow and two fast corners, a leakage budget of 24 and five moves. One set of changes must pass all of them.', eco: shared(C5, { moves: 5, area: 24, leak: 24 }) }
 ];
 GK.mount({ id: 'corner-survivor', title: 'Corner Survivor',

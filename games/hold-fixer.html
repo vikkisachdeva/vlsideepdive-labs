@@ -32,7 +32,7 @@ const tt = [{ n: 'TT', f: 1, checks: ['setup', 'hold'] }];
 function build(n, corners, T, budget) {
   const cells = { F0: ff(0.35, 0.1, 0.05), F1: ff(0.35, 0.1, 0.05), F2: ff(0.35, 0.1, 0.05), F3: ff(0.35, 0.1, 0.05),
     C1: ff(0.35, 0.1, 0.46), C2: ff(0.35, 0.1, 0.46), C3: ff(0.35, 0.1, 0.51), B1: lk(0.06), B2: lk(0.03), B3: lk(0.04),
-    X1: g('AND2', 0.60), X2: g('OAI22', 0.70), Y1: g('AND2', 0.60), Y2: g('OAI22', 0.84), Z1: g('AND2', 0.60), Z2: g('OAI22', 0.80) };
+    X1: g('AND2', 0.60), X2: g('OAI22', 0.85), Y1: g('AND2', 0.60), Y2: g('OAI22', 0.84), Z1: g('AND2', 0.60), Z2: g('OAI22', 0.80) };
   const slots = { a1: { name: 'Short branch to C1', note: 'only F1 → C1 goes through here' }, e1: { name: 'C1 / D pin', note: 'every path into C1' },
     e2: { name: 'C2 / D pin', note: 'every path into C2 (no private branch)' },
     a3: { name: 'Short branch to C3', note: 'only F3 → C3' }, e3: { name: 'C3 / D pin', note: 'every path into C3' } };
@@ -53,7 +53,7 @@ function build(n, corners, T, budget) {
 const LV = [
   { t: 'One racer', d: 'F1 → C1 fails hold by 0.05 ns. Add delay where it only slows the short path. Area budget 9.', eco: build(1, tt, 2.0, { area: 9, moves: 3 }) },
   { t: 'Three racers', d: 'Three hold violations. C2 has no private branch, so its fix also slows a long path with only 0.06 ns of setup slack. Area budget 31, five moves.', eco: build(3, tt, 2.0, { area: 31, moves: 5 }) },
-  { t: 'Fast and slow corners', d: 'Same design, now signed off for hold at FF (delays × 0.75) and setup at SS (× 1.25). Delay cells are weaker at FF too.', eco: build(3, [{ n: 'SS', f: 1.25, checks: ['setup'] }, { n: 'FF', f: 0.75, checks: ['hold'] }], 2.45, { area: 33, moves: 6 }) }
+  { t: 'Fast and slow corners', d: 'Same design, now signed off for hold at FF (delays × 0.75) and setup at SS (× 1.25). Delay cells are weaker at FF too. Five moves, area budget 30.2.', eco: build(3, [{ n: 'SS', f: 1.25, checks: ['setup'] }, { n: 'FF', f: 0.75, checks: ['hold'] }], 2.45, { area: 30.2, moves: 5 }) }
 ];
 GK.mount({ id: 'hold-fixer', title: 'Hold Fixer',
   lede: 'Short paths race new data into flops that are still holding the old value. Slow them down with delay cells, but every cell costs area and may hurt setup on the long paths.',
