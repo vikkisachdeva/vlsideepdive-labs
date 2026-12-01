@@ -64,7 +64,7 @@ const LV = [
 ];
 let L, S;
 // ---- level 1: waveforms
-const clk = t => (t % P) < HI ? 1 : 0;
+const clk = t => (t % P) >= HI ? 1 : 0;   // starts low, rises at 50, 150, 250
 const en = (t, te) => (t >= te && t < te + LEN) ? 1 : 0;
 function sim(te, gate) {
   const out = [], enl = [];
@@ -87,7 +87,7 @@ function draw1() {
   const trace = (f, i, col) => { let d = '', prev = null; for (let t = 0; t <= 300; t++) { const v = f(t); const y = T + i * rh + (v ? rh * .2 : rh * .75); if (prev === null) d += `M${X(t)} ${y}`; else if (v !== prev) d += ` H${X(t)} V${y}`; prev = v; } d += ` H${X(300)}`; return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5"/>`; };
   let g = '';
   ['CLK', 'EN', S.gate === 'icg' ? 'EN latched' : 'EN at gate', 'GCLK'].forEach((n, i) => g += `<text x="6" y="${T + i * rh + rh * .55}" fill="var(--gmute)" font-size="13">${n}</text>`);
-  for (let c = 0; c < 3; c++) g += `<rect x="${X(c * P)}" y="${T}" width="${X(c * P + HI) - X(c * P)}" height="${H - T - 10}" fill="#ffffff" opacity=".035"/>`;
+  for (let c = 0; c < 3; c++) g += `<rect x="${X(c * P + HI)}" y="${T}" width="${X(c * P + P) - X(c * P + HI)}" height="${H - T - 10}" fill="#ffffff" opacity=".035"/>`;
   g += trace(clk, 0, 'var(--clk)') + trace(t => en(t, S.te), 1, 'var(--dat)') + trace(t => r.enl[t], 2, 'var(--dat)');
   g += trace(t => r.out[t], 3, r.glitches ? 'var(--win)' : 'var(--ok)');
   g += `<circle cx="${X(S.te)}" cy="${T + rh + rh * .47}" r="8" fill="var(--dat)" stroke="var(--glass)" stroke-width="3"/>`;
