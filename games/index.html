@@ -51,7 +51,7 @@
 {
 const A = [
   { n: 'Static timing analysis', g: [
-    ['inside-the-flop', 'Inside the Flop', 'Open a flop, make setup negative and see what it costs.', 4],
+    ['inside-the-flop', 'Inside the Flop', 'Add clock buffers inside a flop until its 35 ps setup becomes −10 ps.', 1],
     ['slack-doctor', 'Slack Doctor', 'Fix a failing setup path with a few ECO moves.', 3],
     ['hold-fixer', 'Hold Fixer', 'Slow the racing short paths without breaking setup.', 3],
     ['skew-surfer', 'Skew Surfer', 'Borrow time between stages with clock skew.', 3],
@@ -67,7 +67,7 @@ const A = [
 ];
 const done = id => { try { return JSON.parse(localStorage.getItem('gk-done-' + id) || '[]').length; } catch (e) { return 0; } };
 document.getElementById('areas').innerHTML = A.map(a => `<section class="area"><h2>${a.n}</h2>
-  ${a.g.length ? `<div class="cards">${a.g.map(([id, t, d, n]) => { const k = done(id); return `<a class="card" href="${id}.html"><b>${t}</b><span>${d}</span><small>${k ? `${k} of ${n} levels done` : `${n} levels`}</small></a>`; }).join('')}</div>` : ''}
+  ${a.g.length ? `<div class="cards">${a.g.map(([id, t, d, n]) => { const k = done(id); return `<a class="card" href="${id}.html"><b>${t}</b><span>${d}</span><small>${k ? `${k} of ${n} levels done` : `${n} level${n === 1 ? "" : "s"}`}</small></a>`; }).join('')}</div>` : ''}
   ${a.soon.length ? `<div class="soon">${a.soon.map(s => `<span>${s} · coming soon</span>`).join('')}</div>` : ''}</section>`).join('');
 }
 </script>
