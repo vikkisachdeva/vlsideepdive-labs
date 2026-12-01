@@ -126,7 +126,10 @@ input:disabled{opacity:.35}
 const TSU=30,THO=10,CQ=100,CLK0=10,STEP=15;
 const $=id=>document.getElementById(id);
 const LV=[
- {t:'Setup 35 ps → −10 ps',d:'This flop needs D 35 ps before the clock edge (setup = 35 ps). Move the "Clock buffers inside the cell" slider until the Setup readout shows exactly −10 ps. Then press Fire clock: D changes 5 ps after the clock edge and the flop should still capture 1.',lock:[],init:{st:1,dd:30,td:5}}
+ {t:'Setup to −10 ps',d:'This flop needs D 35 ps before the clock edge (setup = 35 ps). Move the "Clock buffers inside the cell" slider until the Setup readout shows exactly −10 ps. Then press Fire clock: D changes 5 ps after the clock edge and the flop should still capture 1.',lock:[],init:{st:1,dd:30,td:5}},
+ {t:'The price',d:'Push Setup to −25 ps or lower with the clock buffers and press Fire clock. Watch the Hold readout: it grows by exactly what Setup loses.',lock:[],init:{st:1,dd:30,td:5}},
+ {t:'Break physics?',d:'Try every clock buffer setting to make Setup and Hold both negative. You will find you can\'t. Then pick the right reason below.',lock:[],init:{st:3,dd:30,td:5},quiz:true},
+ {t:'Use it in STA',d:'The table below shows a long path that fails setup and a short path for hold. Add clock buffers until this flop\'s setup is negative enough for the long path, then press Add hold buffer until hold slack is positive too. Both slacks must be 0 or more.',lock:[],init:{st:1,dd:30,td:5},sta:true}
 ];
 let S={lv:0,st:1,dd:30,td:-80,hb:0,last:null,done:[],quiz:null};
 try{const v=JSON.parse(localStorage.getItem('gk-done-inside-the-flop')||'[]');if(Array.isArray(v))S.done=v}catch(e){}
@@ -137,13 +140,16 @@ function sta(c){const per=500,longArr=520,shortArr=40+20*S.hb;return{per,longArr
 function check(){
  const c=calc(),L=S.last,lv=S.lv;
  if(lv===0)return c.su===-10&&L&&L.r==='new';
+ if(lv===1)return c.su<=-25&&L&&L.r==='new';
+ if(lv===2)return S.quiz===0;
+ if(lv===3){const s=sta(c);return s.ss>=0&&s.hs>=0}
 }
 function fire(){
  const c=calc(),td=S.td;
  const r=td<=-c.su?'new':td>=c.ho?'old':'meta';
  S.last={td,r,at:performance.now()};
  const msg={new:`Captured the new value 1. D reached the latch ${(c.dC-TSU)-(td+c.dD)} ps before it had to.`,old:'Too late: D changed after the hold limit, so the flop kept the old value 0.',meta:`Metastable! D changed inside the ${c.su+c.ho} ps window; the latch could resolve either way.`}[r];
- let m2=msg;if(r==='new')m2=c.su===-10?'Setup is −10 ps and D, arriving 5 ps after the clock edge, was captured. You made setup negative!':`Captured 1, but setup is ${ps(c.su)}. The goal is exactly −10 ps: adjust the clock buffers.`;
+ let m2=msg;if(S.lv===0&&r==='new')m2=c.su===-10?'Setup is −10 ps and D, arriving 5 ps after the clock edge, was captured. You made setup negative!':`Captured 1, but setup is ${ps(c.su)}. The goal is exactly −10 ps: adjust the clock buffers.`;
  $('res').textContent=m2;$('res').style.color=r==='new'?'var(--ok)':r==='meta'?'var(--win)':'#cfe3e6';
  render();anim();
 }
