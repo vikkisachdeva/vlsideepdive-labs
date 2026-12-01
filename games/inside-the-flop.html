@@ -215,10 +215,14 @@ function wave(c,phase){
  for(let t=-200;t<=200;t+=50){const x=X(t);g+=`<line x1="${x}" x2="${x}" y1="${T-6}" y2="${H-24}" stroke="#1f3438" ${t===0?'stroke-width="2" stroke="#36555b"':''}/>`;if(Wd>520||t%100===0)g+=`<text x="${x}" y="${H-8}" text-anchor="middle" fill="#7d9ca1" font-size="13">${t}</text>`}
  const names=['CLK pin','CLK at latch','D pin','D at latch','Q'];
  names.forEach((n,i)=>g+=`<text x="6" y="${T+i*rowH+rowH*.58}" fill="#9fbfc4" font-size="13">${n}</text>`);
- // windows
- g+=`<rect x="${X(-c.su)}" y="${hi(2)-6}" width="${Math.max(1,X(c.ho)-X(-c.su))}" height="${lo(2)-hi(2)+12}" fill="var(--win)" opacity=".28"/>`;
- g+=`<rect x="${X(c.dC-TSU)}" y="${hi(3)-6}" width="${X(c.dC+THO)-X(c.dC-TSU)}" height="${lo(3)-hi(3)+12}" fill="var(--win)" opacity=".28"/>`;
- g+=`<text x="${X(-c.su)}" y="${hi(2)-10}" fill="var(--win)" font-size="13">setup ${ps(c.su)}</text>`;
+ // windows: the pin window is the one the player must avoid; the latch window is drawn as a dashed outline
+ const wx0=X(-c.su),wx1=X(c.ho),wy=hi(2)-6,wh=lo(2)-hi(2)+12;
+ g+=`<rect x="${wx0}" y="${wy}" width="${Math.max(2,wx1-wx0)}" height="${wh}" fill="var(--win)" opacity=".22"/><rect x="${wx0}" y="${wy}" width="${Math.max(2,wx1-wx0)}" height="${wh}" fill="none" stroke="var(--win)" stroke-width="2"/>`;
+ if(wx1-wx0>86)g+=`<text x="${(wx0+wx1)/2}" y="${wy+wh/2+4}" text-anchor="middle" fill="#ffd0d0" font-size="12" font-weight="700">no-change zone</text>`;
+ g+=`<text x="${Math.min(Math.max((wx0+wx1)/2,L+60),Wd-R-60)}" y="${wy+wh+14}" text-anchor="middle" fill="var(--win)" font-size="12" style="paint-order:stroke;stroke:#0e1a1c;stroke-width:4px">setup ${ps(c.su)} · hold ${ps(c.ho)}</text>`;
+ const lx0=X(c.dC-TSU),lx1=X(c.dC+THO),ly=hi(3)-6,lh=lo(3)-hi(3)+12;
+ g+=`<rect x="${lx0}" y="${ly}" width="${lx1-lx0}" height="${lh}" fill="none" stroke="var(--win)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/><text x="${Math.min(lx1+6,Wd-R-110)}" y="${ly+lh+14}" fill="#c9a3a3" font-size="12" style="paint-order:stroke;stroke:#0e1a1c;stroke-width:4px">latch's own window</text>`;
+ g+=`<rect x="${L}" y="4" width="12" height="12" fill="var(--win)" opacity=".5"/><text x="${L+18}" y="15" fill="#cfe3e6" font-size="12">${Wd<520?'Red zone: D must not change':'D must not change inside the red zone'}</text>`;
  g+=step(0,0,'var(--clk)')+step(1,c.dC,'var(--clk)');
  g+=step(2,S.td,'var(--dat)')+step(3,S.td+c.dD,'var(--dat)');
  g+=`<path d="M${X(c.dC)} ${hi(1)-4} V${lo(3)+6}" stroke="var(--clk)" stroke-dasharray="4 4" opacity=".7"/>`;
@@ -229,7 +233,7 @@ function wave(c,phase){
   else g+=L2.r==='new'?step(4,qt,'var(--ok)'):`<path d="M${L} ${lo(4)} H${Wd-R}" stroke="#cfe3e6" stroke-width="2.5"/>`;}
  else g+=`<path d="M${L} ${lo(4)} H${Wd-R}" stroke="#4a6368" stroke-width="2.5"/>`;
  g+=`<circle cx="${X(S.td)}" cy="${(hi(2)+lo(2))/2}" r="9" fill="var(--dat)" stroke="#0e1a1c" stroke-width="3" style="cursor:ew-resize"/>`;
- g+=`<text x="${Wd-R}" y="16" text-anchor="end" fill="#7d9ca1" font-size="13">time (ps) · clock pin edge at 0</text>`;
+ g+=`${Wd<520?'':`<text x="${Wd-R}" y="15" text-anchor="end" fill="#7d9ca1" font-size="12">time in ps · clock edge at 0</text>`}`;
  s.innerHTML=g;s._X=X;s._L=L;s._R=R;
 }
 let af=null;
