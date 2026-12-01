@@ -572,7 +572,7 @@ window.vddQuizNudge = function () {
   window.vddSearch = (q) => { open(); if (typeof q === "string" && q) { input.value = q; render(); } };
 })();
 
-// Udemy certificate card on every lab page, under the tip box
+// Udemy certificate card on every lab page: a tile next to the lab's videos
 (function () {
   const U = {
     logic: ["Digital Logic Design", "https://www.udemy.com/course/digital-logic-design-zero-to-hero/?referralCode=F86C344F8AF5A283DF30"],
@@ -587,17 +587,30 @@ window.vddQuizNudge = function () {
     cdc: ["CDC Basic and Advanced", "https://www.udemy.com/course/clock-domain-crossing-design-verification-cdc/?referralCode=C9C4745D42FFB82266A5"],
     "interview-labs": ["all certificate courses", "/#home-udemy"]
   };
-  const sec = location.pathname.split("/")[1];
-  const c = U[sec];
-  const tip = document.querySelector(".lab-tip");
-  if (!c || !tip || document.querySelector(".lab-cert")) return;
+  const c = U[location.pathname.split("/")[1]];
+  if (!c) return;
   const st = document.createElement("style");
-  st.textContent = ".lab-cert{display:block;margin-top:12px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.5}.lab-cert:hover{border-color:var(--label)}.lab-cert b{display:block;font:700 15px 'Space Grotesk',sans-serif}.lab-cert span{color:var(--muted)}.lab-cert i{font-style:normal;font-weight:600;color:var(--label)}";
+  st.textContent = ".lab-cert{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:100%;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:16px 18px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.5}.lab-cert:hover{border-color:var(--label)}.lab-cert small{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--label)}.lab-cert b{font:700 19px/1.25 'Space Grotesk',sans-serif}.lab-cert span{color:var(--muted)}.lab-cert i{align-self:flex-start;font-style:normal;font-weight:700;background:var(--accent);color:var(--accent-ink,#fff);border-radius:999px;padding:8px 14px}.lab-tip + .lab-cert{margin-top:12px;min-height:0}";
   document.head.appendChild(st);
-  const a = document.createElement("a");
-  a.className = "lab-cert"; a.href = c[1];
-  if (/^https?:/.test(c[1])) { a.target = "_blank"; a.rel = "noopener"; }
-  a.innerHTML = '<b>Need a certificate?</b><span>The labs stay free. For a certificate of completion, Q&amp;A with Vikas and lifetime access, take </span><i></i>';
-  a.querySelector("i").textContent = (c[1].startsWith("/") ? "" : "the ") + c[0] + (c[1].startsWith("/") ? " →" : " course on Udemy ↗");
-  tip.insertAdjacentElement("afterend", a);
+  const make = () => {
+    const a = document.createElement("a");
+    a.className = "lab-cert"; a.href = c[1];
+    if (/^https?:/.test(c[1])) { a.target = "_blank"; a.rel = "noopener"; }
+    const ext = /^https?:/.test(c[1]);
+    a.innerHTML = '<small>Need a certificate?</small><b></b><span>The labs stay free. For a certificate of completion, Q&amp;A with Vikas and lifetime access, take the full course on Udemy.</span><i></i>';
+    a.querySelector("b").textContent = ext ? c[0] + ": Zero to Hero" : "Certificate courses on Udemy";
+    a.querySelector("i").textContent = ext ? "Take the course on Udemy ↗" : "See the courses →";
+    return a;
+  };
+  const place = () => {
+    const grid = document.querySelector(".lab-videos .video-grid");
+    if (grid) { if (!grid.querySelector(".lab-cert")) grid.appendChild(make()); return true; }
+    return false;
+  };
+  if (!place()) {
+    const tip = document.querySelector(".lab-tip");
+    if (tip && !document.querySelector(".lab-cert")) tip.insertAdjacentElement("afterend", make());
+  }
+  const pane = document.querySelector(".lab-videos");
+  if (pane) new MutationObserver(() => place()).observe(pane, { childList: true, subtree: true });
 })();
