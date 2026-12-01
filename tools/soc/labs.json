@@ -1,0 +1,242 @@
+[
+ {
+  "id": "soc-memmap",
+  "title": "Memory map detective",
+  "group": "SoC basics: memory map and boot",
+  "gid": "soc-map",
+  "n": 1,
+  "tasks": [
+   "Read the memory map table and compare each region with its compare in addr_decode.",
+   "Fix the two wrong compares. Each region is a range of upper address bits: a 4 KB region checks haddr[31:12], a 64 KB region haddr[31:16].",
+   "Run: the testbench tries 9 addresses and prints which slave each one reaches."
+  ],
+  "problem": "Every SoC starts with a memory map: the CPU puts an address on the bus and the address decoder picks one slave. This decoder was written from the spec table below, but two regions are decoded wrong: the boot code writes its stack to SRAM and the data lands in flash."
+ },
+ {
+  "id": "soc-overlap",
+  "title": "Overlapping regions and the default slave",
+  "group": "SoC basics: memory map and boot",
+  "gid": "soc-map",
+  "n": 2,
+  "tasks": [
+   "Fix the TIMER compare so it covers only 0x4000_2000 to 0x4000_2FFF.",
+   "Add the default slave: hsel[5] is high for every address that is in no region.",
+   "The testbench sweeps 3,000 addresses: exactly one hsel bit must be high every time."
+  ],
+  "problem": "A new TIMER was added to the peripheral space. Now a write to the UART also starts the timer: two slaves answer the same address. And a stray pointer to an unmapped address hangs the bus because nobody answers it."
+ },
+ {
+  "id": "soc-boot",
+  "title": "Boot from reset: SP, PC and the vector table",
+  "group": "SoC basics: memory map and boot",
+  "gid": "soc-map",
+  "n": 3,
+  "tasks": [
+   "The vector table is at VTOR = 0x0000_0000 in this SoC (the ROM is mapped there).",
+   "Word 0 (VTOR + 0) loads SP; word 1 (VTOR + 4) loads PC.",
+   "The reset vector has bit 0 set (Thumb state). Clear it: PC must be even.",
+   "Pass when SP = 0x2000_8000, PC = 0x0000_0100 and the first fetch returns the NOP 0xBF00BF00."
+  ],
+  "problem": "After reset a Cortex-M core does not start at address 0. It reads two words from the vector table: word 0 is the initial stack pointer, word 1 is the reset handler address. This boot sequencer gets three things wrong, so the CPU fetches junk."
+ },
+ {
+  "id": "soc-ahb-phase",
+  "title": "AHB pipeline: address phase vs data phase",
+  "group": "AHB-Lite, UART and interrupts",
+  "gid": "soc-ahb",
+  "n": 1,
+  "tasks": [
+   "The address-phase register (a_addr, a_write, a_valid) is already there.",
+   "Write mem in the data phase: use the registered address and the HWDATA of this cycle.",
+   "The master writes 4 words back to back, then reads them back."
+  ],
+  "problem": "AHB-Lite is pipelined: while transfer N is in its address phase, transfer N-1 is in its data phase. HWDATA for a write comes one clock after its address. This SRAM slave writes in the address phase, so every word lands with the wrong data."
+ },
+ {
+  "id": "soc-ahb-wait",
+  "title": "HREADY wait states for a slow peripheral",
+  "group": "AHB-Lite, UART and interrupts",
+  "gid": "soc-ahb",
+  "n": 2,
+  "tasks": [
+   "Keep HREADYOUT low for exactly 2 cycles of each read's data phase, then drive it high with the data.",
+   "Capture the address in the address phase (only when HREADY is high).",
+   "The master does 6 back-to-back reads and waits whenever HREADY is low."
+  ],
+  "problem": "This peripheral needs 2 extra clocks to return read data. The slave never stretches the data phase (HREADYOUT is always 1), so the master samples HRDATA too early and gets the previous value."
+ },
+ {
+  "id": "soc-uart-baud",
+  "title": "UART baud divider: 115200 at 50 MHz",
+  "group": "AHB-Lite, UART and interrupts",
+  "gid": "soc-ahb",
+  "n": 3,
+  "tasks": [
+   "DIV is the number of clocks per bit. Compute it from CLK_HZ and BAUD (round to the nearest integer).",
+   "The testbench is a UART receiver at exactly 115200 baud: it measures your bit time and decodes the characters.",
+   "Pass when it reads HELLO and the bit time is within 2% of 8,681 ns."
+  ],
+  "problem": "The SoC UART should send at 115200 baud from a 50 MHz clock. The divider is wrong, so the terminal shows garbage instead of HELLO."
+ },
+ {
+  "id": "soc-nvic-prio",
+  "title": "NVIC priority: who gets served first?",
+  "group": "AHB-Lite, UART and interrupts",
+  "gid": "soc-ahb",
+  "n": 4,
+  "tasks": [
+   "prio[2i+1:2i] is the 2-bit priority of IRQ i (0 is the most urgent).",
+   "Output the pending IRQ with the lowest priority value; on a tie, the lowest IRQ number.",
+   "The testbench checks all 4,096 combinations of pending bits and priorities."
+  ],
+  "problem": "Four interrupts can be pending at the same time. Like the Arm NVIC, a lower priority number means more urgent, and on a tie the lower IRQ number wins. This selector just serves the lowest IRQ number and ignores the priorities."
+ },
+ {
+  "id": "soc-irq-pending",
+  "title": "The lost interrupt: pending bits",
+  "group": "AHB-Lite, UART and interrupts",
+  "gid": "soc-ahb",
+  "n": 5,
+  "tasks": [
+   "Make pending sticky: a pulse sets it, and it stays set until the CPU acknowledges (ack).",
+   "If a new pulse arrives in the same cycle as ack, keep pending set (the new event must not be lost).",
+   "Three pulses arrive, two of them while the CPU has interrupts masked: the handler must run exactly 3 times."
+  ],
+  "problem": "The UART raises a 1-cycle pulse when a byte arrives. The CPU only takes interrupts when it is not inside a critical section, and this interrupt input does not remember anything: a pulse during a critical section is simply lost."
+ },
+ {
+  "id": "soc-axi-deadlock",
+  "title": "VALID/READY deadlock",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 1,
+  "tasks": [
+   "The subordinate is given and legal: it raises READY only after it sees VALID.",
+   "Fix the manager: raise VALID as soon as it has data, without looking at READY.",
+   "Once VALID is high, keep it and the data stable until the handshake.",
+   "Pass when all 8 beats (0 to 7) arrive in order within 100 cycles."
+  ],
+  "problem": "Every AXI channel uses the same handshake: a transfer happens on a clock edge where VALID and READY are both high. The spec allows a receiver to wait for VALID before it raises READY, but forbids a sender from waiting for READY before it raises VALID. This manager breaks that rule, and with a subordinate that waits for VALID nothing ever moves."
+ },
+ {
+  "id": "soc-axi-stable",
+  "title": "Don't drop VALID: AXI-Stream source",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 2,
+  "tasks": [
+   "Once VALID is high it must stay high, with the same data, until a cycle where READY is high.",
+   "Load a new beat only when the output is free: no beat, or the beat is taken this cycle.",
+   "Send 0, 1, 2, ... with no gaps in the numbers. The sink drives a random READY for 400 cycles."
+  ],
+  "problem": "This AXI-Stream source has data only on some cycles. It breaks two rules under backpressure: it drops VALID before the beat is taken, and it moves to the next value while READY is low. The sink sees gaps and repeated or missing numbers."
+ },
+ {
+  "id": "soc-axi-skid",
+  "title": "Skid buffer: registered READY without losing data",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 3,
+  "tasks": [
+   "Add a one-entry skid register: when the output is stalled and a beat arrives, park it there.",
+   "in_ready must stay a flop output: it may not change when out_ready changes in the middle of a cycle.",
+   "Full throughput: when the sink is always ready, one beat per cycle.",
+   "100 beats go through with random backpressure, all in order."
+  ],
+  "problem": "Long AXI paths need a register slice, and READY must come from a flop to break the combinational path back to the source. Registering READY makes it one cycle late: when the sink stops, the source has already sent one more beat. This stage has nowhere to put that beat, so it overwrites the one in the output register."
+ },
+ {
+  "id": "soc-axi-burst",
+  "title": "Burst address calculator: FIXED, INCR, WRAP",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 4,
+  "tasks": [
+   "burst = 0 FIXED: every beat uses the start address (a FIFO register).",
+   "burst = 1 INCR: beat 0 uses addr; later beats are aligned to the transfer size: aligned + n * bytes.",
+   "burst = 2 WRAP: the burst wraps at a boundary of (len + 1) * bytes. Example: WRAP4 of 4-byte beats from 0x38 gives 0x38, 0x3C, 0x30, 0x34.",
+   "The testbench compares 3,000 random bursts with a reference."
+  ],
+  "problem": "An AXI burst sends one address for up to 256 beats; the subordinate works out every beat address from AxADDR, AxLEN, AxSIZE and AxBURST. This calculator only handles aligned INCR bursts."
+ },
+ {
+  "id": "soc-axi-wstrb",
+  "title": "WSTRB and byte lanes: narrow writes",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 5,
+  "tasks": [
+   "narrow_write: shift the data to the lanes of the address (lane = addr[1:0]) and set WSTRB for the 1, 2 or 4 bytes written.",
+   "axi_mem32: update only the bytes whose WSTRB bit is 1.",
+   "The testbench fills memory with known words, does byte and halfword writes, and checks every word."
+  ],
+  "problem": "On a 32-bit AXI bus, a byte or halfword write uses only some byte lanes, and WSTRB says which. The master side here puts every value on lanes 0..1 with all strobes on, and the memory ignores WSTRB. A halfword write to 0x06 wipes the bytes around it."
+ },
+ {
+  "id": "soc-axi-rw",
+  "title": "Independent read and write channels",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 6,
+  "tasks": [
+   "Decouple the read path: ARREADY must not depend on the write path.",
+   "Keep one read at a time: accept a new read address only when no read data is waiting.",
+   "Pass when a read issued during a write returns in 3 cycles or less, with the right data, and the write still completes."
+  ],
+  "problem": "AXI has separate read and write channels so a slow write does not hold up reads. This register slave takes 8 cycles to commit a write, and it refuses read addresses until the write is done. A latency-critical read (an interrupt status register) waits behind every write."
+ },
+ {
+  "id": "soc-axi-id",
+  "title": "Out-of-order responses: match by ID",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 7,
+  "tasks": [
+   "On each AR handshake, record the address against ARID.",
+   "On each R beat, look up the address by RID.",
+   "Two rounds of 4 reads come back in orders 2,0,3,1 and 1,3,0,2."
+  ],
+  "problem": "A manager issues several reads with different ARIDs. The interconnect may return the responses in any order across IDs (only same-ID responses stay in order). This tracker assumes responses come back in request order, so it pairs data with the wrong address."
+ },
+ {
+  "id": "soc-axi-arb",
+  "title": "Interconnect arbiter: stop the starvation",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 8,
+  "tasks": [
+   "Make the arbiter round-robin: after a transaction ends (done), search for the next requester starting after the master that just finished.",
+   "gnt stays one-hot and held until done. Grant only masters that request.",
+   "Pass when no master waits for more than 2 other transactions while it is requesting."
+  ],
+  "problem": "Three managers share one subordinate through the interconnect. The arbiter uses fixed priority (M0 over M1 over M2). M0 and M1 always have traffic, so M2, the DMA engine, never gets the bus."
+ },
+ {
+  "id": "soc-axil-regs",
+  "title": "AXI-Lite register block: AW and W in any order",
+  "group": "AXI: handshake to interconnect",
+  "gid": "soc-axi",
+  "n": 9,
+  "tasks": [
+   "Remember AW and W separately when each handshake happens; write the register once you have both.",
+   "Do not accept a second AW or W until the B response is sent.",
+   "Write strobes: update only the bytes with WSTRB = 1.",
+   "Address 0x10 or above: no register, answer BRESP = SLVERR (2'b10). The read path is given."
+  ],
+  "problem": "AXI-Lite write address (AW) and write data (W) are separate channels: a manager may send AW first, W first, or both together. This register block accepts both channels independently but only writes when they arrive in the same cycle, so the other two orders lose the write. It also answers OKAY to an address with no register."
+ },
+ {
+  "id": "soc-mini",
+  "title": "Mini-SoC bring-up: make the firmware print PASS",
+  "group": "Capstone: mini-SoC bring-up",
+  "gid": "soc-cap",
+  "n": 1,
+  "tasks": [
+   "The CPU, the UART and soc_top are correct. The bugs are in bus_decode, sram and timer, one in each.",
+   "Check each block against the memory map at the top of the design.",
+   "Use the waveform: follow u_cpu.pc, addr, the select lines and irq.",
+   "Pass when the UART prints PASS."
+  ],
+  "problem": "A small SoC: a CPU running firmware from ROM, an address decoder, SRAM, a UART and a timer with an interrupt. The firmware tests SRAM, starts the timer, waits for its interrupt, clears it, and prints PASS on the UART if everything worked. Three hardware blocks have one bug each. Bring the chip up."
+ }
+]

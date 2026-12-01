@@ -19,4 +19,8 @@ Static timing analysis in the browser with [OpenSTA](https://github.com/parallax
 - `/sta/` – STA lab (OpenSTA)
 - `/tips/` – Vikas Sachdeva's tips: edit `tips/tips.md` to add tips (instructions at the top of that file)
 
+## SoC & AXI labs (`/soc/`)
+
+18 labs for the SoC Architecture & AXI course (memory map, boot, AHB-Lite, UART, NVIC, AXI handshakes, bursts, WSTRB, IDs, arbiter, AXI-Lite, mini-SoC). Source: `tools/soc/g_*.py`. `python3 tools/soc/inject.py .` writes them into `verilog/app.js` (page `data-lab="soc"`, run on the /dv/ simulator), `python3 tools/soc/integrate.py .` updates indexes and cache hashes, `node tools/soc/check.js` (site on :8765) checks every starter fails and every solution passes.
+
 To add a new lab, put it in its own folder and add one entry to the `LABS` list in `labs.js`.

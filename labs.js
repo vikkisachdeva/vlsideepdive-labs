@@ -21,6 +21,8 @@ const LABS = [
     desc: "Static timing analysis with OpenSTA: netlists, SDC, Liberty and SPEF. Setup and hold, exceptions, OCV, multi-corner and power reports." },
   { id: "pd", title: "Physical design labs", href: "/pd/", tag: "Physical design · OpenROAD · 22 labs · quizzes",
     desc: "Floorplan, placement, CTS, routing and signoff with OpenROAD on Sky130: real layouts and reports for every setting, live signoff STA, and a RISC-V project." },
+  { id: "soc", title: "SoC & AXI labs", href: "/soc/", tag: "SoC architecture · AXI · 18 labs · quizzes",
+    desc: "SoC architecture hands-on: memory maps and boot, AHB-Lite pipelining and wait states, UART baud, NVIC priorities, AXI handshakes, bursts, WSTRB, IDs, arbiters, an AXI-Lite register block and a mini-SoC bring-up." },
   { id: "interview", title: "Interview questions by company", href: "/interview/", tag: "Interview prep",
     desc: "Real VLSI interview questions reported by candidates, by company, role and topic, with links to the source." },
   { id: "tips", title: "Vikas Sachdeva's tips", href: "/tips/", tag: "Tips",
@@ -55,6 +57,7 @@ const HOME_CARDS = [
   { title: "Signoff STA", href: "/sta/?track=signoff", tag: "Timing · 9 labs · quizzes",
     desc: "Signoff skills: validating constraints, clocks, timing exceptions, OCV and CRPR, latches, ECO fixes and multi-corner signoff." },
   labById("pd"),
+  labById("soc"),
 ];
 
 (function () {
@@ -63,7 +66,7 @@ const HOME_CARDS = [
   if (nav) {
     // Short labels for the tab bar; the full titles stay on the cards.
     const SHORT = { logic: "Logic design", verilog: "Verilog", systemverilog: "SystemVerilog", vhdl: "VHDL", sva: "SVA & coverage", dv: "DV",
-      synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", interview: "Interview Qs", tips: "Tips" };
+      synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", interview: "Interview Qs", tips: "Tips" };
     const inner = document.createElement("div");
     inner.className = "labs-in";
     const home = document.createElement("a");
@@ -104,7 +107,7 @@ const HOME_CARDS = [
 })();
 
 // Accounts and leaderboards (/lb.js), on every page
-(function () { const s = document.createElement("script"); s.src = "/lb.js?v=85b93553a5"; s.defer = true; document.head.appendChild(s); })();
+(function () { const s = document.createElement("script"); s.src = "/lb.js?v=69b0450bc1"; s.defer = true; document.head.appendChild(s); })();
 
 // Tip box inside a lab: <div class="lab-tip" data-topics="STA,Constraints"></div>
 (function () {
@@ -455,7 +458,7 @@ window.vddQuizNudge = function () {
   nav.appendChild(btn);
 
   const TOOL = { logic: "Logic design", verilog: "Verilog", systemverilog: "SystemVerilog", vhdl: "VHDL", sva: "SVA & coverage", dv: "Design verification",
-    synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design" };
+    synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", iq: "Interview labs" };
   let items = null, loading = null;
   const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   function load() {
@@ -585,6 +588,7 @@ window.vddQuizNudge = function () {
     pd: ["VLSI Design Flow", "https://www.udemy.com/course/vlsi-design-flow/?referralCode=23B2C5528055D8A580F3"],
     sta: ["STA Basic and Advanced", "https://www.udemy.com/course/sta-and-timing-constraints/?referralCode=2818D6C8866B5E2349A0"],
     cdc: ["CDC Basic and Advanced", "https://www.udemy.com/course/clock-domain-crossing-design-verification-cdc/?referralCode=C9C4745D42FFB82266A5"],
+    soc: ["SoC Architecture and AXI", "https://www.udemy.com/course/soc-architecture-and-axi-zero-to-hero/?referralCode=99CE499BEAF33A9D5251"],
     "interview-labs": ["all certificate courses", "/#home-udemy"]
   };
   const c = U[location.pathname.split("/")[1]];

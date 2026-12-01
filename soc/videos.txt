@@ -1,0 +1,16 @@
+# SoC & AXI labs: videos per track
+[soc-map]
+https://www.youtube.com/watch?v=fkP7nwDy4qk | Complete SoC Architecture Course Ep.1 | Arm Cortex-M, Memory & Bus
+https://www.youtube.com/watch?v=L2jWNRNAS9w | From Zero to Hero in SoC Design - Complete Architecture & AXI Course
+https://www.youtube.com/watch?v=WsoHCzTJfH4 | Intro to SoC Design and Architecture
+[soc-ahb]
+https://www.youtube.com/watch?v=YpjhW8AvTM0 | Complete SoC Architecture Course Ep.2 | AHB-Lite, UART & NVIC Interrupts
+https://www.youtube.com/watch?v=hU_7rYM6res | A typical bus example
+https://www.youtube.com/watch?v=L2jWNRNAS9w | From Zero to Hero in SoC Design - Complete Architecture & AXI Course
+[soc-axi]
+https://www.youtube.com/watch?v=3Du8gAuHANk | How AXI Actually Works Part 3 | Valid Ready to Interconnect Deep Dive
+https://www.youtube.com/watch?v=L2jWNRNAS9w | From Zero to Hero in SoC Design - Complete Architecture & AXI Course
+[soc-cap]
+https://www.youtube.com/watch?v=L2jWNRNAS9w | From Zero to Hero in SoC Design - Complete Architecture & AXI Course
+https://www.youtube.com/watch?v=fkP7nwDy4qk | Complete SoC Architecture Course Ep.1 | Arm Cortex-M, Memory & Bus
+https://www.youtube.com/watch?v=YpjhW8AvTM0 | Complete SoC Architecture Course Ep.2 | AHB-Lite, UART & NVIC Interrupts
