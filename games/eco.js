@@ -5,7 +5,7 @@ window.ECO = (function () {
   const VTN = { H: 'HVT', S: 'SVT', L: 'LVT' }, NEXTVT = { H: 'S', S: 'L', L: 'H' };
   const steps = s => Math.log2(s);
   const r2 = v => Math.round(v * 100) / 100;
-  let L, st, hist, root, cb;
+  let L, st, hist, root, cb, rulesOpen = false;
 
   function cellDelay(id, f) {
     const c = st.cells[id];
@@ -151,22 +151,47 @@ window.ECO = (function () {
         <div class="mute" style="font-size:13px">arrival ${tm.arr.toFixed(2)} ns${setupRow ? ` · required ${tm.req.toFixed(2)} ns (${setupRow.cor.n})` : ''}</div></div>`;
     }).join('');
   }
+  // ---- what each move would do: try it on a copy, report the change
+  function metrics(E) {
+    const ss = E.rows.filter(r => r.s !== null).map(r => r.s), hh = E.rows.filter(r => r.h !== null).map(r => r.h);
+    return { s: ss.length ? Math.min(...ss) : null, h: hh.length ? Math.min(...hh) : null, a: E.b.area, l: E.b.leak };
+  }
+  function effect(fn) {
+    const snap = JSON.stringify(st), m0 = metrics(evaluate());
+    fn(); const m1 = metrics(evaluate()); st = JSON.parse(snap);
+    const sg = (v, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(d);
+    const out = [];
+    if (m0.s !== null && Math.min(m0.s, m1.s) < 0.5 && Math.abs(m1.s - m0.s) >= 0.005) out.push(`<b class="${m1.s > m0.s ? 'ok' : 'bad'}">setup ${sg(m1.s - m0.s)}</b>`);
+    if (m0.h !== null && Math.min(m0.h, m1.h) < 0.5 && Math.abs(m1.h - m0.h) >= 0.005) out.push(`<b class="${m1.h > m0.h ? 'ok' : 'bad'}">hold ${sg(m1.h - m0.h)}</b>`);
+    if (Math.abs(m1.a - m0.a) >= 0.05) out.push(`area ${sg(m1.a - m0.a, 1)}`);
+    if (Math.abs(m1.l - m0.l) >= 0.5) out.push(`leak ${sg(m1.l - m0.l, 0)}`);
+    return out.join(' · ') || 'no timing change';
+  }
+  function ebtn(label, attrs, disabled, fn) {
+    return `<button class="btn sm ghost eco" ${attrs} ${disabled ? 'disabled' : ''}><span>${label}</span>${disabled ? '' : `<small>${effect(fn)}</small>`}</button>`;
+  }
   function cellRows() {
     const used = new Set(); L.paths.forEach(p => p.stages.forEach(s => typeof s === 'string' && used.add(s)));
     return [...used].map(id => {
       const c = st.cells[id]; if (c.lock && !c.vtOnly) return '';
-      const isF = c.type === 'DFF';
-      const d = cellDelay(id, 1);
+      const isF = c.type === 'DFF', d = cellDelay(id, 1), A = L.actions || [], sz = c.size || 1;
       const btns = [];
-      if (!isF && !c.removed && (L.actions || []).includes('size')) btns.push(`<button class="btn sm ghost" data-a="dn" data-c="${id}" ${(c.size || 1) <= 1 ? 'disabled' : ''}>− size</button><button class="btn sm ghost" data-a="up" data-c="${id}" ${(c.size || 1) >= 4 ? 'disabled' : ''}>+ size</button>`);
-      if (!c.removed && (L.actions || []).includes('vt') && (!isF || c.vtOnly)) btns.push(`<button class="btn sm ghost" data-a="vt" data-c="${id}">→ ${VTN[NEXTVT[c.vt || 'S']]}</button>`);
-      if (c.buf && (L.actions || []).includes('rmbuf')) btns.push(`<button class="btn sm ghost" data-a="rm" data-c="${id}">${c.removed ? 'Put back' : 'Remove buffer'}</button>`);
-      return `<tr><td><b>${GK.esc(c.name || id)}</b> <span class="mute">${GK.esc(c.type)}${isF ? '' : '_X' + (c.size || 1)}</span></td><td><span class="chip">${VTN[c.vt || 'S']}</span></td><td class="r num">${c.removed ? 'removed' : d.toFixed(2)}</td><td class="r"><div class="row" style="justify-content:flex-end">${btns.join('')}</div></td></tr>`;
+      if (!isF && !c.removed && A.includes('size')) {
+        btns.push(ebtn('+ size → X' + Math.min(4, sz * 2), `data-a="up" data-c="${id}"`, sz >= 4, () => { st.cells[id].size = Math.min(4, sz * 2); }));
+        btns.push(ebtn('− size → X' + Math.max(1, sz / 2), `data-a="dn" data-c="${id}"`, sz <= 1, () => { st.cells[id].size = Math.max(1, sz / 2); }));
+      }
+      if (!c.removed && A.includes('vt') && (!isF || c.vtOnly)) btns.push(ebtn('→ ' + VTN[NEXTVT[c.vt || 'S']], `data-a="vt" data-c="${id}"`, false, () => { st.cells[id].vt = NEXTVT[c.vt || 'S']; }));
+      if (c.buf && A.includes('rmbuf')) btns.push(ebtn(c.removed ? 'Put back' : 'Remove buffer', `data-a="rm" data-c="${id}"`, false, () => { st.cells[id].removed = !c.removed; }));
+      return `<div class="cellc"><div class="row" style="justify-content:space-between"><span><b>${GK.esc(c.name || id)}</b> <span class="mute">${GK.esc(c.type)}${isF ? '' : '_X' + sz}</span></span><span class="row"><span class="chip">${VTN[c.vt || 'S']}</span><span class="num">${c.removed ? 'removed' : d.toFixed(2) + ' ns'}</span></span></div><div class="ecobtns">${btns.join('')}</div></div>`;
     }).join('');
   }
   function slotRows() {
-    const s = Object.keys(st.slots).map(k => `<tr><td><b>${GK.esc(L.slots[k].name)}</b><div class="mute" style="font-size:13px">${GK.esc(L.slots[k].note || '')}</div></td><td>${st.slots[k].map(x => `<span class="chip">${x}</span>`).join(' ') || '<span class="mute">empty</span>'}</td><td class="r"><div class="row" style="justify-content:flex-end">${Object.keys(DLY).map(x => `<button class="btn sm ghost" data-a="dly" data-s="${k}" data-x="${x}">+${x}</button>`).join('')}<button class="btn sm ghost" data-a="dlyrm" data-s="${k}" ${st.slots[k].length ? '' : 'disabled'}>−</button></div></td></tr>`).join('');
-    const w = Object.keys(st.wires).map(k => `<tr><td><b>${GK.esc(L.wires[k].name)}</b></td><td><span class="chip">${st.wires[k].buffered ? 'buffered' : st.wires[k].d.toFixed(2) + ' ns'}</span></td><td class="r"><button class="btn sm ghost" data-a="wire" data-w="${k}">${st.wires[k].buffered ? 'Remove buffer' : 'Insert buffer'}</button></td></tr>`).join('');
+    const s = Object.keys(st.slots).map(k => {
+      const btns = Object.keys(DLY).map(x => ebtn('+' + x, `data-a="dly" data-s="${k}" data-x="${x}"`, false, () => st.slots[k].push(x))).join('') +
+        ebtn('Remove last', `data-a="dlyrm" data-s="${k}"`, !st.slots[k].length, () => st.slots[k].pop());
+      return `<div class="cellc"><div class="row" style="justify-content:space-between"><span><b>${GK.esc(L.slots[k].name)}</b><div class="mute" style="font-size:13px">${GK.esc(L.slots[k].note || '')}</div></span><span>${st.slots[k].map(x => `<span class="chip">${x}</span>`).join(' ') || '<span class="mute">empty</span>'}</span></div><div class="ecobtns">${btns}</div></div>`;
+    }).join('');
+    const w = Object.keys(st.wires).map(k => `<div class="cellc"><div class="row" style="justify-content:space-between"><b>${GK.esc(L.wires[k].name)}</b><span class="chip">${st.wires[k].buffered ? 'buffered' : st.wires[k].d.toFixed(2) + ' ns'}</span></div><div class="ecobtns">${ebtn(st.wires[k].buffered ? 'Remove buffer' : 'Insert buffer', `data-a="wire" data-w="${k}"`, false, () => { st.wires[k].buffered = !st.wires[k].buffered; })}</div></div>`).join('');
     return s + w;
   }
   function render() {
@@ -185,11 +210,17 @@ window.ECO = (function () {
             <div><small>Moves</small><output class="${B.moves != null && E.b.moves > B.moves ? 'bad' : ''}">${lim(E.b.moves, B.moves)}</output></div>
             <div><small>Area</small><output class="${E.over.includes('area') ? 'bad' : ''}">${lim(E.b.area.toFixed(1), B.area != null ? B.area.toFixed(1) : null)}</output></div>
             <div><small>Leakage</small><output class="${E.over.includes('leakage') ? 'bad' : ''}">${lim(E.b.leak, B.leak)}</output></div></div>
+            <details class="rules"><summary>How area, leakage and moves are counted</summary><ul>
+              <li><b>Moves:</b> every click on an ECO button is one move.</li>
+              <li><b>Area:</b> each logic cell is 2 units at X1, 3.2 at X2, 5.6 at X4. Delay cells: DLY1 2, DLY2 3, DLY4 5. A wire buffer: 2.</li>
+              <li><b>Leakage:</b> per cell, HVT 1, SVT 3, LVT 9, times its size (X2 doubles it, X4 quadruples it).</li>
+              <li><b>Delay:</b> X2 makes a cell 28% faster and X4 45% faster, but each step adds 0.05 ns to the cell that drives it. LVT is 18% faster than SVT; HVT is 15% slower.</li></ul></details>
             <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-a="undo" ${hist.length ? '' : 'disabled'}>Undo</button><button class="btn sm ghost" data-a="reset">Reset level</button></div>
             <div class="msg ${E.ok ? 'ok' : outOfMoves || E.over.length ? 'bad' : ''}" style="margin-top:10px" role="status">${E.ok ? 'Timing clean and within budget. Level complete!' : E.over.length ? 'Over budget: ' + E.over.join(', ') + '. Undo a move.' : outOfMoves ? 'Out of moves. Undo or reset.' : E.timingOk ? 'Timing is clean.' : 'Violations remain. Pick your next ECO.'}</div></div>
-          ${cellRows() ? `<div class="panel"><h2>Cells</h2><div class="tblw"><table class="t"><tr><th>Cell</th><th>Vt</th><th class="r">Delay</th><th class="r">ECO</th></tr>${cellRows()}</table></div></div>` : ''}
-          ${slotRows() ? `<div class="panel"><h2>Delay cells and wires</h2><div class="tblw"><table class="t">${slotRows()}</table></div><p class="mute" style="font-size:13px;margin:8px 0 0">DLY1 0.04 ns (area 2) · DLY2 0.08 ns (area 3) · DLY4 0.15 ns (area 5), at the typical corner.</p></div>` : ''}
+          ${cellRows() ? `<div class="panel"><h2>Cells</h2><p class="mute" style="font-size:13px;margin:0 0 4px">Under each button: what that move would change in the worst slack and the budgets.</p>${cellRows()}</div>` : ''}
+          ${slotRows() ? `<div class="panel"><h2>Delay cells and wires</h2>${slotRows()}<p class="mute" style="font-size:13px;margin:8px 0 0">DLY1 0.04 ns (area 2) · DLY2 0.08 ns (area 3) · DLY4 0.15 ns (area 5), at the typical corner.</p></div>` : ''}
         </div></div>`;
+    const det = root.querySelector('.rules'); if (det) { det.open = rulesOpen; det.ontoggle = () => { rulesOpen = det.open; }; }
     root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
       const a = b.dataset.a, c = st.cells[b.dataset.c];
       if (a === 'undo') return undo();

@@ -65,3 +65,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .chip small{font-weight:500;opacity:.8}
 .schw{overflow-x:auto;margin:2px 0 4px}
 .schw svg{display:block;width:100%;height:auto;max-height:150px}
+.cellc{padding:10px 0;border-top:1px solid var(--line)}
+.cellc:first-of-type{border-top:0}
+.ecobtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.btn.eco{display:grid;justify-items:start;text-align:left;gap:2px;font-size:14px;padding:6px 10px;min-height:44px}
+.btn.eco small{font:500 12px Inter,sans-serif;color:var(--muted)}
+.btn.eco small b{font-weight:700}
+.btn.eco small .ok{color:var(--ok)}.btn.eco small .bad{color:var(--bad)}
+.rules{margin-top:10px;font-size:14px}
+.rules summary{cursor:pointer;font-weight:600}
+.rules ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.rules li{margin:3px 0}
