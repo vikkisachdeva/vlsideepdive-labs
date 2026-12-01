@@ -222,7 +222,7 @@ function wave(c,phase){
  // Q
  const L2=S.last,qt=c.cq;
  if(L2){const p=Math.min(1,phase??1);
-  if(L2.r==='meta'){const mid=(hi(4)+lo(4))/2;let d=`M${L} ${lo(4)} H${X(qt)}`;const n=14;for(let k=1;k<=n;k++){const t=qt+k*8;if(k/n>p)break;d+=` L${X(t)} ${mid+(k%2?-1:1)*(rowH*.18)*(1-k/n)}`}if(p>=1)d+=` L${X(qt+120)} ${hi(4)} H${Wd-R}`;g+=`<path d="${d}" fill="none" stroke="var(--win)" stroke-width="2.5"/>`}
+  if(L2.r==='meta'){const XX=X,X2=t=>Math.min(Wd-R,Math.max(L,XX(t)));const mid=(hi(4)+lo(4))/2;let d=`M${L} ${lo(4)} H${X2(qt)}`;const n=14;for(let k=1;k<=n;k++){const t=qt+k*8;if(k/n>p)break;d+=` L${X2(t)} ${mid+(k%2?-1:1)*(rowH*.18)*(1-k/n)}`}if(p>=1)d+=` L${X2(qt+120)} ${hi(4)} H${Wd-R}`;g+=`<path d="${d}" fill="none" stroke="var(--win)" stroke-width="2.5"/>`}
   else g+=L2.r==='new'?step(4,qt,'var(--ok)'):`<path d="M${L} ${lo(4)} H${Wd-R}" stroke="#cfe3e6" stroke-width="2.5"/>`;}
  else g+=`<path d="M${L} ${lo(4)} H${Wd-R}" stroke="#4a6368" stroke-width="2.5"/>`;
  g+=`<circle cx="${X(S.td)}" cy="${(hi(2)+lo(2))/2}" r="9" fill="var(--dat)" stroke="#0e1a1c" stroke-width="3" style="cursor:ew-resize"/>`;
