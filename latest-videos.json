@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-01T07:04:49+00:00",
- "video_count": 606,
+ "updated": "2026-12-02T04:44:52+00:00",
+ "video_count": 610,
  "videos": [
   {
-   "id": "Tg-ZZ7JJqpg",
-   "title": "Sequence controller (FSM) | SystemVerilog Lab Walkthrough",
-   "published": "2026-12-01T05:30:27+00:00"
+   "id": "Z665w6bhazg",
+   "title": "Full adder: behavioral | Verilog Lab Walkthrough",
+   "published": "2026-12-02T03:30:34+00:00"
   },
   {
-   "id": "KXRvdJZUmBo",
-   "title": "SOP and POS Boolean functions | Digital Logic Lab Walkthrough",
-   "published": "2026-12-01T03:30:36+00:00"
+   "id": "4yIvFXp_y7k",
+   "title": "I/O pin placement | Physical Design Lab Walkthrough",
+   "published": "2026-12-01T13:30:31+00:00"
   },
   {
-   "id": "JE_wYFAAxrE",
-   "title": "Overlapping |-› and non-overlapping |=› implication | SVA Lab Walkthrough",
-   "published": "2026-11-30T13:30:38+00:00"
+   "id": "1HByZsKwRX4",
+   "title": "Synthesis of a shift register | Synthesis Lab Walkthrough",
+   "published": "2026-12-01T10:30:09+00:00"
   }
  ]
 }

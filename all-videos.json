@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-01T07:04:54+00:00",
+"updated": "2026-12-02T04:44:56+00:00",
 "videos": [
+{
+"id": "Z665w6bhazg",
+"title": "Full adder: behavioral | Verilog Lab Walkthrough"
+},
+{
+"id": "4yIvFXp_y7k",
+"title": "I/O pin placement | Physical Design Lab Walkthrough"
+},
+{
+"id": "1HByZsKwRX4",
+"title": "Synthesis of a shift register | Synthesis Lab Walkthrough"
+},
+{
+"id": "a236XuEhEcE",
+"title": "Counter verification: test plan and directed tests | Verification Lab Walkthrough"
+},
 {
 "id": "Tg-ZZ7JJqpg",
 "title": "Sequence controller (FSM) | SystemVerilog Lab Walkthrough"
