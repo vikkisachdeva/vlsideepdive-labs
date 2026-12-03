@@ -7,7 +7,7 @@
 <meta name="description" content="On-chip variation derates eat your slack. Recover it with CPPR and a smarter clock tree. A free STA game by vlsideepdive.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kit.css?v=56e510f1f9">
+<link rel="stylesheet" href="kit.css?v=3957cc55ef">
 </head>
 <body>
 <div class="gk-band" id="gk-top"></div>
@@ -41,7 +41,7 @@
     <div><b>Hold gets it too</b><p>Hold uses the opposite derates and needs the same credit. CPPR applies to both checks.</p></div>
   </div>
 </div>
-<script src="kit.js?v=cf3b0de1be"></script>
+<script src="kit.js?v=73085000a2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -112,7 +112,7 @@ $('up').onclick = mv(() => S.common--);
 $('opt').onclick = mv(() => S.opt++);
 $('reset').onclick = () => GK.load(GK.level());
 new ResizeObserver(draw).observe($('fig'));
-GK.mount({ id: 'ocv-squeeze', video: { id: 'tBjZrMeJOc8', title: 'Clock latency, uncertainty & OCV' }, udemy: { title: 'STA Basic and Advanced: Zero to Hero', href: 'https://www.udemy.com/course/sta-and-timing-constraints/?referralCode=2818D6C8866B5E2349A0' }, title: 'OCV Squeeze',
+GK.mount({ id: 'ocv-squeeze', videos: [{ id: 'tBjZrMeJOc8', title: 'Clock latency, uncertainty & OCV' }, { id: 'jvh9WcDe3Po', title: 'Complete Static Timing Analysis Course Zero to Hero: PVT, OCV, Crosstalk and SDC' }], udemy: { title: 'STA Basic and Advanced: Zero to Hero', href: 'https://www.udemy.com/course/sta-and-timing-constraints/?referralCode=2818D6C8866B5E2349A0' }, title: 'OCV Squeeze',
   lede: 'On-chip variation derates assume the launch side is slow and the capture side is fast, even on buffers both flops share. Win back that pessimism with CPPR and a clock tree that splits later.',
   levels: LV, onLevel: (i, l) => { L = l; S = { common: l.common, cppr: false, opt: 0, mv: 0 }; render(); } });
 }
