@@ -12186,5 +12186,276 @@
     "What do you know about Qualcomm?"
    ]
   ]
+ },
+ {
+  "company": "Qualcomm",
+  "role": "Digital design",
+  "level": "New grad",
+  "date": "2026-08",
+  "site": "Taro",
+  "title": "Qualcomm Associate Engineer Bengaluru Karnataka interview",
+  "url": "https://www.jointaro.com/interviews/companies/qualcomm/associate-engineer-bengaluru-karnataka-august-26-2026-no-offer-positive-5783d6d8/",
+  "qs": [
+   [
+    "Interview",
+    "At tapeout you find a flip-flop's SET and RESET are swapped: asserting RESET drives Q high and SET drives Q low. Using spare standard cells, how would you fix it without redesigning the surrounding logic?"
+   ]
+  ]
+ },
+ {
+  "company": "NVIDIA",
+  "role": "Digital design",
+  "level": "Intern",
+  "date": "2026-09",
+  "site": "Taro",
+  "title": "NVIDIA Hardware Engineering Intern interview",
+  "url": "https://www.jointaro.com/interviews/companies/nvidia/hardware-engineering-intern-september-6-2026-no-offer-neutral-9e97bdc4/",
+  "qs": [
+   [
+    "Interview",
+    "Draw the state diagram for a sequence recognizer."
+   ]
+  ]
+ },
+ {
+  "company": "Qualcomm",
+  "role": "Architecture",
+  "level": "",
+  "date": "2026-07",
+  "site": "Taro",
+  "title": "Qualcomm Cpu Performance Engineer San Diego California interview",
+  "url": "https://www.jointaro.com/interviews/companies/qualcomm/cpu-performance-engineer-san-diego-california-july-23-2026-accepted-offer-positive-2eb0933c/",
+  "qs": [
+   [
+    "Interview",
+    "Estimate how long a system with X memory bandwidth and Y compute throughput takes to do a matmul of size Z."
+   ]
+  ]
+ },
+ {
+  "company": "Qualcomm",
+  "role": "DV",
+  "level": "",
+  "date": "2026-01",
+  "site": "Taro",
+  "title": "Qualcomm Verification Engineer Hod Hasharon Central District interview",
+  "url": "https://www.jointaro.com/interviews/companies/qualcomm/verification-engineer-hod-hasharon-central-district-january-24-2026-no-offer-positive-62eb6c10/",
+  "qs": [
+   [
+    "Interview",
+    "Sort a 3-element array using only min(a, b) and max(a, b), passing only elements of the original array as parameters."
+   ]
+  ]
+ },
+ {
+  "company": "NVIDIA",
+  "role": "DV",
+  "level": "",
+  "date": "2026-06",
+  "site": "Taro",
+  "title": "NVIDIA Formal Verification Engineer interview",
+  "url": "https://www.jointaro.com/interviews/companies/nvidia/formal-verification-engineer-june-20-2026-no-offer-positive-242369ee/",
+  "qs": [
+   [
+    "Interview",
+    "A race has 3 runners and a buzzer each: build a system that tracks who won first."
+   ]
+  ]
+ },
+ {
+  "company": "NVIDIA",
+  "role": "DV",
+  "level": "",
+  "date": "2026-05",
+  "site": "Taro",
+  "title": "NVIDIA Asic Design Verification Engineer interview",
+  "url": "https://www.jointaro.com/interviews/companies/nvidia/asic-design-verification-engineer-may-18-2026-no-offer-negative-6b377cce/",
+  "qs": [
+   [
+    "Interview",
+    "Given a protocol, develop all the scenarios and write assertions for them."
+   ]
+  ]
+ },
+ {
+  "company": "Intel",
+  "role": "Digital design",
+  "level": "Intern",
+  "date": "2025-09",
+  "site": "Taro",
+  "title": "Intel Hardware Intern Vancouver Bc interview",
+  "url": "https://www.jointaro.com/interviews/companies/intel/hardware-intern-vancouver-bc-september-26-2025-accepted-offer-neutral-65640dbd/",
+  "qs": [
+   [
+    "Interview",
+    "Given a simple circuit diagram with transistors and buttons, explain what it does."
+   ]
+  ]
+ },
+ {
+  "company": "Intel",
+  "role": "Validation",
+  "level": "",
+  "date": "2025-06",
+  "site": "Taro",
+  "title": "Intel Validation Engineer Butterworth Penang interview",
+  "url": "https://www.jointaro.com/interviews/companies/intel/validation-engineer-butterworth-penang-june-1-2025-accepted-offer-neutral-5891b9df/",
+  "qs": [
+   [
+    "Interview",
+    "Explain the bandwidth of an oscilloscope."
+   ]
+  ]
+ },
+ {
+  "company": "AMD",
+  "role": "DV",
+  "level": "",
+  "date": "2025-01",
+  "site": "Taro",
+  "title": "AMD Design Verification Engineer Santa Clara Ca interview",
+  "url": "https://www.jointaro.com/interviews/companies/amd/design-verification-engineer-santa-clara-ca-january-17-2025-no-offer-positive-1be44caa/",
+  "qs": [
+   [
+    "Interview",
+    "Given this design and its features, explain how you would build a UVM testbench to verify it."
+   ]
+  ]
+ },
+ {
+  "company": "Texas Instruments",
+  "role": "Validation",
+  "level": "",
+  "date": "2025-05",
+  "site": "Taro",
+  "title": "Texas Instruments Product Test And Validation Engineer Rotation Program Dallas Texas interview",
+  "url": "https://www.jointaro.com/interviews/companies/texas-instruments/product-test-and-validation-engineer-rotation-program-dallas-texas-may-18-2025-accepted-offer-positive-0e240268/",
+  "qs": [
+   [
+    "Interview",
+    "Draw a low-pass filter circuit and explain how it works."
+   ]
+  ]
+ },
+ {
+  "company": "Marvell",
+  "role": "DV",
+  "level": "Intern",
+  "date": "2025-09",
+  "site": "Taro",
+  "title": "Marvell Design Verification Intern United States interview",
+  "url": "https://www.jointaro.com/interviews/companies/marvell-technology/design-verification-intern-united-states-september-25-2025-no-offer-positive-f2688ab3/",
+  "qs": [
+   [
+    "Interview",
+    "Write the truth tables for NAND, XNOR and similar logic gates."
+   ]
+  ]
+ },
+ {
+  "company": "Marvell",
+  "role": "DV",
+  "level": "",
+  "date": "2024-02",
+  "site": "Taro",
+  "title": "Marvell Design Verification Engineer Tel Aviv Yafo interview",
+  "url": "https://www.jointaro.com/interviews/companies/marvell-technology/design-verification-engineer-tel-aviv-yafo-february-7-2024-no-offer-positive-98d932ee/",
+  "qs": [
+   [
+    "Interview",
+    "Build an 8-to-1 multiplexer from 2-to-1 multiplexers, using the minimal number of components."
+   ]
+  ]
+ },
+ {
+  "company": "Marvell",
+  "role": "DFT",
+  "level": "Senior / staff",
+  "date": "2021-06",
+  "site": "Taro",
+  "title": "Marvell Staff Dft Engineer Bengaluru Karnataka interview",
+  "url": "https://www.jointaro.com/interviews/companies/marvell-technology/staff-dft-engineer-bengaluru-karnataka-june-1-2021-accepted-offer-positive-f8f542cb/",
+  "qs": [
+   [
+    "Interview",
+    "Explain launch-on-capture (LoC) and launch-on-shift (LoS)."
+   ],
+   [
+    "Interview",
+    "How do you analyse transition-delay-fault (TDF) coverage?"
+   ],
+   [
+    "Interview",
+    "How are multicycle paths handled in DFT?"
+   ],
+   [
+    "Interview",
+    "Explain on-chip clock controllers (OCC)."
+   ],
+   [
+    "Interview",
+    "What is the difference between shared and dedicated wrapper cells?"
+   ]
+  ]
+ },
+ {
+  "company": "Synopsys",
+  "role": "RTL design",
+  "level": "Intern",
+  "date": "2023-10",
+  "site": "Taro",
+  "title": "Synopsys Asic Design Engineer Intern Ottawa Ontario interview",
+  "url": "https://www.jointaro.com/interviews/companies/synopsys/asic-design-engineer-intern-ottawa-ontario-october-1-2023-no-offer-neutral-eaa936fb/",
+  "qs": [
+   [
+    "Interview",
+    "Given a circuit, visually identify the combinational and the sequential elements."
+   ]
+  ]
+ },
+ {
+  "company": "Apple",
+  "role": "Digital design",
+  "level": "",
+  "date": "2026-05",
+  "site": "Taro",
+  "title": "Apple Hardware Engineer interview",
+  "url": "https://www.jointaro.com/interviews/companies/apple/hardware-engineer-may-19-2026-no-offer-positive-b768120f/",
+  "qs": [
+   [
+    "Interview",
+    "You have a 2-input, 2-output block that outputs the maximum and minimum of its inputs. Using it, build a 4-input system that sorts from maximum to minimum, top to bottom."
+   ]
+  ]
+ },
+ {
+  "company": "NXP",
+  "role": "DV",
+  "level": "",
+  "date": "2021-11",
+  "site": "Taro",
+  "title": "NXP Design Verification Engineer Austin Texas interview",
+  "url": "https://www.jointaro.com/interviews/companies/nxp-semiconductors/design-verification-engineer-austin-texas-november-1-2021-accepted-offer-positive-2c3e771e/",
+  "qs": [
+   [
+    "Interview",
+    "Describe the steps in an AXI transaction."
+   ]
+  ]
+ },
+ {
+  "company": "Cerebras",
+  "role": "Architecture",
+  "level": "",
+  "date": "2026-07",
+  "site": "Taro",
+  "title": "Cerebras Asic Architect California interview",
+  "url": "https://www.jointaro.com/interviews/companies/cerebras/asic-architect-california-july-22-2026-no-offer-negative-c13b7fd8/",
+  "qs": [
+   [
+    "Interview",
+    "Describe how you would size the tiles for a matrix multiplication operation."
+   ]
+  ]
  }
 ]

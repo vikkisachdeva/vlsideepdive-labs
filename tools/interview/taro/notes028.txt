@@ -1,0 +1,38 @@
+@qualcomm/associate-engineer-bengaluru-karnataka-august-26-2026-no-offer-positive-5783d6d8
+At tapeout you find a flip-flop's SET and RESET are swapped: asserting RESET drives Q high and SET drives Q low. Using spare standard cells, how would you fix it without redesigning the surrounding logic?
+@nvidia/hardware-engineering-intern-september-6-2026-no-offer-neutral-9e97bdc4
+Draw the state diagram for a sequence recognizer.
+@qualcomm/cpu-performance-engineer-san-diego-california-july-23-2026-accepted-offer-positive-2eb0933c
+Estimate how long a system with X memory bandwidth and Y compute throughput takes to do a matmul of size Z.
+@qualcomm/verification-engineer-hod-hasharon-central-district-january-24-2026-no-offer-positive-62eb6c10
+Sort a 3-element array using only min(a, b) and max(a, b), passing only elements of the original array as parameters.
+@nvidia/formal-verification-engineer-june-20-2026-no-offer-positive-242369ee
+A race has 3 runners and a buzzer each: build a system that tracks who won first.
+@nvidia/asic-design-verification-engineer-may-18-2026-no-offer-negative-6b377cce
+Given a protocol, develop all the scenarios and write assertions for them.
+@intel/hardware-intern-vancouver-bc-september-26-2025-accepted-offer-neutral-65640dbd
+Given a simple circuit diagram with transistors and buttons, explain what it does.
+@intel/validation-engineer-butterworth-penang-june-1-2025-accepted-offer-neutral-5891b9df
+Explain the bandwidth of an oscilloscope.
+@amd/design-verification-engineer-santa-clara-ca-january-17-2025-no-offer-positive-1be44caa
+Given this design and its features, explain how you would build a UVM testbench to verify it.
+@texas-instruments/product-test-and-validation-engineer-rotation-program-dallas-texas-may-18-2025-accepted-offer-positive-0e240268
+Draw a low-pass filter circuit and explain how it works.
+@marvell-technology/design-verification-intern-united-states-september-25-2025-no-offer-positive-f2688ab3
+Write the truth tables for NAND, XNOR and similar logic gates.
+@marvell-technology/design-verification-engineer-tel-aviv-yafo-february-7-2024-no-offer-positive-98d932ee
+Build an 8-to-1 multiplexer from 2-to-1 multiplexers, using the minimal number of components.
+@marvell-technology/staff-dft-engineer-bengaluru-karnataka-june-1-2021-accepted-offer-positive-f8f542cb
+Explain launch-on-capture (LoC) and launch-on-shift (LoS).
+How do you analyse transition-delay-fault (TDF) coverage?
+How are multicycle paths handled in DFT?
+Explain on-chip clock controllers (OCC).
+What is the difference between shared and dedicated wrapper cells?
+@synopsys/asic-design-engineer-intern-ottawa-ontario-october-1-2023-no-offer-neutral-eaa936fb
+Given a circuit, visually identify the combinational and the sequential elements.
+@apple/hardware-engineer-may-19-2026-no-offer-positive-b768120f
+You have a 2-input, 2-output block that outputs the maximum and minimum of its inputs. Using it, build a 4-input system that sorts from maximum to minimum, top to bottom.
+@nxp-semiconductors/design-verification-engineer-austin-texas-november-1-2021-accepted-offer-positive-2c3e771e
+Describe the steps in an AXI transaction.
+@cerebras/asic-architect-california-july-22-2026-no-offer-negative-c13b7fd8
+Describe how you would size the tiles for a matrix multiplication operation.
