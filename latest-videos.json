@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-02T04:44:52+00:00",
- "video_count": 610,
+ "updated": "2026-12-03T05:19:31+00:00",
+ "video_count": 616,
  "videos": [
   {
-   "id": "Z665w6bhazg",
-   "title": "Full adder: behavioral | Verilog Lab Walkthrough",
-   "published": "2026-12-02T03:30:34+00:00"
+   "id": "_YMZFg6Bl4M",
+   "title": "Inside a Chip: A 140,000× Zoom from Package to FinFET | AI Beneath the Silicon Ep 1",
+   "published": "2026-12-03T04:30:03+00:00"
   },
   {
-   "id": "4yIvFXp_y7k",
-   "title": "I/O pin placement | Physical Design Lab Walkthrough",
-   "published": "2026-12-01T13:30:31+00:00"
+   "id": "oBE2pbcwDyA",
+   "title": "De Morgan's laws | Digital Logic Lab Walkthrough",
+   "published": "2026-12-03T03:30:29+00:00"
   },
   {
-   "id": "1HByZsKwRX4",
-   "title": "Synthesis of a shift register | Synthesis Lab Walkthrough",
-   "published": "2026-12-01T10:30:09+00:00"
+   "id": "sm9HQ-VN-f4",
+   "title": "The level vs edge gotcha | SVA Lab Walkthrough",
+   "published": "2026-12-02T13:30:14+00:00"
   }
  ]
 }

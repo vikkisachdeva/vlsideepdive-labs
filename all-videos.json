@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-02T04:44:56+00:00",
+"updated": "2026-12-03T05:19:35+00:00",
 "videos": [
+{
+"id": "_YMZFg6Bl4M",
+"title": "Inside a Chip: A 140,000× Zoom from Package to FinFET | AI Beneath the Silicon Ep 1"
+},
+{
+"id": "oBE2pbcwDyA",
+"title": "De Morgan's laws | Digital Logic Lab Walkthrough"
+},
+{
+"id": "sm9HQ-VN-f4",
+"title": "The level vs edge gotcha | SVA Lab Walkthrough"
+},
+{
+"id": "86MZlplAqlo",
+"title": "Multi-corner: slow & fast | STA Lab Walkthrough"
+},
+{
+"id": "dgDpDJygEK8",
+"title": "Reset synchronizer | CDC Lab Walkthrough"
+},
+{
+"id": "G3ObgsGRyp0",
+"title": "Full adder: behavioral | VHDL Lab Walkthrough"
+},
 {
 "id": "Z665w6bhazg",
 "title": "Full adder: behavioral | Verilog Lab Walkthrough"
