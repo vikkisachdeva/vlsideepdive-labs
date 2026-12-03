@@ -1090,5 +1090,65 @@
   "t": "Debugging \"no paths\"",
   "m": 1,
   "from": "2026-12-29T09:00+05:30"
+ },
+ "sva-p4": {
+  "id": "HxLDf200HcI",
+  "t": "not, and if/else in properties",
+  "m": 1,
+  "from": "2026-12-29T11:00+05:30"
+ },
+ "l16-gray": {
+  "id": "WKswklAw3sA",
+  "t": "Binary to Gray code converter",
+  "m": 1,
+  "from": "2026-12-29T13:00+05:30"
+ },
+ "dv-p2": {
+  "id": "m_eKWOsyvoQ",
+  "t": "Project 2: round-robin arbiter verification",
+  "m": 1,
+  "from": "2026-12-29T16:00+05:30"
+ },
+ "pd-s4": {
+  "id": "NVvCzFDgaK8",
+  "t": "Timing ECO after routing",
+  "m": 1,
+  "from": "2026-12-29T19:00+05:30"
+ },
+ "p3-dff-neg-arh": {
+  "id": "JD9gJdRZBTo",
+  "t": "Negative-edge DFF, async active-high reset",
+  "m": 1,
+  "from": "2026-12-30T09:00+05:30"
+ },
+ "vh-p3-dff-neg-arh": {
+  "id": "ibQf0cD-WDU",
+  "t": "Negative-edge DFF, async active-high reset",
+  "m": 1,
+  "from": "2026-12-30T11:00+05:30"
+ },
+ "sva-p5": {
+  "id": "UxFcqNDZEcM",
+  "t": "Local variables: data integrity through a pipeline",
+  "m": 1,
+  "from": "2026-12-30T16:00+05:30"
+ },
+ "ws-lab15": {
+  "id": "VrvBGFzEHvo",
+  "t": "ibex · STA on a RISC-V core",
+  "m": 1,
+  "from": "2026-12-30T13:00+05:30"
+ },
+ "l20-7seg": {
+  "id": "Fm5irPmnvzg",
+  "t": "BCD to 7-segment decoder",
+  "m": 1,
+  "from": "2026-12-30T19:00+05:30"
+ },
+ "dv-p3": {
+  "id": "L3n7tPnFybM",
+  "t": "Project 3: APB register block",
+  "m": 1,
+  "from": "2026-12-31T09:00+05:30"
  }
 }
