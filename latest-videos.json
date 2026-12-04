@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-04T15:06:36+00:00",
- "video_count": 640,
+ "updated": "2026-12-04T22:38:23+00:00",
+ "video_count": 641,
  "videos": [
+  {
+   "id": "wDVDIqzjBYI",
+   "title": "How Chiplets Work Together: Many Dies, One Giant Chip | AI Beneath the Silicon Ep 10",
+   "published": "2026-12-04T15:30:02+00:00"
+  },
   {
    "id": "96o53FE1UpI",
    "title": "Why Timing Closure Slips: Constraints and STA for Engineering Leaders",
@@ -11,11 +16,6 @@
    "id": "GbvVrAV7FFU",
    "title": "Resets: disable iff | SVA Lab Walkthrough",
    "published": "2026-12-04T13:30:00+00:00"
-  },
-  {
-   "id": "hrTynPa5Jkk",
-   "title": "Inside High Bandwidth Memory (HBM): Stacked DRAM & TSVs | AI Beneath the Silicon Ep 9",
-   "published": "2026-12-04T13:00:20+00:00"
   }
  ]
 }

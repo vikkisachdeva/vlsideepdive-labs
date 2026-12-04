@@ -1,6 +1,10 @@
 {
-"updated": "2026-12-04T15:06:41+00:00",
+"updated": "2026-12-04T22:38:29+00:00",
 "videos": [
+{
+"id": "wDVDIqzjBYI",
+"title": "How Chiplets Work Together: Many Dies, One Giant Chip | AI Beneath the Silicon Ep 10"
+},
 {
 "id": "96o53FE1UpI",
 "title": "Why Timing Closure Slips: Constraints and STA for Engineering Leaders"
