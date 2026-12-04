@@ -1,6 +1,38 @@
 {
-"updated": "2026-12-04T06:08:58+00:00",
+"updated": "2026-12-04T15:06:41+00:00",
 "videos": [
+{
+"id": "96o53FE1UpI",
+"title": "Why Timing Closure Slips: Constraints and STA for Engineering Leaders"
+},
+{
+"id": "GbvVrAV7FFU",
+"title": "Resets: disable iff | SVA Lab Walkthrough"
+},
+{
+"id": "hrTynPa5Jkk",
+"title": "Inside High Bandwidth Memory (HBM): Stacked DRAM & TSVs | AI Beneath the Silicon Ep 9"
+},
+{
+"id": "_eVDHX0FT4U",
+"title": "Wire parasitics from SPEF | STA Lab Walkthrough"
+},
+{
+"id": "nbTe0ApRcUY",
+"title": "The Memory Wall: Why AI Chips Spend So Much Time Waiting | AI Beneath the Silicon Ep 8"
+},
+{
+"id": "br424JKkJ_s",
+"title": "The Reset Bugs CDC Tools Miss: Reset Domain Crossing for Engineering Leaders"
+},
+{
+"id": "UzPvLQ3KVgU",
+"title": "Inside a Systolic Array: The Heartbeat Engine of AI Accelerators | AI Beneath the Silicon Ep 7"
+},
+{
+"id": "EY90gBJwX7Q",
+"title": "Closed-loop handshake | CDC Lab Walkthrough"
+},
 {
 "id": "yyzZp_5T8_c",
 "title": "Why CDC Bugs Reach Silicon: Clock Domain Crossing for Engineering Leaders"

@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-04T06:08:53+00:00",
- "video_count": 630,
+ "updated": "2026-12-04T15:06:36+00:00",
+ "video_count": 640,
  "videos": [
   {
-   "id": "yyzZp_5T8_c",
-   "title": "Why CDC Bugs Reach Silicon: Clock Domain Crossing for Engineering Leaders",
-   "published": "2026-12-04T06:00:30+00:00"
+   "id": "96o53FE1UpI",
+   "title": "Why Timing Closure Slips: Constraints and STA for Engineering Leaders",
+   "published": "2026-12-04T14:15:09+00:00"
   },
   {
-   "id": "7R08jphX-TY",
-   "title": "Full adder: structural | VHDL Lab Walkthrough",
-   "published": "2026-12-04T05:30:11+00:00"
+   "id": "GbvVrAV7FFU",
+   "title": "Resets: disable iff | SVA Lab Walkthrough",
+   "published": "2026-12-04T13:30:00+00:00"
   },
   {
-   "id": "35r9Kg4EVcM",
-   "title": "How a GPU Thinks: Warps, SIMT & Thousands of Cores | AI Beneath the Silicon Ep 6",
-   "published": "2026-12-04T04:30:18+00:00"
+   "id": "hrTynPa5Jkk",
+   "title": "Inside High Bandwidth Memory (HBM): Stacked DRAM & TSVs | AI Beneath the Silicon Ep 9",
+   "published": "2026-12-04T13:00:20+00:00"
   }
  ]
 }
