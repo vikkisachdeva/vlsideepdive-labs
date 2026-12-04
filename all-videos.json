@@ -1,6 +1,58 @@
 {
-"updated": "2026-12-03T05:19:35+00:00",
+"updated": "2026-12-04T06:08:58+00:00",
 "videos": [
+{
+"id": "yyzZp_5T8_c",
+"title": "Why CDC Bugs Reach Silicon: Clock Domain Crossing for Engineering Leaders"
+},
+{
+"id": "7R08jphX-TY",
+"title": "Full adder: structural | VHDL Lab Walkthrough"
+},
+{
+"id": "35r9Kg4EVcM",
+"title": "How a GPU Thinks: Warps, SIMT & Thousands of Cores | AI Beneath the Silicon Ep 6"
+},
+{
+"id": "sapChlXAlKU",
+"title": "Full adder: structural | Verilog Lab Walkthrough"
+},
+{
+"id": "gsP4mBHhDdU",
+"title": "The Birth of a Token: Inside the Chip When You Ask an AI | AI Beneath the Silicon Ep 5"
+},
+{
+"id": "NCc4TpnBr-U",
+"title": "Macro placement, halo and keep-out | Physical Design Lab Walkthrough"
+},
+{
+"id": "SCmbW3lUNSQ",
+"title": "The Heartbeat of an AI Chip: Clock Trees, Flip-Flops & Setup/Hold | AI Beneath the Silicon Ep 4"
+},
+{
+"id": "jvh9WcDe3Po",
+"title": "Complete Static Timing Analysis Course Zero to Hero - PVT, OCV, Crosstalk and SDC"
+},
+{
+"id": "zGQTJWlYlbY",
+"title": "The Journey of Data: From HBM to the Tensor Core | AI Beneath the Silicon Ep 3"
+},
+{
+"id": "y79fug280CQ",
+"title": "Synthesis of a sequence detector | Synthesis Lab Walkthrough"
+},
+{
+"id": "Dwy3zosqxYg",
+"title": "Counter verification: random tests | Verification Lab Walkthrough"
+},
+{
+"id": "vfhJ1m1QVn4",
+"title": "Inside a Tensor Core: How AI Chips Multiply Matrices | AI Beneath the Silicon Ep 2"
+},
+{
+"id": "PhUESk1K7bA",
+"title": "ALU | SystemVerilog Lab Walkthrough"
+},
 {
 "id": "_YMZFg6Bl4M",
 "title": "Inside a Chip: A 140,000× Zoom from Package to FinFET | AI Beneath the Silicon Ep 1"
