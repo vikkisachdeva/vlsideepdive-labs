@@ -1150,5 +1150,65 @@
   "t": "Project 3: APB register block",
   "m": 1,
   "from": "2026-12-31T09:00+05:30"
+ },
+ "p3-dff-arl": {
+  "id": "KAbdKlH9xfg",
+  "t": "DFF, async active-low reset",
+  "m": 1,
+  "from": "2026-12-31T13:00+05:30"
+ },
+ "vh-p3-dff-arl": {
+  "id": "36xrpDqvUoU",
+  "t": "DFF, async active-low reset",
+  "m": 1,
+  "from": "2026-12-31T16:00+05:30"
+ },
+ "sva-p6": {
+  "id": "6jdhySB6HCE",
+  "t": "Local variables: matching IDs out of order",
+  "m": 1,
+  "from": "2027-01-01T09:00+05:30"
+ },
+ "p3-dff-ash": {
+  "id": "2-KrtofOSRI",
+  "t": "DFF, async active-high set",
+  "m": 1,
+  "from": "2027-01-01T16:00+05:30"
+ },
+ "vh-p3-dff-ash": {
+  "id": "8_p_2YW0jhE",
+  "t": "DFF, async active-high set",
+  "m": 1,
+  "from": "2027-01-01T19:00+05:30"
+ },
+ "pd-proj": {
+  "id": "PM0DfxI2d1g",
+  "t": "MiniSoC: the full flow on a RISC-V core",
+  "m": 1,
+  "from": "2026-12-31T11:00+05:30"
+ },
+ "so-s1": {
+  "id": "an2IIPckSzE",
+  "t": "Analysis flow and timing summary",
+  "m": 1,
+  "from": "2026-12-31T19:00+05:30"
+ },
+ "l21-srlatch": {
+  "id": "E30AJfKMIew",
+  "t": "SR latch from NAND gates",
+  "m": 1,
+  "from": "2027-01-01T11:00+05:30"
+ },
+ "dv-p4": {
+  "id": "bEltyUkUJYo",
+  "t": "Project 4: UART with error injection",
+  "m": 1,
+  "from": "2027-01-01T13:00+05:30"
+ },
+ "so-s2": {
+  "id": "ZcHnzcUaTgY",
+  "t": "Validating constraints",
+  "m": 1,
+  "from": "2027-01-02T09:00+05:30"
  }
 }
