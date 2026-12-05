@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-05T04:31:34+00:00",
- "video_count": 642,
+ "updated": "2026-12-05T14:32:32+00:00",
+ "video_count": 646,
  "videos": [
   {
-   "id": "tT7sNkBnsB4",
-   "title": "K-map simplification | Digital Logic Lab Walkthrough",
-   "published": "2026-12-05T03:30:11+00:00"
+   "id": "ddAtFX3RmXE",
+   "title": "Power planning and IR drop | Physical Design Lab Walkthrough",
+   "published": "2026-12-05T13:30:17+00:00"
   },
   {
-   "id": "wDVDIqzjBYI",
-   "title": "How Chiplets Work Together: Many Dies, One Giant Chip | AI Beneath the Silicon Ep 10",
-   "published": "2026-12-04T15:30:02+00:00"
+   "id": "VKe7SsYxSBU",
+   "title": "Synthesis of the ibex RISC-V core | Synthesis Lab Walkthrough",
+   "published": "2026-12-05T10:30:10+00:00"
   },
   {
-   "id": "96o53FE1UpI",
-   "title": "Why Timing Closure Slips: Constraints and STA for Engineering Leaders",
-   "published": "2026-12-04T14:15:09+00:00"
+   "id": "FcTfKBCbt64",
+   "title": "SystemVerilog data types: a behavioral memory model | Verification Lab Walkthrough",
+   "published": "2026-12-05T07:30:21+00:00"
   }
  ]
 }
