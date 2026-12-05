@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-04T22:38:23+00:00",
- "video_count": 641,
+ "updated": "2026-12-05T04:31:34+00:00",
+ "video_count": 642,
  "videos": [
+  {
+   "id": "tT7sNkBnsB4",
+   "title": "K-map simplification | Digital Logic Lab Walkthrough",
+   "published": "2026-12-05T03:30:11+00:00"
+  },
   {
    "id": "wDVDIqzjBYI",
    "title": "How Chiplets Work Together: Many Dies, One Giant Chip | AI Beneath the Silicon Ep 10",
@@ -11,11 +16,6 @@
    "id": "96o53FE1UpI",
    "title": "Why Timing Closure Slips: Constraints and STA for Engineering Leaders",
    "published": "2026-12-04T14:15:09+00:00"
-  },
-  {
-   "id": "GbvVrAV7FFU",
-   "title": "Resets: disable iff | SVA Lab Walkthrough",
-   "published": "2026-12-04T13:30:00+00:00"
   }
  ]
 }
