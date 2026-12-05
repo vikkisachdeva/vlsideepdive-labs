@@ -1210,5 +1210,65 @@
   "t": "Validating constraints",
   "m": 1,
   "from": "2027-01-02T09:00+05:30"
+ },
+ "sva-p7": {
+  "id": "XmvgRwhBB1E",
+  "t": "until, eventually and liveness at the end of a test",
+  "m": 1,
+  "from": "2027-01-02T11:00+05:30"
+ },
+ "l22-ffs": {
+  "id": "Og0UlwoV1h4",
+  "t": "SR, JK, D and T flip-flops",
+  "m": 1,
+  "from": "2027-01-02T13:00+05:30"
+ },
+ "p3-dff-srh": {
+  "id": "NyaG-6g-ZxI",
+  "t": "DFF, sync active-high reset",
+  "m": 1,
+  "from": "2027-01-02T16:00+05:30"
+ },
+ "vh-p3-dff-srh": {
+  "id": "v2srh51XfNM",
+  "t": "DFF, sync active-high reset",
+  "m": 1,
+  "from": "2027-01-02T19:00+05:30"
+ },
+ "so-s3": {
+  "id": "D2atvD_clTM",
+  "t": "Clocks: generated clocks, latency, uncertainty",
+  "m": 1,
+  "from": "2027-01-03T09:00+05:30"
+ },
+ "p3-dff-srl": {
+  "id": "H56DPOVJYEg",
+  "t": "DFF, sync active-low reset",
+  "m": 1,
+  "from": "2027-01-03T16:00+05:30"
+ },
+ "so-s4": {
+  "id": "I9zVqNau9aw",
+  "t": "Timing exceptions",
+  "m": 1,
+  "from": "2027-01-04T09:00+05:30"
+ },
+ "sva-p8": {
+  "id": "CkV0jFRPRF4",
+  "t": "Checking the checker: vacuity and cover",
+  "m": 1,
+  "from": "2027-01-03T11:00+05:30"
+ },
+ "l23-ripple": {
+  "id": "5o_MO3W_ers",
+  "t": "3-bit ripple counter",
+  "m": 1,
+  "from": "2027-01-03T13:00+05:30"
+ },
+ "vh-p3-dff-srl": {
+  "id": "qcsHPPeWrQA",
+  "t": "DFF, sync active-low reset",
+  "m": 1,
+  "from": "2027-01-03T19:00+05:30"
  }
 }
