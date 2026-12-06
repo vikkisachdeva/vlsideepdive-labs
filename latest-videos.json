@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-05T14:32:32+00:00",
- "video_count": 646,
+ "updated": "2026-12-06T04:03:56+00:00",
+ "video_count": 647,
  "videos": [
+  {
+   "id": "QCb87shtbjQ",
+   "title": "All Verilog operators | Verilog Lab Walkthrough",
+   "published": "2026-12-06T03:30:18+00:00"
+  },
   {
    "id": "ddAtFX3RmXE",
    "title": "Power planning and IR drop | Physical Design Lab Walkthrough",
@@ -11,11 +16,6 @@
    "id": "VKe7SsYxSBU",
    "title": "Synthesis of the ibex RISC-V core | Synthesis Lab Walkthrough",
    "published": "2026-12-05T10:30:10+00:00"
-  },
-  {
-   "id": "FcTfKBCbt64",
-   "title": "SystemVerilog data types: a behavioral memory model | Verification Lab Walkthrough",
-   "published": "2026-12-05T07:30:21+00:00"
   }
  ]
 }

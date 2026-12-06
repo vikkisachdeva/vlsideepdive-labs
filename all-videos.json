@@ -1,6 +1,10 @@
 {
-"updated": "2026-12-05T14:32:39+00:00",
+"updated": "2026-12-06T04:04:01+00:00",
 "videos": [
+{
+"id": "QCb87shtbjQ",
+"title": "All Verilog operators | Verilog Lab Walkthrough"
+},
 {
 "id": "ddAtFX3RmXE",
 "title": "Power planning and IR drop | Physical Design Lab Walkthrough"
