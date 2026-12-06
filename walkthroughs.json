@@ -1270,5 +1270,65 @@
   "t": "DFF, sync active-low reset",
   "m": 1,
   "from": "2027-01-03T19:00+05:30"
+ },
+ "sva-a1": {
+  "id": "n4KeH6CtUMc",
+  "t": "FSM assertions: one-hot, reset, legal transitions",
+  "m": 1,
+  "from": "2027-01-04T11:00+05:30"
+ },
+ "l24-sync": {
+  "id": "1bnZWCg_A1Q",
+  "t": "3-bit synchronous counter",
+  "m": 1,
+  "from": "2027-01-04T13:00+05:30"
+ },
+ "p3-dff-srs": {
+  "id": "I8zIuRP4R6g",
+  "t": "DFF, sync reset and set",
+  "m": 1,
+  "from": "2027-01-04T16:00+05:30"
+ },
+ "vh-p3-dff-srs": {
+  "id": "nt-rQmR6YYU",
+  "t": "DFF, sync reset and set",
+  "m": 1,
+  "from": "2027-01-04T19:00+05:30"
+ },
+ "l32-updown": {
+  "id": "i8C2SzQ39g0",
+  "t": "MOD-8 up/down counter",
+  "m": 1,
+  "from": "2027-01-05T13:00+05:30"
+ },
+ "p3-sync-async": {
+  "id": "-uEOm3JHMtg",
+  "t": "Synchronous vs asynchronous reset",
+  "m": 1,
+  "from": "2027-01-05T16:00+05:30"
+ },
+ "so-s5": {
+  "id": "5efkVzvU_q4",
+  "t": "Reading reports and querying the design",
+  "m": 1,
+  "from": "2027-01-05T09:00+05:30"
+ },
+ "sva-a2": {
+  "id": "SytetwLaGCs",
+  "t": "FIFO assertions (week 9 exercise)",
+  "m": 1,
+  "from": "2027-01-05T11:00+05:30"
+ },
+ "vh-p3-sync-async": {
+  "id": "4wvMzhEPeW4",
+  "t": "Synchronous vs asynchronous reset",
+  "m": 1,
+  "from": "2027-01-05T19:00+05:30"
+ },
+ "so-s6": {
+  "id": "lO-J-8eKOC4",
+  "t": "On-chip variation and CRPR",
+  "m": 1,
+  "from": "2027-01-06T09:00+05:30"
  }
 }
