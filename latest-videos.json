@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-06T04:03:56+00:00",
- "video_count": 647,
+ "updated": "2026-12-06T13:45:13+00:00",
+ "video_count": 659,
  "videos": [
   {
-   "id": "QCb87shtbjQ",
-   "title": "All Verilog operators | Verilog Lab Walkthrough",
-   "published": "2026-12-06T03:30:18+00:00"
+   "id": "Xw5NV-1PBFI",
+   "title": "Action blocks, severity and $assertoff | SVA Lab Walkthrough",
+   "published": "2026-12-06T13:30:09+00:00"
   },
   {
-   "id": "ddAtFX3RmXE",
-   "title": "Power planning and IR drop | Physical Design Lab Walkthrough",
-   "published": "2026-12-05T13:30:17+00:00"
+   "id": "2coVgMUpIt8",
+   "title": "How Quantization Makes AI Faster: FP32 → FP16 → FP8 → INT4 | AI Beneath the Silicon Ep 14",
+   "published": "2026-12-06T13:00:32+00:00"
   },
   {
-   "id": "VKe7SsYxSBU",
-   "title": "Synthesis of the ibex RISC-V core | Synthesis Lab Walkthrough",
-   "published": "2026-12-05T10:30:10+00:00"
+   "id": "bUq_yV9UFlg",
+   "title": "Training vs Inference: Two Very Different Jobs for AI Hardware | AI Beneath the Silicon Ep 13",
+   "published": "2026-12-06T10:30:19+00:00"
   }
  ]
 }

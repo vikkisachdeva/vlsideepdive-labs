@@ -1,6 +1,38 @@
 {
-"updated": "2026-12-06T04:04:01+00:00",
+"updated": "2026-12-06T13:45:19+00:00",
 "videos": [
+{
+"id": "Xw5NV-1PBFI",
+"title": "Action blocks, severity and $assertoff | SVA Lab Walkthrough"
+},
+{
+"id": "2coVgMUpIt8",
+"title": "How Quantization Makes AI Faster: FP32 → FP16 → FP8 → INT4 | AI Beneath the Silicon Ep 14"
+},
+{
+"id": "bUq_yV9UFlg",
+"title": "Training vs Inference: Two Very Different Jobs for AI Hardware | AI Beneath the Silicon Ep 13"
+},
+{
+"id": "Weeolg_6uFY",
+"title": "GCD block (Sky130): SPEF + power | STA Lab Walkthrough"
+},
+{
+"id": "XcEz3KNn_cQ",
+"title": "Asynchronous FIFO | CDC Lab Walkthrough"
+},
+{
+"id": "zR1iXqLw2Rw",
+"title": "How AI Chips Learn: Forward Pass, Backpropagation & Gradients | AI Beneath the Silicon Ep 12"
+},
+{
+"id": "59T8rygjl7k",
+"title": "All VHDL operators | VHDL Lab Walkthrough"
+},
+{
+"id": "tgCQIpTX0vQ",
+"title": "How a Transformer Runs on a Chip: Attention, Tensor Cores & SRAM | AI Beneath the Silicon Ep 11"
+},
 {
 "id": "QCb87shtbjQ",
 "title": "All Verilog operators | Verilog Lab Walkthrough"
