@@ -1330,5 +1330,65 @@
   "t": "On-chip variation and CRPR",
   "m": 1,
   "from": "2027-01-06T09:00+05:30"
+ },
+ "so-s7": {
+  "id": "F8LW9BB83tY",
+  "t": "Latches and time borrowing",
+  "m": 1,
+  "from": "2027-01-07T09:00+05:30"
+ },
+ "sva-a4": {
+  "id": "_o4DQjA5Rh0",
+  "t": "Arbiter: exclusive grants and fairness",
+  "m": 1,
+  "from": "2027-01-07T11:00+05:30"
+ },
+ "vh-p4-sr5": {
+  "id": "_wEdhIuY4Rc",
+  "t": "5-bit left-to-right shift register",
+  "m": 1,
+  "from": "2027-01-07T19:00+05:30"
+ },
+ "sva-a3": {
+  "id": "xQLo7x5xqGM",
+  "t": "Memory assertions: write-then-read and access rules",
+  "m": 1,
+  "from": "2027-01-06T11:00+05:30"
+ },
+ "l27-mod6": {
+  "id": "2SlkyEHbf8s",
+  "t": "MOD-6 counter",
+  "m": 1,
+  "from": "2027-01-06T13:00+05:30"
+ },
+ "p3-twin": {
+  "id": "IAx3tN5LMc8",
+  "t": "8-bit twin register set",
+  "m": 1,
+  "from": "2027-01-06T16:00+05:30"
+ },
+ "vh-p3-twin": {
+  "id": "ZqQBvIGIzo4",
+  "t": "8-bit twin register set",
+  "m": 1,
+  "from": "2027-01-06T19:00+05:30"
+ },
+ "l25-ring": {
+  "id": "jh9cN3lG_9w",
+  "t": "Ring and Johnson counters",
+  "m": 1,
+  "from": "2027-01-07T13:00+05:30"
+ },
+ "p4-sr5": {
+  "id": "0O0V3pEGI5Q",
+  "t": "5-bit left-to-right shift register",
+  "m": 1,
+  "from": "2027-01-07T16:00+05:30"
+ },
+ "so-s8": {
+  "id": "0xkBOMfM0Bg",
+  "t": "Fixing violations with ECOs",
+  "m": 1,
+  "from": "2027-01-08T09:00+05:30"
  }
 }
