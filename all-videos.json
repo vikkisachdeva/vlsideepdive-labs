@@ -1,6 +1,46 @@
 {
-"updated": "2026-12-07T03:38:27+00:00",
+"updated": "2026-12-07T15:49:19+00:00",
 "videos": [
+{
+"id": "UBQcJ8YWol8",
+"title": "The Journey of a Bit: From a Voltage to Another Chip | AI Beneath the Silicon Ep 20"
+},
+{
+"id": "Hu6pl2DU3U0",
+"title": "Celsius to Fahrenheit task | Verilog Lab Walkthrough"
+},
+{
+"id": "yb7GGtzqNcc",
+"title": "Complete Static Timing Analysis Course in 7 Hours | Fundamental and Advanced Deep Dive VLSI"
+},
+{
+"id": "dbczHOvc5uA",
+"title": "How a Chip Fails Timing: Setup, Hold, Slack & Skew | AI Beneath the Silicon Ep 19"
+},
+{
+"id": "0uTahkiJ3Us",
+"title": "A bad floorplan: too little area | Physical Design Lab Walkthrough"
+},
+{
+"id": "MupOEjJA0KI",
+"title": "Journey Across Clock Domains: How Data Crosses Between Clocks Safely | AI Beneath the Silicon Ep 18"
+},
+{
+"id": "aK6D_BH1FpA",
+"title": "Metastability: When a Bit Can't Decide | AI Beneath the Silicon Ep 17"
+},
+{
+"id": "rsUQM_eZqKQ",
+"title": "Interfaces and modports: a FIFO interface with driver tasks | Verification Lab Walkthrough"
+},
+{
+"id": "vLQ2zu6xcP0",
+"title": "Bundling a bus with a packed struct | SystemVerilog Lab Walkthrough"
+},
+{
+"id": "4UTmoEsxBR8",
+"title": "Inside a Flip-Flop: How a Chip Remembers One Bit | AI Beneath the Silicon Ep 16"
+},
 {
 "id": "RGboOctUIs0",
 "title": "K-maps with don't-cares | Digital Logic Lab Walkthrough"

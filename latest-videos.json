@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-07T03:38:23+00:00",
- "video_count": 662,
+ "updated": "2026-12-07T15:49:14+00:00",
+ "video_count": 677,
  "videos": [
   {
-   "id": "RGboOctUIs0",
-   "title": "K-maps with don't-cares | Digital Logic Lab Walkthrough",
-   "published": "2026-12-07T03:30:06+00:00"
+   "id": "UBQcJ8YWol8",
+   "title": "The Journey of a Bit: From a Voltage to Another Chip | AI Beneath the Silicon Ep 20",
+   "published": "2026-12-07T15:30:02+00:00"
   },
   {
-   "id": "M9pvrEnVr4w",
-   "title": "Inside a Neural Processing Unit (NPU): The AI Engine in Your Phone | AI Beneath the Silicon Ep 15",
-   "published": "2026-12-06T15:30:14+00:00"
+   "id": "Hu6pl2DU3U0",
+   "title": "Celsius to Fahrenheit task | Verilog Lab Walkthrough",
+   "published": "2026-12-07T13:30:32+00:00"
   },
   {
-   "id": "Xw5NV-1PBFI",
-   "title": "Action blocks, severity and $assertoff | SVA Lab Walkthrough",
-   "published": "2026-12-06T13:30:09+00:00"
+   "id": "yb7GGtzqNcc",
+   "title": "Complete Static Timing Analysis Course in 7 Hours | Fundamental and Advanced Deep Dive VLSI",
+   "published": "2026-12-07T13:00:06+00:00"
   }
  ]
 }
