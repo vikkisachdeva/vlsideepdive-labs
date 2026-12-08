@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-07T15:49:14+00:00",
- "video_count": 677,
+ "updated": "2026-12-08T05:13:27+00:00",
+ "video_count": 680,
  "videos": [
+  {
+   "id": "_fICsIUmIvQ",
+   "title": "Why AI Chips Get Hot: Where the Watts Come From | AI Beneath the Silicon Ep 21",
+   "published": "2026-12-08T04:30:02+00:00"
+  },
+  {
+   "id": "u4drE3NNa2A",
+   "title": "Celsius to Fahrenheit procedure | VHDL Lab Walkthrough",
+   "published": "2026-12-08T03:30:21+00:00"
+  },
   {
    "id": "UBQcJ8YWol8",
    "title": "The Journey of a Bit: From a Voltage to Another Chip | AI Beneath the Silicon Ep 20",
    "published": "2026-12-07T15:30:02+00:00"
-  },
-  {
-   "id": "Hu6pl2DU3U0",
-   "title": "Celsius to Fahrenheit task | Verilog Lab Walkthrough",
-   "published": "2026-12-07T13:30:32+00:00"
-  },
-  {
-   "id": "yb7GGtzqNcc",
-   "title": "Complete Static Timing Analysis Course in 7 Hours | Fundamental and Advanced Deep Dive VLSI",
-   "published": "2026-12-07T13:00:06+00:00"
   }
  ]
 }
