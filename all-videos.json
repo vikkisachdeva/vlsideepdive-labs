@@ -1,6 +1,34 @@
 {
-"updated": "2026-12-08T05:13:32+00:00",
+"updated": "2026-12-08T16:55:54+00:00",
 "videos": [
+{
+"id": "2ukVhD_7vMU",
+"title": "Parity generator and checker | Digital Logic Lab Walkthrough"
+},
+{
+"id": "s1uCnjIwQ48",
+"title": "Inside a Photonic AI Chip: Computing with Light | AI Beneath the Silicon Ep 24"
+},
+{
+"id": "Y-qHzN9ABdY",
+"title": "assert, assume and cover: one property, three jobs | SVA Lab Walkthrough"
+},
+{
+"id": "q21XFsyrtWU",
+"title": "The Secret Life of an Electron Inside a Chip | AI Beneath the Silicon Ep 23"
+},
+{
+"id": "lun5x8NEYj0",
+"title": "Your first timing report | STA Lab Walkthrough"
+},
+{
+"id": "tHgAlORBK8k",
+"title": "Inside an AI Data Center: From One GPU to 100,000 | AI Beneath the Silicon Ep 22"
+},
+{
+"id": "oRJazrl5w2c",
+"title": "CDC assertions | CDC Lab Walkthrough"
+},
 {
 "id": "_fICsIUmIvQ",
 "title": "Why AI Chips Get Hot: Where the Watts Come From | AI Beneath the Silicon Ep 21"
