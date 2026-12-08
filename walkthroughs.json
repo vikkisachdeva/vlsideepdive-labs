@@ -1390,5 +1390,65 @@
   "t": "Fixing violations with ECOs",
   "m": 1,
   "from": "2027-01-08T09:00+05:30"
+ },
+ "sva-a5": {
+  "id": "1HxgUxiPrWY",
+  "t": "APB protocol assertions",
+  "m": 1,
+  "from": "2027-01-08T11:00+05:30"
+ },
+ "l26-siso": {
+  "id": "bhP2uVEdRTQ",
+  "t": "SISO shift register",
+  "m": 1,
+  "from": "2027-01-08T13:00+05:30"
+ },
+ "p4-usr5": {
+  "id": "q9F9jgJoFww",
+  "t": "5-bit universal shift register",
+  "m": 1,
+  "from": "2027-01-08T16:00+05:30"
+ },
+ "vh-p4-usr5": {
+  "id": "zQ4loScnt2w",
+  "t": "5-bit universal shift register",
+  "m": 1,
+  "from": "2027-01-08T19:00+05:30"
+ },
+ "so-s9": {
+  "id": "nso2nPZO_us",
+  "t": "Multi-corner signoff",
+  "m": 1,
+  "from": "2027-01-09T09:00+05:30"
+ },
+ "sva-a6": {
+  "id": "IfqLwqzHU9c",
+  "t": "Four-phase handshake ordering",
+  "m": 1,
+  "from": "2027-01-09T11:00+05:30"
+ },
+ "l31-usr": {
+  "id": "SKZsmsuesdA",
+  "t": "Universal shift register",
+  "m": 1,
+  "from": "2027-01-09T13:00+05:30"
+ },
+ "p4-cnt": {
+  "id": "RMqDtlCwelI",
+  "t": "Basic counter",
+  "m": 1,
+  "from": "2027-01-09T16:00+05:30"
+ },
+ "vh-p4-cnt": {
+  "id": "6nGZxDt3Ovk",
+  "t": "Basic counter",
+  "m": 1,
+  "from": "2027-01-09T19:00+05:30"
+ },
+ "sdc-c1": {
+  "id": "qgMmK7tbfcg",
+  "t": "Clock waveforms",
+  "m": 1,
+  "from": "2027-01-10T09:00+05:30"
  }
 }
