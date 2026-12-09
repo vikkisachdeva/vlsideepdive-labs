@@ -1,6 +1,46 @@
 {
-"updated": "2026-12-08T16:55:54+00:00",
+"updated": "2026-12-09T17:02:55+00:00",
 "videos": [
+{
+"id": "SgFS4rkDcyA",
+"title": "The Heartbeat of a Smartphone: Quartz, 32,768 Hz & PLLs | Inside Your Phone Ep 5"
+},
+{
+"id": "gFgPG69pFDA",
+"title": "4-bit full adder: dataflow | VHDL Lab Walkthrough"
+},
+{
+"id": "PH-0KVbc9p0",
+"title": "Big Cores vs Little Cores: How Your Phone Saves Battery | Inside Your Phone Ep 4"
+},
+{
+"id": "HfOzOB4pZb8",
+"title": "The Brain of Your Smartphone: Inside a CPU Core | Inside Your Phone Ep 3"
+},
+{
+"id": "CrcUMeYDnjk",
+"title": "4-bit full adder: dataflow | Verilog Lab Walkthrough"
+},
+{
+"id": "vGlD3faTEUE",
+"title": "Global placement and target density | Physical Design Lab Walkthrough"
+},
+{
+"id": "SyZ5H_7JZ7E",
+"title": "Anatomy of a Mobile SoC: Interconnect, Caches, Power & Clock Domains | Inside Your Phone Ep 2"
+},
+{
+"id": "Mojsvyzyx14",
+"title": "Classes: transactions, copy, compare, inheritance | Verification Lab Walkthrough"
+},
+{
+"id": "474C-sx1ALE",
+"title": "Inside a Smartphone Chip: The Computer Under Your Screen | Inside Your Phone Ep 1"
+},
+{
+"id": "8dtqTPIv2do",
+"title": "VeriRISC CPU | SystemVerilog Lab Walkthrough"
+},
 {
 "id": "2ukVhD_7vMU",
 "title": "Parity generator and checker | Digital Logic Lab Walkthrough"
