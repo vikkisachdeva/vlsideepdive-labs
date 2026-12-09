@@ -1450,5 +1450,65 @@
   "t": "Clock waveforms",
   "m": 1,
   "from": "2027-01-10T09:00+05:30"
+ },
+ "sva-a7": {
+  "id": "tAgRqo-lXIs",
+  "t": "UART frame checker",
+  "m": 1,
+  "from": "2027-01-10T11:00+05:30"
+ },
+ "l28-fsm": {
+  "id": "vnJgJTFIVSQ",
+  "t": "FSM from a state table",
+  "m": 1,
+  "from": "2027-01-10T13:00+05:30"
+ },
+ "p4-cnt-tb": {
+  "id": "nKXe-0as3tw",
+  "t": "Write a testbench for a counter",
+  "m": 1,
+  "from": "2027-01-10T16:00+05:30"
+ },
+ "vh-p4-cnt-tb": {
+  "id": "qlzUYMyehbU",
+  "t": "Write a testbench for a counter",
+  "m": 1,
+  "from": "2027-01-10T19:00+05:30"
+ },
+ "sdc-c2": {
+  "id": "PChFs4LcWeU",
+  "t": "Clocks through a clock mux",
+  "m": 1,
+  "from": "2027-01-11T09:00+05:30"
+ },
+ "sva-a8": {
+  "id": "3X3AlUd7Eos",
+  "t": "Program counter: load, increment, hold",
+  "m": 1,
+  "from": "2027-01-11T11:00+05:30"
+ },
+ "l33-traffic": {
+  "id": "XQ3xpWl3_SI",
+  "t": "Traffic light controller",
+  "m": 1,
+  "from": "2027-01-11T13:00+05:30"
+ },
+ "p4-cnt-load": {
+  "id": "BqXxv-sgzpU",
+  "t": "Up counter with load",
+  "m": 1,
+  "from": "2027-01-11T16:00+05:30"
+ },
+ "vh-p4-cnt-load": {
+  "id": "KFfo8QFDOKA",
+  "t": "Up counter with load",
+  "m": 1,
+  "from": "2027-01-11T19:00+05:30"
+ },
+ "sdc-c3": {
+  "id": "tUFtW2IIhG0",
+  "t": "Where to define a generated clock",
+  "m": 1,
+  "from": "2027-01-12T09:00+05:30"
  }
 }
