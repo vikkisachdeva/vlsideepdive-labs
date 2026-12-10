@@ -12457,5 +12457,105 @@
     "Describe how you would size the tiles for a matrix multiplication operation."
    ]
   ]
+ },
+ {
+  "company": "Qualcomm",
+  "role": "Digital design",
+  "level": "",
+  "date": "2026-11",
+  "site": "Taro",
+  "title": "Qualcomm Hardware Engineer New Delhi interview",
+  "url": "https://www.jointaro.com/interviews/companies/qualcomm/experiences/hardware-engineer-new-delhi-delhi-november-2-2026-no-offer-positive-b129a4b3/",
+  "qs": [
+   [
+    "Interview",
+    "Design a NAND gate using a 2:1 MUX."
+   ],
+   [
+    "Interview",
+    "What are the disadvantages or challenges of integrating too many transistors on a single small IC?"
+   ],
+   [
+    "Interview",
+    "What is DFT (Design for Testability) in VLSI?"
+   ],
+   [
+    "Interview",
+    "What is CMOS, and why do we prefer using it?"
+   ],
+   [
+    "Interview",
+    "Puzzle: two non-homogeneous ropes each burn in 60 minutes. How can you measure exactly 45 minutes?"
+   ],
+   [
+    "Interview",
+    "Puzzle: out of 8 apples one is slightly heavier. Using a balance scale, how do you find it in the fewest weighings?"
+   ]
+  ]
+ },
+ {
+  "company": "Meta",
+  "role": "RTL design",
+  "level": "Intern",
+  "date": "2026-12",
+  "site": "Taro",
+  "title": "Meta ASIC Engineer Intern Bengaluru interview",
+  "url": "https://www.jointaro.com/interviews/companies/meta/experiences/asic-engineer-intern-bengaluru-karnataka-december-3-2026-no-offer-positive-1f766c2d/",
+  "qs": [
+   [
+    "Interview",
+    "Design a 101 pattern detector."
+   ],
+   [
+    "Interview",
+    "Find the errors in a given priority-based mux design."
+   ],
+   [
+    "Interview",
+    "After synthesis, what exactly happens inside an FPGA?"
+   ],
+   [
+    "Interview",
+    "How would you make your project pipelined, and what are the advantages?"
+   ],
+   [
+    "Interview",
+    "Write a module that manages 64 KB of memory, 4-byte addressable."
+   ],
+   [
+    "Interview",
+    "Explain setup and hold time."
+   ]
+  ]
+ },
+ {
+  "company": "Analog Devices",
+  "role": "DV",
+  "level": "Senior",
+  "date": "2026-11",
+  "site": "Taro",
+  "title": "Analog Devices Senior Design Verification Engineer Hyderabad interview",
+  "url": "https://www.jointaro.com/interviews/companies/analog-devices/experiences/senior-design-verification-engineer-hyderabad-telangana-november-1-2026-accepted-offer-positive-df70f31c/",
+  "qs": [
+   [
+    "Interview",
+    "For a given spec, write coverage, assertions, checkers and scoreboard logic."
+   ]
+  ]
+ },
+ {
+  "company": "Arm",
+  "role": "Architecture",
+  "level": "",
+  "date": "2026-11",
+  "site": "Taro",
+  "title": "Arm CPU Performance Engineer UK interview",
+  "url": "https://www.jointaro.com/interviews/companies/arm/experiences/cpu-performance-engineer-united-kingdom-november-9-2026-no-offer-positive-63011c02/",
+  "qs": [
+   [
+    "Interview",
+    "What is the role of a cache?"
+   ]
+  ]
  }
 ]
