@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-09T17:02:49+00:00",
- "video_count": 705,
+ "updated": "2026-12-10T07:00:00+00:00",
+ "video_count": 711,
  "videos": [
   {
-   "id": "SgFS4rkDcyA",
-   "title": "The Heartbeat of a Smartphone: Quartz, 32,768 Hz & PLLs | Inside Your Phone Ep 5",
-   "published": "2026-12-09T15:30:00+00:00"
+   "id": "bSiF5Jtc-xE",
+   "title": "Min/max libraries and SPEF | STA Lab Walkthrough",
+   "published": "2026-12-10T05:30:00+00:00"
   },
   {
-   "id": "gFgPG69pFDA",
-   "title": "4-bit full adder: dataflow | VHDL Lab Walkthrough",
-   "published": "2026-12-09T13:30:14+00:00"
+   "id": "THurO2-P2SE",
+   "title": "Intel 18A Hits 70% Yield: RibbonFET, PowerVia & EMIB Explained | Silicon News Decoded 1",
+   "published": "2026-12-10T04:50:36+00:00"
   },
   {
-   "id": "PH-0KVbc9p0",
-   "title": "Big Cores vs Little Cores: How Your Phone Saves Battery | Inside Your Phone Ep 4",
-   "published": "2026-12-09T13:00:37+00:00"
+   "id": "yfJTt0vy2Nk",
+   "title": "How Billions of Transistors Fit in Your Phone | Inside Your Phone Ep 6",
+   "published": "2026-12-10T04:30:02+00:00"
   }
  ]
 }

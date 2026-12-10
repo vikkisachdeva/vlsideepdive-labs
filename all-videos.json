@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-09T17:02:55+00:00",
+"updated": "2026-12-10T07:00:05+00:00",
 "videos": [
+{
+"id": "bSiF5Jtc-xE",
+"title": "Min/max libraries and SPEF | STA Lab Walkthrough"
+},
+{
+"id": "THurO2-P2SE",
+"title": "Intel 18A Hits 70% Yield: RibbonFET, PowerVia & EMIB Explained | Silicon News Decoded 1"
+},
+{
+"id": "yfJTt0vy2Nk",
+"title": "How Billions of Transistors Fit in Your Phone | Inside Your Phone Ep 6"
+},
+{
+"id": "9XoqjJT8Sn4",
+"title": "Consolidation and the metastability model | CDC Lab Walkthrough"
+},
 {
 "id": "SgFS4rkDcyA",
 "title": "The Heartbeat of a Smartphone: Quartz, 32,768 Hz & PLLs | Inside Your Phone Ep 5"
