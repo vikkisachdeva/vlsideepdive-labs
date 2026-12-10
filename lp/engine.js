@@ -656,7 +656,8 @@
         const s = isoMatch(drv, sk); if (!s) continue;
         const iw = `${net.name}__lp_iso${k++}`;
         const clamp = s.clamp === "1" ? `{${w}{1'b1}}` : s.clamp === "latch" ? `${net.name}__lp_lat` : `{${w}{1'b0}}`;
-        add.push(`  wire ${W(w)}${iw} = !${isoPwr(s)} ? ${X(w)} : ${isoActive(s)} ? ${clamp} : ${net.name};   // ${s.name}: clamp ${s.clamp}`);
+        decl.push(`  wire ${W(w)}${iw};`);
+        add.push(`  assign ${iw} = !${isoPwr(s)} ? ${X(w)} : ${isoActive(s)} ? ${clamp} : ${net.name};   // ${s.name}: clamp ${s.clamp}`);
         isoWire[`${net.name}|${sk.inst}.${sk.port}`] = iw;
         edits.push({ off: sk.conn.off, len: sk.conn.len, text: sk.conn.expr.replace(new RegExp(`\\b${net.name}\\b`), iw) });
         isoIdx[s.name] = s;
