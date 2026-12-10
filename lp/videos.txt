@@ -1,0 +1,2 @@
+# Videos shown in the Low power labs. One YouTube link per line, optional title after |.
+https://www.youtube.com/watch?v=QA8jOgI9tEA | Complete Zero to Hero on Low Power Design & Verification with UPF

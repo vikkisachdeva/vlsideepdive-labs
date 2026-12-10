@@ -23,6 +23,8 @@ const LABS = [
     desc: "Floorplan, placement, CTS, routing and signoff with OpenROAD on Sky130: real layouts and reports for every setting, live signoff STA, and a RISC-V project." },
   { id: "soc", title: "SoC & AXI labs", href: "/soc/", tag: "SoC architecture · AXI · 18 labs · quizzes",
     desc: "SoC architecture hands-on: memory maps and boot, AHB-Lite pipelining and wait states, UART baud, NVIC priorities, AXI handshakes, bursts, WSTRB, IDs, arbiters, an AXI-Lite register block and a mini-SoC bring-up." },
+  { id: "lp", title: "Low power (UPF) labs", href: "/lp/", tag: "Low power · UPF · 36 labs · quizzes",
+    desc: "Low-power design and verification with UPF: static checks for isolation, level shifters and retention, power-aware simulation, domain and voltage planning, and clock gating with measured power savings." },
   { id: "interview", title: "Interview questions by company", href: "/interview/", tag: "Interview prep",
     desc: "Real VLSI interview questions reported by candidates, by company, role and topic, with links to the source." },
   { id: "tips", title: "Vikas Sachdeva's tips", href: "/tips/", tag: "Tips",
@@ -58,6 +60,7 @@ const HOME_CARDS = [
     desc: "Signoff skills: validating constraints, clocks, timing exceptions, OCV and CRPR, latches, ECO fixes and multi-corner signoff." },
   labById("pd"),
   labById("soc"),
+  labById("lp"),
 ];
 
 (function () {
@@ -66,7 +69,7 @@ const HOME_CARDS = [
   if (nav) {
     // Short labels for the tab bar; the full titles stay on the cards.
     const SHORT = { logic: "Logic design", verilog: "Verilog", systemverilog: "SystemVerilog", vhdl: "VHDL", sva: "SVA & coverage", dv: "DV",
-      synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", interview: "Interview Qs", tips: "Tips" };
+      synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", lp: "Low power", interview: "Interview Qs", tips: "Tips" };
     const inner = document.createElement("div");
     inner.className = "labs-in";
     const home = document.createElement("a");
@@ -107,7 +110,7 @@ const HOME_CARDS = [
 })();
 
 // Accounts and leaderboards (/lb.js), on every page
-(function () { const s = document.createElement("script"); s.src = "/lb.js?v=69b0450bc1"; s.defer = true; document.head.appendChild(s); })();
+(function () { const s = document.createElement("script"); s.src = "/lb.js?v=1a9ef4c2b1"; s.defer = true; document.head.appendChild(s); })();
 
 // Tip box inside a lab: <div class="lab-tip" data-topics="STA,Constraints"></div>
 // Tips come from /tips/tips.md. A tip's "Labs:" line ties it to lab ids: those tips show first
@@ -197,6 +200,7 @@ window.vddSubscribe = function () {
 // Which course a video belongs to, from its title: each course has its own badge (name, code and colour).
 window.vddCourse = (function () {
   const C = [
+    ["lp", "Low Power", "LP", "#16a34a", /low power|\bUPF\b|power gating|clock gating/i, "#LowPower #UPF"],
     ["cdc", "CDC", "CDC", "#7c3aed", /\bCDC\b|\bRDC\b|clock domain|metastab|synchroni[sz]er/i, "#CDC #ClockDomainCrossing"],
     ["sta", "STA", "STA", "#e8642c", /\bSTA\b|static timing/i, "#STA #StaticTimingAnalysis"],
     ["sdc", "SDC", "SDC", "#d97706", /\bSDC\b|timing constraint/i, "#SDC #TimingConstraints"],
@@ -473,7 +477,7 @@ window.vddQuizNudge = function () {
   nav.appendChild(btn);
 
   const TOOL = { logic: "Logic design", verilog: "Verilog", systemverilog: "SystemVerilog", vhdl: "VHDL", sva: "SVA & coverage", dv: "Design verification",
-    synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", iq: "Interview labs" };
+    synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", lp: "Low power", iq: "Interview labs" };
   let items = null, loading = null;
   const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   function load() {

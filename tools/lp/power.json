@@ -1,0 +1,53 @@
+{
+ "lp-g1": {
+  "baseline": 27016.2,
+  "rows": {
+   "top": 399.58,
+   "top/u_tr": 26616.61
+  }
+ },
+ "lp-g2": {
+  "baseline": 13822.84,
+  "rows": {
+   "top": 492.11,
+   "top/u_rb": 13330.73
+  }
+ },
+ "lp-g4": {
+  "baseline": 4066.86,
+  "rows": {
+   "top": 134.39,
+   "top/u_c": 3632.89,
+   "top/u_c/u_cg_mode": 299.58
+  }
+ },
+ "lp-g5": {
+  "baseline": 9605.65,
+  "rows": {
+   "top": 90.86,
+   "top/u_mul": 9514.78
+  }
+ },
+ "lp-g6": {
+  "baseline": 4367.11,
+  "rows": {
+   "top": 3269.85,
+   "top/u_tx": 998.17,
+   "top/u_rx": 99.09
+  }
+ },
+ "lp-g8": {
+  "baseline": 1277.11,
+  "rows": {
+   "top": 6.34,
+   "top/u_par": 1270.77
+  }
+ },
+ "lp-g9": {
+  "baseline": 7017.83,
+  "rows": {
+   "top": 77.18,
+   "top/u_hub": 6940.65
+  }
+ }
+}

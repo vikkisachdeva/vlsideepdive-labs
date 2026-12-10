@@ -1262,3 +1262,45 @@ Topic: Verification
 Labs: dv-6, s06-memtb
 
 A 4 GB memory model as a fixed array cannot be allocated, but an associative array indexed by address stores only the locations you write. Use `exists()` to return a default for unwritten addresses. Dynamic arrays and queues cover packet payloads and transaction lists.
+
+## Isolate on the receiving side's terms
+Topic: Low power
+Labs: lp-s2, lp-s3
+
+When I review a UPF, I don't ask "what does the CPU output?" I ask "what does the block that stays on need to see while the CPU is off?" An interrupt input wants 0. An active-low request or reset wants 1. A bus that is sampled only with a valid may not need isolation at all, but its valid does. So walk every crossing from the receiver's side, write the safe value next to the port, and only then write the `set_isolation` lines. One strategy with clamp 0 for every output is the most common bug I see, and it is silent until silicon.
+
+## Static check first, then simulate
+Topic: Low power
+Labs: lp-s1, lp-v1
+
+Run the static low-power check before you start power-aware simulation, every time. It finds missing isolation, missing level shifters, wrong control domains and illegal power states in seconds, on every crossing, without a testbench. Simulation then answers the questions static checks cannot: is the sequence right, does state survive, does the design work again after wake-up. If you debug a missing isolation cell from an X in a waveform, you spent an hour on something the static check would have told you in a line.
+
+## Every control signal must be always-on
+Topic: Low power
+Labs: lp-s5, lp-v2
+
+Power switch enables, isolation enables, retention save and restore: each of these must hold its value while the domain it controls is off. So each must come from a domain that is on in every state where it is needed, usually the PMU. When a control comes from the domain it controls, the chip powers down once and never wakes up, or isolation lets go at the worst moment. Check the driver of every control net in the UPF, not just its name.
+
+## Don't retain everything
+Topic: Low power
+Labs: lp-s6, lp-v4
+
+Retention flops are bigger than normal flops and their shadow latches leak all the time on the always-on supply. Retaining a whole domain is the easy answer and usually the wrong one. Sit with the designer and sort the state: configuration and the program counter must survive; pipelines, FIFOs and scratch registers are rebuilt after reset anyway. Retain the first group only, and verify in simulation that the restore happens after reset and before isolation is released.
+
+## Count the overhead before adding a domain
+Topic: Low power
+Labs: lp-a1, lp-a4
+
+Every switchable domain brings switch cells, isolation on every output, a control path in the PMU, sequencing to verify and wake-up time. It pays only when the block leaks a lot and is idle for long stretches. Before you add a domain, do the arithmetic: leakage saved over the idle time, against switch and isolation area and the energy of one power cycle. Group blocks that are idle at the same time; split the ones that are not.
+
+## Gate the clock, not the data
+Topic: Low power
+Labs: lp-g2, lp-g4
+
+An enable like `if (en) q <= d` keeps the value, but the flop still gets every clock edge, and the clock pin plus the local clock tree is a big part of dynamic power. Write the enable in a form synthesis can turn into a clock gate, and check the clock-gating report: which registers were gated, and which were not and why. Gating a 2-bit register that changes every other cycle costs more than it saves; gating a wide register that is idle most of the time is where the saving is.
+
+## Measure, don't guess
+Topic: Low power
+Labs: lp-g1, lp-g5
+
+Every low-power technique has a cost: an ICG, an operand-isolation gate, an encoder, a retention latch. Whether it pays depends on the real switching activity of your design. Run your real workloads, dump the activity (VCD or SAIF), and estimate power before and after each change. I have seen clock gates that increased power and "obvious" optimisations that saved nothing because the logic was idle anyway. Numbers from simulation, not intuition, should decide what goes into the design.
