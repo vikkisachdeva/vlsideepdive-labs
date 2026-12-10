@@ -1510,5 +1510,65 @@
   "t": "Where to define a generated clock",
   "m": 1,
   "from": "2027-01-12T09:00+05:30"
+ },
+ "cov-1": {
+  "id": "r_syfp7AsAQ",
+  "t": "Coverpoints and automatic bins",
+  "m": 1,
+  "from": "2027-01-12T11:00+05:30"
+ },
+ "p4-updown": {
+  "id": "CgWR17-xkfg",
+  "t": "Up/down counter",
+  "m": 1,
+  "from": "2027-01-12T13:00+05:30"
+ },
+ "vh-p4-mod": {
+  "id": "DF2vPn1dvF8",
+  "t": "Modulus counter",
+  "m": 1,
+  "from": "2027-01-12T16:00+05:30"
+ },
+ "sdc-c4": {
+  "id": "O6FjgGvG8V0",
+  "t": "Divided clocks from a flop",
+  "m": 1,
+  "from": "2027-01-12T19:00+05:30"
+ },
+ "cov-2": {
+  "id": "LfdI-U7J08g",
+  "t": "Explicit bins: values, ranges and arrays",
+  "m": 1,
+  "from": "2027-01-13T09:00+05:30"
+ },
+ "p4-mod": {
+  "id": "8AyBcI2Q8gA",
+  "t": "Modulus counter",
+  "m": 1,
+  "from": "2027-01-13T11:00+05:30"
+ },
+ "vh-p4-range": {
+  "id": "93MEoyLgU9Y",
+  "t": "Range up counter",
+  "m": 1,
+  "from": "2027-01-13T13:00+05:30"
+ },
+ "sdc-c5": {
+  "id": "V2SmE2aMgbQ",
+  "t": "Clock relationships",
+  "m": 1,
+  "from": "2027-01-13T16:00+05:30"
+ },
+ "cov-3": {
+  "id": "d6MfV2Jim68",
+  "t": "Transition bins: covering a state machine",
+  "m": 1,
+  "from": "2027-01-13T19:00+05:30"
+ },
+ "p4-range": {
+  "id": "EyRJ1vIbNvo",
+  "t": "Range up counter",
+  "m": 1,
+  "from": "2027-01-14T09:00+05:30"
  }
 }
