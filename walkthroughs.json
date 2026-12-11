@@ -1570,5 +1570,65 @@
   "t": "Range up counter",
   "m": 1,
   "from": "2027-01-14T09:00+05:30"
+ },
+ "lp-s1": {
+  "id": "L9Q6Z1SvlB0",
+  "t": "Read the power intent",
+  "m": 1,
+  "from": "2026-12-11T14:00+05:30"
+ },
+ "lp-s2": {
+  "id": "RKI8tXrLQU4",
+  "t": "Missing isolation",
+  "m": 1,
+  "from": "2026-12-11T17:30+05:30"
+ },
+ "lp-s3": {
+  "id": "GI9eJHIsG6o",
+  "t": "Wrong clamp value",
+  "m": 1,
+  "from": "2026-12-11T21:00+05:30"
+ },
+ "lp-s4": {
+  "id": "fVjiKExz4M0",
+  "t": "Level shifters",
+  "m": 1,
+  "from": "2026-12-12T14:00+05:30"
+ },
+ "lp-s5": {
+  "id": "nSZ0F9MpWVY",
+  "t": "Control from the wrong domain",
+  "m": 1,
+  "from": "2026-12-12T17:30+05:30"
+ },
+ "lp-s6": {
+  "id": "h_4L0OqcfFA",
+  "t": "Retention",
+  "m": 1,
+  "from": "2026-12-12T21:00+05:30"
+ },
+ "lp-s7": {
+  "id": "TXc3spV5Mq8",
+  "t": "Isolation cell on the wrong supply",
+  "m": 1,
+  "from": "2026-12-13T14:00+05:30"
+ },
+ "lp-s8": {
+  "id": "I6x0WeJSr2I",
+  "t": "Illegal power states",
+  "m": 1,
+  "from": "2026-12-13T17:30+05:30"
+ },
+ "lp-s9": {
+  "id": "i4c5KE-AsCw",
+  "t": "Signal routed through an off domain",
+  "m": 1,
+  "from": "2026-12-13T21:00+05:30"
+ },
+ "lp-s10": {
+  "id": "ELK_MucZYd8",
+  "t": "Level shifter plus isolation together",
+  "m": 1,
+  "from": "2026-12-14T14:00+05:30"
  }
 }
