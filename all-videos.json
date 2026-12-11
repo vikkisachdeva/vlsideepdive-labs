@@ -1,6 +1,66 @@
 {
-"updated": "2026-12-11T00:24:34+00:00",
+"updated": "2026-12-11T16:36:01+00:00",
 "videos": [
+{
+"id": "GI9eJHIsG6o",
+"title": "Wrong clamp value | Low Power Lab Walkthrough"
+},
+{
+"id": "rfi0L-r9mVU",
+"title": "How Your Screen Changes Its Refresh Rate: 120 Hz, LTPO & Adaptive Refresh | Inside Your Phone Ep 15"
+},
+{
+"id": "EqpLouPGGRg",
+"title": "MCP formulation with acknowledge | CDC Lab Walkthrough"
+},
+{
+"id": "GkzWsSjCN0s",
+"title": "How Pixels Travel From the Chip to the Screen: DPU & MIPI DSI | Inside Your Phone Ep 14"
+},
+{
+"id": "RKI8tXrLQU4",
+"title": "Missing isolation | Low Power Lab Walkthrough"
+},
+{
+"id": "A6o8IF2LyAY",
+"title": "Inside a Display Driver Chip (DDIC): The Chip That Paints Every Pixel | Inside Your Phone Ep 13"
+},
+{
+"id": "Cgh9TMScETk",
+"title": "2:1 multiplexer | VHDL Lab Walkthrough"
+},
+{
+"id": "AFsEMoAmXvw",
+"title": "Seeing Inside Chips at 0.1 nm: China's CD-SAXS X-ray Metrology Explained | Silicon News Decoded 3"
+},
+{
+"id": "L9Q6Z1SvlB0",
+"title": "Read the power intent | Low Power Lab Walkthrough"
+},
+{
+"id": "86Ldc2uGFIs",
+"title": "2:1 multiplexer | Verilog Lab Walkthrough"
+},
+{
+"id": "LVwJWRWFh-8",
+"title": "How Your Phone's Screen Lights Up: Inside an OLED Pixel | Inside Your Phone Ep 12"
+},
+{
+"id": "fYXC9NpuEAM",
+"title": "Timing-driven placement and design repair | Physical Design Lab Walkthrough"
+},
+{
+"id": "vAGux33ra_Q",
+"title": "Why DUV Lithography Matters: ASML, the MATCH Act & Chips Without EUV | Silicon News Decoded 2"
+},
+{
+"id": "GQGcdCuw_f8",
+"title": "How Your Phone Plays a Video: Compression, Hardware Decoding & Display | Inside Your Phone Ep 11"
+},
+{
+"id": "4-bX_sb5TRI",
+"title": "Threads: fork/join, join_any, join_none, timeouts | Verification Lab Walkthrough"
+},
 {
 "id": "iHt1gDAGNlw",
 "title": "What Happens When You Open an App? Storage, Memory & CPU Boost | Inside Your Phone Ep 10"
@@ -482,16 +542,124 @@
 "title": "The whole flow on one design | Physical Design Lab Walkthrough"
 },
 {
+"id": "5Op7y6RX9Po",
+"title": "Synthesis of an adder | Synthesis Lab Walkthrough"
+},
+{
+"id": "Bpz9FpBFjCA",
+"title": "Clock generation three ways | Verification Lab Walkthrough"
+},
+{
+"id": "_ysi5XfJaDY",
+"title": "Register | SystemVerilog Lab Walkthrough"
+},
+{
+"id": "Kagm7ufmgvs",
+"title": "Logic gates and truth tables | Digital Logic Lab Walkthrough"
+},
+{
+"id": "chXTnRI6EUo",
+"title": "Immediate assertions: executable comments | SVA Lab Walkthrough"
+},
+{
+"id": "x4IuT-h817k",
+"title": "Setup violation: fast clock | STA Lab Walkthrough"
+},
+{
+"id": "l2MViC8HfuA",
+"title": "Clocks and clock domains | CDC Lab Walkthrough"
+},
+{
+"id": "AYg0hT2EwyY",
+"title": "Half adder: dataflow | VHDL Lab Walkthrough"
+},
+{
+"id": "qbzDVprPyy4",
+"title": "Half adder: dataflow | Verilog Lab Walkthrough"
+},
+{
+"id": "6Jk-SFms9EE",
+"title": "RTL to Gates: Synthesize a Mux with Yosys | Synthesis Lab Walkthrough"
+},
+{
+"id": "_U5F_Irqoro",
+"title": "How to Read a Timing Report: Setup & Hold (OpenSTA) | STA Lab Walkthrough"
+},
+{
+"id": "EGflZgE62rU",
+"title": "Static Timing Analysis Advanced Part 3 - DDR Controller Clocking and SDC Closure Deep Dive"
+},
+{
+"id": "fYRWNW4iP4U",
+"title": "4-bit Up/Down Counter in VHDL | Free Lab Walkthrough"
+},
+{
+"id": "4Rj3827RYso",
+"title": "Mealy 101 Sequence Detector (Overlapping) in Verilog | Free Lab Walkthrough"
+},
+{
+"id": "EXgHlkEfj-k",
+"title": "Fix 3 Broken Synchronizers | Clock Domain Crossing (CDC) Lab Walkthrough"
+},
+{
+"id": "KDxGWBPnEDw",
+"title": "Static Timing Analysis Explained Part 2: Parasitics, RC Tree & Timing Arcs"
+},
+{
+"id": "1dKjcrhjOQc",
+"title": "STA Advanced Part 1 | STA Flow, Slack, Slew & PVT Corners Deep Dive"
+},
+{
 "id": "L2jWNRNAS9w",
 "title": "From Zero to Hero in SoC Design - Complete Architecture & AXI Course"
+},
+{
+"id": "3Du8gAuHANk",
+"title": "How AXI Actually Works Part 3 | Valid Ready to Interconnect Deep Dive"
+},
+{
+"id": "YpjhW8AvTM0",
+"title": "Complete SoC Architecture Course Ep.2 | AHB-Lite, UART & NVIC Interrupts"
 },
 {
 "id": "fkP7nwDy4qk",
 "title": "Complete SoC Architecture Course Ep.1 | Arm Cortex-M, Memory & Bus"
 },
 {
+"id": "97q0N3DCZTw",
+"title": "VLSI Logic Synthesis: RTL to Gate-Level Netlist, Standard Cells & Constraints"
+},
+{
+"id": "8bmt4UJmJ_k",
+"title": "Digital Logic Design Full Course for Beginners | Zero to Chip Design in One Video"
+},
+{
+"id": "bw229-QUO7k",
+"title": "Logic Design Fundamentals Part 2 | 1s & 2s Complement, Signed Numbers, Binary Addition & Subtraction"
+},
+{
+"id": "cK321A53zww",
+"title": "Decimal to Binary Conversion Explained Ep.1 | Digital Logic Basics"
+},
+{
+"id": "memVNweGvbM",
+"title": "How Microchips Are Made: Inside a Semiconductor Fab Deep Dive"
+},
+{
 "id": "musL2Y95Ei0",
 "title": "Complete VHDL Course Zero to Hero for Digital Design in 4 Hours"
+},
+{
+"id": "b5vdHHSFjnc",
+"title": "Complete VHDL Course Ep.4 Hierarchical Design Deep Dive"
+},
+{
+"id": "KqcXzD8Kp1I",
+"title": "VHDL Sequential Logic Part 3 : D Flip-Flop vs Latch, Sync Async Reset Explained"
+},
+{
+"id": "OZpRClrc9cQ",
+"title": "Complete VHDL Course Part 2 | Concurrent vs Sequential Statements Explained"
 },
 {
 "id": "t4LQqomcHD4",
