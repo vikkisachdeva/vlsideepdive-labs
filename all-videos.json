@@ -1,6 +1,38 @@
 {
-"updated": "2026-12-10T07:00:05+00:00",
+"updated": "2026-12-11T00:24:34+00:00",
 "videos": [
+{
+"id": "iHt1gDAGNlw",
+"title": "What Happens When You Open an App? Storage, Memory & CPU Boost | Inside Your Phone Ep 10"
+},
+{
+"id": "4R59Pd9bkwU",
+"title": "Johnson counter | SystemVerilog Lab Walkthrough"
+},
+{
+"id": "ivEiSQB_IYg",
+"title": "How Your Phone Recognizes Your Face: Infrared Dots, Depth & Neural Networks | Inside Your Phone Ep 9"
+},
+{
+"id": "QA8jOgI9tEA",
+"title": "Complete Zero to Hero on Low Power Design & Verification with UPF"
+},
+{
+"id": "I39pwj9uagE",
+"title": "Majority voter | Digital Logic Lab Walkthrough"
+},
+{
+"id": "qtOOac5S5JA",
+"title": "What Happens When You Take a Photo? Sensor, ISP & Computational Photography | Inside Your Phone Ep 8"
+},
+{
+"id": "49wfgtlxWMo",
+"title": "bind: add checkers without touching the design | SVA Lab Walkthrough"
+},
+{
+"id": "GPXMWyoa9XU",
+"title": "What Happens When You Touch Your Phone? From Fingertip to Pixels | Inside Your Phone Ep 7"
+},
 {
 "id": "bSiF5Jtc-xE",
 "title": "Min/max libraries and SPEF | STA Lab Walkthrough"
@@ -450,124 +482,16 @@
 "title": "The whole flow on one design | Physical Design Lab Walkthrough"
 },
 {
-"id": "5Op7y6RX9Po",
-"title": "Synthesis of an adder | Synthesis Lab Walkthrough"
-},
-{
-"id": "Bpz9FpBFjCA",
-"title": "Clock generation three ways | Verification Lab Walkthrough"
-},
-{
-"id": "_ysi5XfJaDY",
-"title": "Register | SystemVerilog Lab Walkthrough"
-},
-{
-"id": "Kagm7ufmgvs",
-"title": "Logic gates and truth tables | Digital Logic Lab Walkthrough"
-},
-{
-"id": "chXTnRI6EUo",
-"title": "Immediate assertions: executable comments | SVA Lab Walkthrough"
-},
-{
-"id": "x4IuT-h817k",
-"title": "Setup violation: fast clock | STA Lab Walkthrough"
-},
-{
-"id": "l2MViC8HfuA",
-"title": "Clocks and clock domains | CDC Lab Walkthrough"
-},
-{
-"id": "AYg0hT2EwyY",
-"title": "Half adder: dataflow | VHDL Lab Walkthrough"
-},
-{
-"id": "qbzDVprPyy4",
-"title": "Half adder: dataflow | Verilog Lab Walkthrough"
-},
-{
-"id": "6Jk-SFms9EE",
-"title": "RTL to Gates: Synthesize a Mux with Yosys | Synthesis Lab Walkthrough"
-},
-{
-"id": "_U5F_Irqoro",
-"title": "How to Read a Timing Report: Setup & Hold (OpenSTA) | STA Lab Walkthrough"
-},
-{
-"id": "EGflZgE62rU",
-"title": "Static Timing Analysis Advanced Part 3 - DDR Controller Clocking and SDC Closure Deep Dive"
-},
-{
-"id": "fYRWNW4iP4U",
-"title": "4-bit Up/Down Counter in VHDL | Free Lab Walkthrough"
-},
-{
-"id": "4Rj3827RYso",
-"title": "Mealy 101 Sequence Detector (Overlapping) in Verilog | Free Lab Walkthrough"
-},
-{
-"id": "EXgHlkEfj-k",
-"title": "Fix 3 Broken Synchronizers | Clock Domain Crossing (CDC) Lab Walkthrough"
-},
-{
-"id": "KDxGWBPnEDw",
-"title": "Static Timing Analysis Explained Part 2: Parasitics, RC Tree & Timing Arcs"
-},
-{
-"id": "1dKjcrhjOQc",
-"title": "STA Advanced Part 1 | STA Flow, Slack, Slew & PVT Corners Deep Dive"
-},
-{
 "id": "L2jWNRNAS9w",
 "title": "From Zero to Hero in SoC Design - Complete Architecture & AXI Course"
-},
-{
-"id": "3Du8gAuHANk",
-"title": "How AXI Actually Works Part 3 | Valid Ready to Interconnect Deep Dive"
-},
-{
-"id": "YpjhW8AvTM0",
-"title": "Complete SoC Architecture Course Ep.2 | AHB-Lite, UART & NVIC Interrupts"
 },
 {
 "id": "fkP7nwDy4qk",
 "title": "Complete SoC Architecture Course Ep.1 | Arm Cortex-M, Memory & Bus"
 },
 {
-"id": "97q0N3DCZTw",
-"title": "VLSI Logic Synthesis: RTL to Gate-Level Netlist, Standard Cells & Constraints"
-},
-{
-"id": "8bmt4UJmJ_k",
-"title": "Digital Logic Design Full Course for Beginners | Zero to Chip Design in One Video"
-},
-{
-"id": "bw229-QUO7k",
-"title": "Logic Design Fundamentals Part 2 | 1s & 2s Complement, Signed Numbers, Binary Addition & Subtraction"
-},
-{
-"id": "cK321A53zww",
-"title": "Decimal to Binary Conversion Explained Ep.1 | Digital Logic Basics"
-},
-{
-"id": "memVNweGvbM",
-"title": "How Microchips Are Made: Inside a Semiconductor Fab Deep Dive"
-},
-{
 "id": "musL2Y95Ei0",
 "title": "Complete VHDL Course Zero to Hero for Digital Design in 4 Hours"
-},
-{
-"id": "b5vdHHSFjnc",
-"title": "Complete VHDL Course Ep.4 Hierarchical Design Deep Dive"
-},
-{
-"id": "KqcXzD8Kp1I",
-"title": "VHDL Sequential Logic Part 3 : D Flip-Flop vs Latch, Sync Async Reset Explained"
-},
-{
-"id": "OZpRClrc9cQ",
-"title": "Complete VHDL Course Part 2 | Concurrent vs Sequential Statements Explained"
 },
 {
 "id": "t4LQqomcHD4",
