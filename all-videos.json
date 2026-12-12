@@ -1,6 +1,34 @@
 {
-"updated": "2026-12-11T16:36:01+00:00",
+"updated": "2026-12-12T08:52:31+00:00",
 "videos": [
+{
+"id": "fVjiKExz4M0",
+"title": "Level shifters | Low Power Lab Walkthrough"
+},
+{
+"id": "_sfY3IBUqhY",
+"title": "What Happens When You Play a Game? CPU, GPU & Thermal Throttling | Inside Your Phone Ep 17"
+},
+{
+"id": "bXzxr_oUInM",
+"title": "Half and full subtractor | Digital Logic Lab Walkthrough"
+},
+{
+"id": "EnemQJw9PVE",
+"title": "Ferroelectric NAND Explained: SK hynix 176-Layer Flash at IEDM 2026 | Silicon News Decoded 4"
+},
+{
+"id": "fapyDuBFMwc",
+"title": "Reusable properties: arguments and default clocking | SVA Lab Walkthrough"
+},
+{
+"id": "XoynAkybCvk",
+"title": "How Screen Brightness Is Controlled: Light Sensors, PWM Dimming & HDR | Inside Your Phone Ep 16"
+},
+{
+"id": "4NRnE01KdbU",
+"title": "Computing setup slack | STA Lab Walkthrough"
+},
 {
 "id": "GI9eJHIsG6o",
 "title": "Wrong clamp value | Low Power Lab Walkthrough"
