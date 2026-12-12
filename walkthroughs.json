@@ -1630,5 +1630,65 @@
   "t": "Level shifter plus isolation together",
   "m": 1,
   "from": "2026-12-14T14:00+05:30"
+ },
+ "lp-s11": {
+  "id": "HjGDxuClD1w",
+  "t": "Check the netlist against the UPF",
+  "m": 1,
+  "from": "2026-12-14T17:30+05:30"
+ },
+ "lp-v1": {
+  "id": "3WJ1fRAMirs",
+  "t": "See corruption, then isolate",
+  "m": 1,
+  "from": "2026-12-14T21:00+05:30"
+ },
+ "lp-v2": {
+  "id": "7mYhgeCFB3c",
+  "t": "Power-down sequence order",
+  "m": 1,
+  "from": "2026-12-15T14:00+05:30"
+ },
+ "lp-v3": {
+  "id": "SfYZg5ekenc",
+  "t": "Write the power sequencer",
+  "m": 1,
+  "from": "2026-12-15T17:30+05:30"
+ },
+ "lp-v4": {
+  "id": "Ygq7xkZwP20",
+  "t": "Retention save and restore",
+  "m": 1,
+  "from": "2026-12-15T21:00+05:30"
+ },
+ "lp-v5": {
+  "id": "fh8iweZrSNk",
+  "t": "Write a protocol checker",
+  "m": 1,
+  "from": "2026-12-16T14:00+05:30"
+ },
+ "lp-v6": {
+  "id": "0KFlqCemyYM",
+  "t": "Debug an X in the waveform",
+  "m": 1,
+  "from": "2026-12-16T17:30+05:30"
+ },
+ "lp-v7": {
+  "id": "pjmoKubukko",
+  "t": "Cover every power state",
+  "m": 1,
+  "from": "2026-12-16T21:00+05:30"
+ },
+ "lp-v8": {
+  "id": "arddp5zm518",
+  "t": "Reset across power-up",
+  "m": 1,
+  "from": "2026-12-17T14:00+05:30"
+ },
+ "lp-a1": {
+  "id": "FF0TIgUaf8I",
+  "t": "How many power domains?",
+  "m": 1,
+  "from": "2026-12-17T17:30+05:30"
  }
 }
