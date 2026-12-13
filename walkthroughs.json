@@ -1690,5 +1690,65 @@
   "t": "How many power domains?",
   "m": 1,
   "from": "2026-12-17T17:30+05:30"
+ },
+ "lp-a2": {
+  "id": "j-Ei3y5Ev1U",
+  "t": "Pick a voltage per domain",
+  "m": 1,
+  "from": "2026-12-17T21:00+05:30"
+ },
+ "lp-a3": {
+  "id": "OufV5bx15ug",
+  "t": "DVFS operating points",
+  "m": 1,
+  "from": "2026-12-18T14:00+05:30"
+ },
+ "lp-a4": {
+  "id": "FU8Sw6n-NF4",
+  "t": "Power-gating break-even",
+  "m": 1,
+  "from": "2026-12-18T17:30+05:30"
+ },
+ "lp-a5": {
+  "id": "xN9Z22lvK_w",
+  "t": "Switch in-rush vs wake-up time",
+  "m": 1,
+  "from": "2026-12-18T21:00+05:30"
+ },
+ "lp-a6": {
+  "id": "7QyNLc8ULN8",
+  "t": "Memory low-power modes",
+  "m": 1,
+  "from": "2026-12-19T14:00+05:30"
+ },
+ "lp-a7": {
+  "id": "loeMzsb-QPU",
+  "t": "Peak power and IR drop",
+  "m": 1,
+  "from": "2026-12-19T17:30+05:30"
+ },
+ "lp-g1": {
+  "id": "xTXXNkd2eIA",
+  "t": "Data gating: stop useless toggles",
+  "m": 1,
+  "from": "2026-12-19T21:00+05:30"
+ },
+ "lp-g2": {
+  "id": "5MEh4GTP034",
+  "t": "Clock gating with ICG cells",
+  "m": 1,
+  "from": "2026-12-20T14:00+05:30"
+ },
+ "lp-g4": {
+  "id": "jonnYY86WpE",
+  "t": "Where clock gating pays",
+  "m": 1,
+  "from": "2026-12-20T17:30+05:30"
+ },
+ "lp-g5": {
+  "id": "ozblF-WSxsA",
+  "t": "Operand isolation",
+  "m": 1,
+  "from": "2026-12-20T21:00+05:30"
  }
 }
