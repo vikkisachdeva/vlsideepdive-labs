@@ -1,6 +1,54 @@
 {
-"updated": "2026-12-13T01:20:40+00:00",
+"updated": "2026-12-13T14:39:42+00:00",
 "videos": [
+{
+"id": "xrLtNKJlHyM",
+"title": "Clock gating checks | STA Lab Walkthrough"
+},
+{
+"id": "l5wTW0lmI20",
+"title": "How Your Phone Predicts Your Next Word: Keyboard AI & Federated Learning | Inside Your Phone Ep 24"
+},
+{
+"id": "I6x0WeJSr2I",
+"title": "Illegal power states | Low Power Lab Walkthrough"
+},
+{
+"id": "aMsQZvXr_34",
+"title": "How an LLM Runs on Your Phone: Quantization, Bandwidth & the KV Cache | Inside Your Phone Ep 23"
+},
+{
+"id": "4STOORSuQ2o",
+"title": "Gray code counters | CDC Lab Walkthrough"
+},
+{
+"id": "TXc3spV5Mq8",
+"title": "Isolation cell on the wrong supply | Low Power Lab Walkthrough"
+},
+{
+"id": "fwi-WoSwbZw",
+"title": "4:1 multiplexer | VHDL Lab Walkthrough"
+},
+{
+"id": "x1SxbTxuGUU",
+"title": "How AI Improves Your Photos: Segmentation, Denoising & Super-Resolution | Inside Your Phone Ep 22"
+},
+{
+"id": "BpciJysG0F4",
+"title": "4:1 multiplexer | Verilog Lab Walkthrough"
+},
+{
+"id": "PLnxzuXz2PU",
+"title": "SRAM Shrinks Again: TSMC A14's 0.017 µm² Cell at IEDM 2026 Explained | Silicon News Decoded 5"
+},
+{
+"id": "RxDIby7NAsA",
+"title": "Inside a Mobile AI Processor (NPU): How Neural Networks Run on Your Phone | Inside Your Phone Ep 21"
+},
+{
+"id": "zJUFUp-m0U0",
+"title": "Congestion and cell padding | Physical Design Lab Walkthrough"
+},
 {
 "id": "h_4L0OqcfFA",
 "title": "Retention | Low Power Lab Walkthrough"

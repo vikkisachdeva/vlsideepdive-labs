@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-13T01:20:36+00:00",
- "video_count": 765,
+ "updated": "2026-12-13T14:39:36+00:00",
+ "video_count": 782,
  "videos": [
   {
-   "id": "eAVlxi_0fJw",
-   "title": "How Your Phone Knows Where You Are: GPS, Atomic Clocks & Sensor Fusion | Inside Your Phone Ep 20",
-   "published": "2026-12-12T15:30:28+00:00"
+   "id": "xrLtNKJlHyM",
+   "title": "Clock gating checks | STA Lab Walkthrough",
+   "published": "2026-12-13T13:30:27+00:00"
   },
   {
-   "id": "h_4L0OqcfFA",
-   "title": "Retention | Low Power Lab Walkthrough",
-   "published": "2026-12-12T15:30:28+00:00"
+   "id": "l5wTW0lmI20",
+   "title": "How Your Phone Predicts Your Next Word: Keyboard AI & Federated Learning | Inside Your Phone Ep 24",
+   "published": "2026-12-13T13:00:28+00:00"
   },
   {
-   "id": "XpuD0EpsaO0",
-   "title": "FIFO push and pop drivers with random delays (week 8 exercise) | Verification Lab Walkthrough",
-   "published": "2026-12-12T13:30:06+00:00"
+   "id": "I6x0WeJSr2I",
+   "title": "Illegal power states | Low Power Lab Walkthrough",
+   "published": "2026-12-13T12:00:03+00:00"
   }
  ]
 }
