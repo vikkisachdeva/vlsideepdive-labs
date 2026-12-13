@@ -1,6 +1,34 @@
 {
-"updated": "2026-12-12T08:52:31+00:00",
+"updated": "2026-12-13T01:20:40+00:00",
 "videos": [
+{
+"id": "h_4L0OqcfFA",
+"title": "Retention | Low Power Lab Walkthrough"
+},
+{
+"id": "eAVlxi_0fJw",
+"title": "How Your Phone Knows Where You Are: GPS, Atomic Clocks & Sensor Fusion | Inside Your Phone Ep 20"
+},
+{
+"id": "XpuD0EpsaO0",
+"title": "FIFO push and pop drivers with random delays (week 8 exercise) | Verification Lab Walkthrough"
+},
+{
+"id": "2TVgnnuUWCk",
+"title": "What Happens When You Unlock Your Phone? Fingerprints, PINs & Encryption | Inside Your Phone Ep 19"
+},
+{
+"id": "nSZ0F9MpWVY",
+"title": "Control from the wrong domain | Low Power Lab Walkthrough"
+},
+{
+"id": "KqrPqcdptME",
+"title": "How Your Phone Hears You: MEMS Mics, Wake Words & Speech Recognition | Inside Your Phone Ep 18"
+},
+{
+"id": "GzbFP1RdDys",
+"title": "Ripple-carry adder with generate | SystemVerilog Lab Walkthrough"
+},
 {
 "id": "fVjiKExz4M0",
 "title": "Level shifters | Low Power Lab Walkthrough"
