@@ -1750,5 +1750,65 @@
   "t": "Operand isolation",
   "m": 1,
   "from": "2026-12-20T21:00+05:30"
+ },
+ "lp-g6": {
+  "id": "LsIYoVh8ZKg",
+  "t": "Bus encoding: Gray code",
+  "m": 1,
+  "from": "2026-12-21T14:00+05:30"
+ },
+ "lp-g7": {
+  "id": "LTROugYqTwM",
+  "t": "Multi-Vt and memory bank gating",
+  "m": 1,
+  "from": "2026-12-21T17:30+05:30"
+ },
+ "lp-g8": {
+  "id": "EE_B_aczYFc",
+  "t": "Glitch power: balance the logic",
+  "m": 1,
+  "from": "2026-12-21T21:00+05:30"
+ },
+ "lp-g9": {
+  "id": "bWlZB9RvATk",
+  "t": "Slow the clock when idle",
+  "m": 1,
+  "from": "2026-12-22T14:00+05:30"
+ },
+ "lp-cap": {
+  "id": "lp6gfw9QraY",
+  "t": "Capstone: write the whole UPF",
+  "m": 1,
+  "from": "2026-12-22T17:30+05:30"
+ },
+ "vh-p4-range-udl": {
+  "id": "NohXFtEbGVw",
+  "t": "Range up/down counter with load",
+  "m": 1,
+  "from": "2027-01-14T11:00+05:30"
+ },
+ "sdc-c6": {
+  "id": "FqUzrfMQtJA",
+  "t": "Clock sense",
+  "m": 1,
+  "from": "2027-01-14T13:00+05:30"
+ },
+ "cov-4": {
+  "id": "FyZoWlNmJ14",
+  "t": "wildcard, ignore_bins and illegal_bins",
+  "m": 1,
+  "from": "2027-01-14T16:00+05:30"
+ },
+ "p4-range-udl": {
+  "id": "YCLls-Vla-o",
+  "t": "Range up/down counter with load",
+  "m": 1,
+  "from": "2027-01-14T19:00+05:30"
+ },
+ "vh-p4-div2": {
+  "id": "9UDKCvqPOms",
+  "t": "Clock divider by 2",
+  "m": 1,
+  "from": "2027-01-15T09:00+05:30"
  }
 }
