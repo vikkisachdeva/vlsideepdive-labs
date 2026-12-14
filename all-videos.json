@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-13T14:39:42+00:00",
+"updated": "2026-12-14T05:46:03+00:00",
 "videos": [
+{
+"id": "ydMyzo4p_z8",
+"title": "Chips That Talk in Light: Samsung's 4nm Co-Packaged Optics at IEDM 2026 | Silicon News Decoded 6"
+},
+{
+"id": "Jksi2bMiCWU",
+"title": "4-bit parallel adder (7483) | Digital Logic Lab Walkthrough"
+},
+{
+"id": "Rkjr4gt5yoQ",
+"title": "Why Your Smartphone Gets Hot (and How It Cools Without a Fan) | Inside Your Phone Ep 26"
+},
+{
+"id": "7B4qtGaejx4",
+"title": "Delays and ranges: ##n, ##[m:n], ##[1:$] | SVA Lab Walkthrough"
+},
+{
+"id": "N4YkveQ7Lvw",
+"title": "How Your Phone Translates Languages: Speech AI & Transformers | Inside Your Phone Ep 25"
+},
+{
+"id": "i4c5KE-AsCw",
+"title": "Signal routed through an off domain | Low Power Lab Walkthrough"
+},
 {
 "id": "xrLtNKJlHyM",
 "title": "Clock gating checks | STA Lab Walkthrough"
