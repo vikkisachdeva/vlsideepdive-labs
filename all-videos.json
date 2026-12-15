@@ -1,6 +1,50 @@
 {
-"updated": "2026-12-14T05:46:03+00:00",
+"updated": "2026-12-15T02:16:05+00:00",
 "videos": [
+{
+"id": "3WJ1fRAMirs",
+"title": "See corruption, then isolate | Low Power Lab Walkthrough"
+},
+{
+"id": "Gx7h3h-0zaU",
+"title": "The Journey of a 5G Signal: RF Front End, OFDM, QAM & LDPC | Inside Your Phone Ep 30"
+},
+{
+"id": "dtKbpVNdqKs",
+"title": "Placement blockages | Physical Design Lab Walkthrough"
+},
+{
+"id": "FugeUbz34_4",
+"title": "How Your Phone Changes Its Speed: DVFS, Voltage Scaling & Governors | Inside Your Phone Ep 29"
+},
+{
+"id": "Nz6hLkOBj1E",
+"title": "Advanced CDC Part 1 | Metastability, Synchronizers & MTBF Deep Dive"
+},
+{
+"id": "HjGDxuClD1w",
+"title": "Check the netlist against the UPF | Low Power Lab Walkthrough"
+},
+{
+"id": "CmA25wqXx94",
+"title": "How Your Phone Sleeps Without Switching Off: Always-On & Self-Refresh | Inside Your Phone Ep 28"
+},
+{
+"id": "IQfhl_84Fps",
+"title": "rand, randc and randomize(): even, odd and one-hot (week 8 exercise) | Verification Lab Walkthrough"
+},
+{
+"id": "ELK_MucZYd8",
+"title": "Level shifter plus isolation together | Low Power Lab Walkthrough"
+},
+{
+"id": "DMjBhyx7oPI",
+"title": "Inside Your Phone at 1% Battery: Fuel Gauges, Low-Power Mode & PMICs | Inside Your Phone Ep 27"
+},
+{
+"id": "pC3CVZbwL3o",
+"title": "Dual-port RAM | SystemVerilog Lab Walkthrough"
+},
 {
 "id": "ydMyzo4p_z8",
 "title": "Chips That Talk in Light: Samsung's 4nm Co-Packaged Optics at IEDM 2026 | Silicon News Decoded 6"
