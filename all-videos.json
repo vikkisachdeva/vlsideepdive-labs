@@ -1,6 +1,62 @@
 {
-"updated": "2026-12-15T02:16:05+00:00",
+"updated": "2026-12-15T21:53:54+00:00",
 "videos": [
+{
+"id": "QW5Q4QSP4Jc",
+"title": "How a Phone Chip Avoids Failure: ECC, Watchdogs & Thermal Limits | Inside Your Phone Ep 35 (Finale)"
+},
+{
+"id": "Ygq7xkZwP20",
+"title": "Retention save and restore | Low Power Lab Walkthrough"
+},
+{
+"id": "aBNsfpweRYc",
+"title": "Consecutive repetition [*n] and [*m:n] | SVA Lab Walkthrough"
+},
+{
+"id": "ZghVHHTmzZ4",
+"title": "How Different Clocks Work Together: PLLs, Metastability & Async FIFOs | Inside Your Phone Ep 34"
+},
+{
+"id": "SfYZg5ekenc",
+"title": "Write the power sequencer | Low Power Lab Walkthrough"
+},
+{
+"id": "4sZTao783Lk",
+"title": "Async pin checks | STA Lab Walkthrough"
+},
+{
+"id": "cvA7nBkG2zY",
+"title": "The Journey of Data Inside a Smartphone: MIPI, NoC, Caches & DRAM | Inside Your Phone Ep 33"
+},
+{
+"id": "gzqIOypyV0g",
+"title": "Transistors 3 Atoms Thick: imec's 300mm WSe2 2D FETs at IEDM 2026 | Silicon News Decoded 7"
+},
+{
+"id": "7mYhgeCFB3c",
+"title": "Power-down sequence order | Low Power Lab Walkthrough"
+},
+{
+"id": "WgIzv5sX3n0",
+"title": "How Bluetooth Connects Your Devices: Hopping, Pairing, Codecs & Low Energy | Inside Your Phone Ep 32"
+},
+{
+"id": "xTpruMjcMnc",
+"title": "2-clock FIFO, partitioned | CDC Lab Walkthrough"
+},
+{
+"id": "motLKgAq_ZU",
+"title": "2×4 decoder | VHDL Lab Walkthrough"
+},
+{
+"id": "H-_jNFVRC5s",
+"title": "How Wi-Fi Works Inside Your Phone: Bands, MIMO, Beamforming & Power Save | Inside Your Phone Ep 31"
+},
+{
+"id": "dUpYIMb-hfc",
+"title": "2×4 decoder | Verilog Lab Walkthrough"
+},
 {
 "id": "3WJ1fRAMirs",
 "title": "See corruption, then isolate | Low Power Lab Walkthrough"
@@ -783,7 +839,7 @@
 },
 {
 "id": "L2jWNRNAS9w",
-"title": "From Zero to Hero in SoC Design - Complete Architecture & AXI Course"
+"title": "SoC Design Full Course | Architecture & AXI from Zero to Hero"
 },
 {
 "id": "3Du8gAuHANk",
@@ -819,7 +875,7 @@
 },
 {
 "id": "musL2Y95Ei0",
-"title": "Complete VHDL Course Zero to Hero for Digital Design in 4 Hours"
+"title": "VHDL Full Course for Digital Design | Zero to Hero in 4 Hours"
 },
 {
 "id": "b5vdHHSFjnc",
@@ -839,7 +895,7 @@
 },
 {
 "id": "TIZwEGRvhBU",
-"title": "Complete SystemVerilog Course for Digital Design Zero to Interview Ready"
+"title": "SystemVerilog Full Course for Digital Design | Zero to Interview Ready"
 },
 {
 "id": "7uyArJFhMNg",
@@ -855,7 +911,7 @@
 },
 {
 "id": "i-46z3tTYGM",
-"title": "Complete Verilog Course for VLSI and FPGA | Zero to Hero in 8 Hours"
+"title": "Verilog Full Course for VLSI & FPGA | Zero to Hero in 8 Hours"
 },
 {
 "id": "m68IO5Swu_4",
@@ -875,7 +931,7 @@
 },
 {
 "id": "9SxAZWWVeJc",
-"title": "Learn SystemVerilog Assertions (SVA) from Scratch — Complete Course"
+"title": "SystemVerilog Assertions (SVA) Full Course | Learn SVA from Scratch"
 },
 {
 "id": "akitv2i4Nxw",
@@ -883,11 +939,11 @@
 },
 {
 "id": "za2o93ldrVQ",
-"title": "Static Timing Analysis Fundamentals Full Course — Setup, Hold, Skew & SDC (Complete)"
+"title": "Static Timing Analysis Fundamentals Full Course | Setup, Hold, Skew & SDC"
 },
 {
 "id": "VGQp99ArgSE",
-"title": "Complete SDC Timing Constraints Course | Full Series Deep Dive"
+"title": "SDC Timing Constraints Full Course | STA Constraints Deep Dive"
 },
 {
 "id": "XB1blI4cMmY",
@@ -1003,7 +1059,7 @@
 },
 {
 "id": "5RjTpSDMr9o",
-"title": "Complete Semiconductor Design Flow | RTL to Physical Design"
+"title": "VLSI Design Flow Full Course | RTL to Physical Design"
 },
 {
 "id": "3yuJ9a8i8-o",

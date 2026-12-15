@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-15T02:15:57+00:00",
- "video_count": 806,
+ "updated": "2026-12-15T21:53:47+00:00",
+ "video_count": 826,
  "videos": [
   {
-   "id": "3WJ1fRAMirs",
-   "title": "See corruption, then isolate | Low Power Lab Walkthrough",
-   "published": "2026-12-14T15:30:16+00:00"
+   "id": "QW5Q4QSP4Jc",
+   "title": "How a Phone Chip Avoids Failure: ECC, Watchdogs & Thermal Limits | Inside Your Phone Ep 35 (Finale)",
+   "published": "2026-12-15T15:30:32+00:00"
   },
   {
-   "id": "Gx7h3h-0zaU",
-   "title": "The Journey of a 5G Signal: RF Front End, OFDM, QAM & LDPC | Inside Your Phone Ep 30",
-   "published": "2026-12-14T15:30:12+00:00"
+   "id": "Ygq7xkZwP20",
+   "title": "Retention save and restore | Low Power Lab Walkthrough",
+   "published": "2026-12-15T15:30:25+00:00"
   },
   {
-   "id": "dtKbpVNdqKs",
-   "title": "Placement blockages | Physical Design Lab Walkthrough",
-   "published": "2026-12-14T13:30:26+00:00"
+   "id": "aBNsfpweRYc",
+   "title": "Consecutive repetition [*n] and [*m:n] | SVA Lab Walkthrough",
+   "published": "2026-12-15T13:30:00+00:00"
   }
  ]
 }
