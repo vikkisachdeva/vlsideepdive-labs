@@ -541,6 +541,15 @@ a.who:hover { color: var(--accent); text-decoration: underline; }
 .back { display: inline-block; margin-bottom: 12px; color: var(--muted); text-decoration: none; font-size: 14px; }
 .back:hover { color: var(--accent); }
 .more { margin-top: 12px; }
+.vbadge { color: var(--accent); font-weight: 600; }
+.vcard { margin: 18px 0 0; }
+.vthumb { position: relative; display: block; width: 100%; max-width: 640px; aspect-ratio: 16/9; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; background: #000; }
+.vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 50px; border-radius: 12px; background: rgba(232,100,44,.92); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+.vthumb:hover .vplay { background: #e8642c; }
+.vframe { width: 100%; max-width: 640px; aspect-ratio: 16/9; border: 0; border-radius: 12px; display: block; }
+.vtitle { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.vtitle a { color: var(--accent); }
 dialog.rep { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); max-width: 380px; width: calc(100% - 32px); padding: 18px; }
 dialog.rep::backdrop { background: rgba(10,20,18,.55); }
 dialog.rep h3 { margin: 0 0 8px; font: 600 18px "Space Grotesk", sans-serif; }
@@ -588,6 +597,6 @@ dialog.rep label { display: flex; gap: 8px; align-items: center; padding: 5px 0;
   </form>
 </dialog>
 <script src="/labs.js?v=aeb028d27f"></script>
-<script src="/ask/ask.js?v=e5dd9c85db"></script>
+<script src="/ask/ask.js?v=376cbc9b44"></script>
 </body>
 </html>

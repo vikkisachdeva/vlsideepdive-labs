@@ -132,7 +132,7 @@
     const list = document.getElementById("qlist"), more = document.getElementById("more");
     let offset = 0;
     async function page() {
-      let path = `qa_questions?select=id,user_id,topic,title,answer_count,report_count,hidden,created_at,profiles(display_name,handle)&order=created_at.desc&limit=${PAGE + 1}&offset=${offset}`;
+      let path = `qa_questions?select=id,user_id,topic,title,answer_count,report_count,hidden,created_at,video_id,profiles(display_name,handle)&order=created_at.desc&limit=${PAGE + 1}&offset=${offset}`;
       if (topic) path += `&topic=eq.${encodeURIComponent(topic)}`;
       if (q) path += `&title=ilike.${encodeURIComponent("*" + q.replace(/[*%,()]/g, " ") + "*")}`;
       try {
@@ -141,7 +141,7 @@
         const show = rows.slice(0, PAGE);
         if (!show.length && offset === 0) list.innerHTML = `<li class="empty">${q || topic ? "No questions match. Try another search, or ask it yourself." : "No questions yet. Be the first to ask!"}</li>`;
         list.insertAdjacentHTML("beforeend", show.map((p) => `<li class="card qitem"><a class="qlink" href="?q=${p.id}"><p class="qt">${esc(p.title)}</p></a>
-          <div class="qmeta"><span class="tag">${esc(topicName(p.topic))}</span><span>${p.answer_count} answer${p.answer_count === 1 ? "" : "s"}</span><span>asked by ${who(p)} · ${ago(p.created_at)}</span>${hiddenFlag(p)}</div></li>`).join(""));
+          <div class="qmeta"><span class="tag">${esc(topicName(p.topic))}</span><span>${p.answer_count} answer${p.answer_count === 1 ? "" : "s"}</span>${p.video_id ? '<span class="vbadge">▶ Video</span>' : ""}<span>asked by ${who(p)} · ${ago(p.created_at)}</span>${hiddenFlag(p)}</div></li>`).join(""));
         offset += PAGE;
         more.innerHTML = rows.length > PAGE ? '<button class="btn" id="more-btn">Show more</button>' : "";
         const mb = document.getElementById("more-btn"); if (mb) mb.onclick = page;
@@ -171,7 +171,7 @@
     const me = await loadMine();
     let qrow;
     try {
-      const r = await api(`qa_questions?select=id,user_id,topic,title,body,answer_count,report_count,hidden,created_at,profiles(display_name,handle)&id=eq.${id}`, { auth: !!s });
+      const r = await api(`qa_questions?select=id,user_id,topic,title,body,answer_count,report_count,hidden,created_at,video_id,video_title,profiles(display_name,handle)&id=eq.${id}`, { auth: !!s });
       qrow = r && r[0];
     } catch (e) { root.innerHTML = `<p class="empty">Could not load the question: ${esc(e.message)}</p>`; return; }
     if (!qrow) { root.innerHTML = '<a class="back" href="./">← All questions</a><p class="empty">This question was removed or is hidden for review.</p>'; return; }
@@ -184,6 +184,7 @@
         ${qrow.body ? `<p class="body">${esc(qrow.body)}</p>` : ""}
         ${postActions("q", qrow, me)}
       </article>
+      ${videoCard(qrow)}
       <section class="answers"><h2>${answers.length} answer${answers.length === 1 ? "" : "s"}</h2>
         ${answers.length ? answers.map((a) => `<div class="card"><div class="qmeta"><span>${who(a)} · ${ago(a.created_at)}</span>${hiddenFlag(a)}</div><p class="body">${esc(a.body)}</p>${postActions("a", a, me)}</div>`).join("") : '<p class="empty">No answers yet. Know the answer? Share it.</p>'}
       </section>
@@ -205,7 +206,24 @@
     };
   }
 
+  // Related vlsideepdive video: a thumbnail that loads the YouTube player only when clicked (no YouTube cookies before that).
+  function videoCard(q) {
+    if (!q.video_id || !/^[A-Za-z0-9_-]{11}$/.test(q.video_id)) return "";
+    const t = esc(q.video_title || "Watch the video on YouTube");
+    return `<section class="vcard"><h2 class="sec-h">▶ Video answer</h2>
+      <button class="vthumb" type="button" data-vid="${q.video_id}" aria-label="Play: ${t}"><img src="https://i.ytimg.com/vi/${q.video_id}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button>
+      <p class="vtitle">${t} · <a href="https://www.youtube.com/watch?v=${q.video_id}" target="_blank" rel="noopener">Open on YouTube</a></p></section>`;
+  }
+
   function wireCommon() {
+    root.querySelectorAll("[data-vid]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.vid;
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.title = "YouTube video"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.className = "vframe";
+      b.replaceWith(f);
+    }));
     root.querySelectorAll("[data-signin]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openSignIn(); }));
     const table = (k) => (k === "q" ? "qa_questions" : "qa_answers");
     root.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {

@@ -104,6 +104,9 @@ create table if not exists public.qa_questions (
   created_at timestamptz not null default now()
 );
 create index if not exists qa_questions_created on public.qa_questions (created_at desc);
+-- related vlsideepdive YouTube video (set by an admin only, once the question is answered)
+alter table public.qa_questions add column if not exists video_id text check (video_id ~ '^[A-Za-z0-9_-]{11}$');
+alter table public.qa_questions add column if not exists video_title text check (char_length(video_title) <= 200);
 
 create table if not exists public.qa_answers (
   id bigint generated always as identity primary key,
@@ -138,6 +141,7 @@ begin
     new.report_count := 0;
     if tg_table_name = 'qa_questions' then
       new.answer_count := 0;
+      if not public.qa_is_admin() then new.video_id := null; new.video_title := null; end if;
       new.title := btrim(new.title); new.body := btrim(coalesce(new.body, ''));
       why := coalesce(public.qa_check_text(new.title), public.qa_check_text(new.body));
     else
