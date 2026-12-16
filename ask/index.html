@@ -548,7 +548,10 @@ a.who:hover { color: var(--accent); text-decoration: underline; }
 .vplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 50px; border-radius: 12px; background: rgba(232,100,44,.92); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; }
 .vthumb:hover .vplay { background: #e8642c; }
 .vframe { width: 100%; max-width: 640px; aspect-ratio: 16/9; border: 0; border-radius: 12px; display: block; }
-.vtitle { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.vtitle { margin: 8px 0 0; font-size: 14px; }
+.vtitle a, .vlink a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vtitle a:hover, .vlink a:hover { text-decoration: underline; }
+.vlink { margin: 10px 0 0; font-size: 14px; }
 .vtitle a { color: var(--accent); }
 dialog.rep { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); max-width: 380px; width: calc(100% - 32px); padding: 18px; }
 dialog.rep::backdrop { background: rgba(10,20,18,.55); }
@@ -597,6 +600,6 @@ dialog.rep label { display: flex; gap: 8px; align-items: center; padding: 5px 0;
   </form>
 </dialog>
 <script src="/labs.js?v=aeb028d27f"></script>
-<script src="/ask/ask.js?v=376cbc9b44"></script>
+<script src="/ask/ask.js?v=6221a448e4"></script>
 </body>
 </html>

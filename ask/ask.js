@@ -182,6 +182,7 @@
       <article class="card qfull"><h1>${esc(qrow.title)}</h1>
         <div class="qmeta"><span class="tag">${esc(topicName(qrow.topic))}</span><span>asked by ${who(qrow)} · ${ago(qrow.created_at)}</span>${hiddenFlag(qrow)}</div>
         ${qrow.body ? `<p class="body">${esc(qrow.body)}</p>` : ""}
+        ${vlink(qrow)}
         ${postActions("q", qrow, me)}
       </article>
       ${videoCard(qrow)}
@@ -207,12 +208,16 @@
   }
 
   // Related vlsideepdive video: a thumbnail that loads the YouTube player only when clicked (no YouTube cookies before that).
+  function vlink(q) {
+    if (!q.video_id || !/^[A-Za-z0-9_-]{11}$/.test(q.video_id)) return "";
+    return `<p class="vlink"><a href="https://www.youtube.com/watch?v=${q.video_id}" target="_blank" rel="noopener">▶ Watch the video answer: ${esc(q.video_title || "on YouTube")}</a></p>`;
+  }
   function videoCard(q) {
     if (!q.video_id || !/^[A-Za-z0-9_-]{11}$/.test(q.video_id)) return "";
     const t = esc(q.video_title || "Watch the video on YouTube");
     return `<section class="vcard"><h2 class="sec-h">▶ Video answer</h2>
       <button class="vthumb" type="button" data-vid="${q.video_id}" aria-label="Play: ${t}"><img src="https://i.ytimg.com/vi/${q.video_id}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button>
-      <p class="vtitle">${t} · <a href="https://www.youtube.com/watch?v=${q.video_id}" target="_blank" rel="noopener">Open on YouTube</a></p></section>`;
+      <p class="vtitle"><a href="https://www.youtube.com/watch?v=${q.video_id}" target="_blank" rel="noopener">${t} ↗</a></p></section>`;
   }
 
   function wireCommon() {
