@@ -1,6 +1,26 @@
 {
-"updated": "2026-12-16T09:53:57+00:00",
+"updated": "2026-12-16T19:58:26+00:00",
 "videos": [
+{
+"id": "6QMOIsj5fVE",
+"title": "How Small Is a 3nm Transistor? Smaller Than a Virus"
+},
+{
+"id": "pjmoKubukko",
+"title": "Cover every power state | Low Power Lab Walkthrough"
+},
+{
+"id": "1hJYPOSa_Cw",
+"title": "4×2 encoder | Verilog Lab Walkthrough"
+},
+{
+"id": "0KFlqCemyYM",
+"title": "Debug an X in the waveform | Low Power Lab Walkthrough"
+},
+{
+"id": "0ZvUkbCK7Is",
+"title": "Building the clock tree | Physical Design Lab Walkthrough"
+},
 {
 "id": "ybGqUH0iOuI",
 "title": "Memory Chips Stand Up: U Tokyo's 48-Die TSV-Free Stack at IEDM 2026 | Silicon News Decoded 8"

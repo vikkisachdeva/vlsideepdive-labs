@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-16T09:53:50+00:00",
- "video_count": 832,
+ "updated": "2026-12-16T19:58:19+00:00",
+ "video_count": 838,
  "videos": [
   {
-   "id": "ybGqUH0iOuI",
-   "title": "Memory Chips Stand Up: U Tokyo's 48-Die TSV-Free Stack at IEDM 2026 | Silicon News Decoded 8",
-   "published": "2026-12-16T09:30:16+00:00"
+   "id": "6QMOIsj5fVE",
+   "title": "How Small Is a 3nm Transistor? Smaller Than a Virus",
+   "published": "2026-12-16T17:00:28+00:00"
   },
   {
-   "id": "fh8iweZrSNk",
-   "title": "Write a protocol checker | Low Power Lab Walkthrough",
-   "published": "2026-12-16T08:30:14+00:00"
+   "id": "pjmoKubukko",
+   "title": "Cover every power state | Low Power Lab Walkthrough",
+   "published": "2026-12-16T15:30:36+00:00"
   },
   {
-   "id": "6flbfZ-XXBQ",
-   "title": "inside, ranges and dist: shaping the distribution | Verification Lab Walkthrough",
-   "published": "2026-12-16T07:30:15+00:00"
+   "id": "1hJYPOSa_Cw",
+   "title": "4×2 encoder | Verilog Lab Walkthrough",
+   "published": "2026-12-16T13:30:15+00:00"
   }
  ]
 }
