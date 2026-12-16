@@ -1,6 +1,26 @@
 {
-"updated": "2026-12-15T21:53:54+00:00",
+"updated": "2026-12-16T09:53:57+00:00",
 "videos": [
+{
+"id": "ybGqUH0iOuI",
+"title": "Memory Chips Stand Up: U Tokyo's 48-Die TSV-Free Stack at IEDM 2026 | Silicon News Decoded 8"
+},
+{
+"id": "fh8iweZrSNk",
+"title": "Write a protocol checker | Low Power Lab Walkthrough"
+},
+{
+"id": "6flbfZ-XXBQ",
+"title": "inside, ranges and dist: shaping the distribution | Verification Lab Walkthrough"
+},
+{
+"id": "qyfBMUvZ6vA",
+"title": "UART transmitter | SystemVerilog Lab Walkthrough"
+},
+{
+"id": "1UWV1Dlx4Zw",
+"title": "4-bit adder/subtractor | Digital Logic Lab Walkthrough"
+},
 {
 "id": "QW5Q4QSP4Jc",
 "title": "How a Phone Chip Avoids Failure: ECC, Watchdogs & Thermal Limits | Inside Your Phone Ep 35 (Finale)"
