@@ -133,7 +133,7 @@ begin
   if tg_op = 'INSERT' then
     if auth.uid() is null then raise exception 'Sign in to post.'; end if;
     new.user_id := auth.uid();
-    new.created_at := now();
+    new.created_at := clock_timestamp();
     new.hidden := false;
     new.report_count := 0;
     if tg_table_name = 'qa_questions' then
