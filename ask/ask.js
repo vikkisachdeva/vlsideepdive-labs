@@ -141,7 +141,7 @@
         const show = rows.slice(0, PAGE);
         if (!show.length && offset === 0) list.innerHTML = `<li class="empty">${q || topic ? "No questions match. Try another search, or ask it yourself." : "No questions yet. Be the first to ask!"}</li>`;
         list.insertAdjacentHTML("beforeend", show.map((p) => `<li class="card qitem"><a class="qlink" href="?q=${p.id}"><p class="qt">${esc(p.title)}</p></a>
-          <div class="qmeta"><span class="tag">${esc(topicName(p.topic))}</span><span>${p.answer_count} answer${p.answer_count === 1 ? "" : "s"}</span>${p.video_id ? '<span class="vbadge">▶ Video</span>' : ""}<span>asked by ${who(p)} · ${ago(p.created_at)}</span>${hiddenFlag(p)}</div></li>`).join(""));
+          <div class="qmeta"><span class="tag">${esc(topicName(p.topic))}</span><span>${p.answer_count} answer${p.answer_count === 1 ? "" : "s"}</span>${p.video_id && /^[A-Za-z0-9_-]{11}$/.test(p.video_id) ? `<a class="vbadge" href="https://www.youtube.com/watch?v=${p.video_id}" target="_blank" rel="noopener" title="${esc(p.video_title || "Watch on YouTube")}">▶ Video</a>` : ""}<span>asked by ${who(p)} · ${ago(p.created_at)}</span>${hiddenFlag(p)}</div></li>`).join(""));
         offset += PAGE;
         more.innerHTML = rows.length > PAGE ? '<button class="btn" id="more-btn">Show more</button>' : "";
         const mb = document.getElementById("more-btn"); if (mb) mb.onclick = page;
