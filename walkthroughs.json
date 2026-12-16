@@ -1870,5 +1870,65 @@
   "t": "Multicycle paths: -start and -end",
   "m": 1,
   "from": "2027-01-16T19:00+05:30"
+ },
+ "p4-div3": {
+  "id": "hgHy5kgWxWc",
+  "t": "Clock divider by 3",
+  "m": 1,
+  "from": "2027-01-17T11:00+05:30"
+ },
+ "vh-p4-fifo": {
+  "id": "CBnJiXYL8y8",
+  "t": "Single-clock FIFO",
+  "m": 1,
+  "from": "2027-01-17T13:00+05:30"
+ },
+ "sdc-c10": {
+  "id": "h9HeeelqIPo",
+  "t": "Exception priority",
+  "m": 1,
+  "from": "2027-01-17T16:00+05:30"
+ },
+ "cov-8": {
+  "id": "KaQDpw18bCw",
+  "t": "A coverage model for APB (week 9 exercise)",
+  "m": 1,
+  "from": "2027-01-17T19:00+05:30"
+ },
+ "p4-fifo": {
+  "id": "C4djYzLQx5Q",
+  "t": "Single-clock FIFO",
+  "m": 1,
+  "from": "2027-01-18T09:00+05:30"
+ },
+ "vh-p4-afifo": {
+  "id": "ixXEAwXaSuI",
+  "t": "Dual-clock FIFO",
+  "m": 1,
+  "from": "2027-01-18T11:00+05:30"
+ },
+ "sdc-c11": {
+  "id": "6nli7eBKQ6g",
+  "t": "Merging mode constraints",
+  "m": 1,
+  "from": "2027-01-18T13:00+05:30"
+ },
+ "cov-9": {
+  "id": "IfUMcZ9qVss",
+  "t": "Coverage-driven closure",
+  "m": 1,
+  "from": "2027-01-18T16:00+05:30"
+ },
+ "p4-afifo": {
+  "id": "VPgTmNSGFeo",
+  "t": "Dual-clock FIFO",
+  "m": 1,
+  "from": "2027-01-18T19:00+05:30"
+ },
+ "vh-p4-mealy-nov": {
+  "id": "Ii434yiO7eY",
+  "t": "Mealy 101 detector, non-overlapping",
+  "m": 1,
+  "from": "2027-01-19T09:00+05:30"
  }
 }
