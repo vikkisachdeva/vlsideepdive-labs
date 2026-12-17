@@ -235,7 +235,7 @@
  },
  "sva-b4": {
   "id": "JE_wYFAAxrE",
-  "t": "Overlapping |-› and non-overlapping |=› implication",
+  "t": "Overlapping |-\u203a and non-overlapping |=\u203a implication",
   "m": 1,
   "from": "2026-11-30T19:00+05:30"
  },
@@ -661,13 +661,13 @@
  },
  "p2-dec24": {
   "id": "dUpYIMb-hfc",
-  "t": "2×4 decoder",
+  "t": "2\u00d74 decoder",
   "m": 1,
   "from": "2026-12-15T09:00+05:30"
  },
  "vh-p2-dec24": {
   "id": "motLKgAq_ZU",
-  "t": "2×4 decoder",
+  "t": "2\u00d74 decoder",
   "m": 1,
   "from": "2026-12-15T11:00+05:30"
  },
@@ -715,13 +715,13 @@
  },
  "p2-enc42": {
   "id": "1hJYPOSa_Cw",
-  "t": "4×2 encoder",
+  "t": "4\u00d72 encoder",
   "m": 1,
   "from": "2026-12-16T19:00+05:30"
  },
  "vh-p2-enc42": {
   "id": "JBrl4N2wiCE",
-  "t": "4×2 encoder",
+  "t": "4\u00d72 encoder",
   "m": 1,
   "from": "2026-12-17T09:00+05:30"
  },
@@ -745,7 +745,7 @@
  },
  "sva-s3": {
   "id": "f5nrQI3hRzA",
-  "t": "Goto [-›n] and non-consecutive [=n] repetition",
+  "t": "Goto [-\u203an] and non-consecutive [=n] repetition",
   "m": 1,
   "from": "2026-12-17T16:00+05:30"
  },
@@ -769,13 +769,13 @@
  },
  "p2-penc42": {
   "id": "IHmb2XWavtA",
-  "t": "4×2 priority encoder",
+  "t": "4\u00d72 priority encoder",
   "m": 1,
   "from": "2026-12-18T13:00+05:30"
  },
  "vh-p2-penc42": {
   "id": "0oJxThckEPw",
-  "t": "4×2 priority encoder",
+  "t": "4\u00d72 priority encoder",
   "m": 1,
   "from": "2026-12-18T16:00+05:30"
  },
@@ -1135,7 +1135,7 @@
  },
  "ws-lab15": {
   "id": "VrvBGFzEHvo",
-  "t": "ibex · STA on a RISC-V core",
+  "t": "ibex \u00b7 STA on a RISC-V core",
   "m": 1,
   "from": "2026-12-30T13:00+05:30"
  },
@@ -1930,5 +1930,65 @@
   "t": "Mealy 101 detector, non-overlapping",
   "m": 1,
   "from": "2027-01-19T09:00+05:30"
+ },
+ "sdc-c12": {
+  "id": "YIv_L4-NH3U",
+  "t": "Promoting IP constraints",
+  "m": 1,
+  "from": "2027-01-19T11:00+05:30"
+ },
+ "p4-mealy-nov": {
+  "id": "NIE1JWYnzMY",
+  "t": "Mealy 101 detector, non-overlapping",
+  "m": 1,
+  "from": "2027-01-19T13:00+05:30"
+ },
+ "vh-p4-mealy-ov": {
+  "id": "NCWA2ThGX8A",
+  "t": "Mealy 101 detector, overlapping",
+  "m": 1,
+  "from": "2027-01-19T16:00+05:30"
+ },
+ "sdc-c13": {
+  "id": "Zg2RJkKku_8",
+  "t": "I/O constraints with a virtual clock",
+  "m": 1,
+  "from": "2027-01-19T19:00+05:30"
+ },
+ "p4-moore-nov": {
+  "id": "25z-GOUxYTE",
+  "t": "Moore 101 detector, non-overlapping",
+  "m": 1,
+  "from": "2027-01-20T09:00+05:30"
+ },
+ "vh-p4-moore-nov": {
+  "id": "k9hWJHap-rw",
+  "t": "Moore 101 detector, non-overlapping",
+  "m": 1,
+  "from": "2027-01-20T11:00+05:30"
+ },
+ "sdc-c14": {
+  "id": "B1FoBB8GrR4",
+  "t": "Driving cells, loads and design rules",
+  "m": 1,
+  "from": "2027-01-20T13:00+05:30"
+ },
+ "p4-moore-ov": {
+  "id": "UGXq6Z1HddI",
+  "t": "Moore 101 detector, overlapping",
+  "m": 1,
+  "from": "2027-01-20T16:00+05:30"
+ },
+ "vh-p4-moore-ov": {
+  "id": "JIHjluZgZ_4",
+  "t": "Moore 101 detector, overlapping",
+  "m": 1,
+  "from": "2027-01-20T19:00+05:30"
+ },
+ "sdc-c15": {
+  "id": "gptBEl-8eLE",
+  "t": "Clock latency, uncertainty and transition",
+  "m": 1,
+  "from": "2027-01-21T09:00+05:30"
  }
 }
