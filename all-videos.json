@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-16T19:58:26+00:00",
+"updated": "2026-12-17T08:37:55+00:00",
 "videos": [
+{
+"id": "arddp5zm518",
+"title": "Reset across power-up | Low Power Lab Walkthrough"
+},
+{
+"id": "8ZGiTXlsiCA",
+"title": "More setup slack examples | STA Lab Walkthrough"
+},
+{
+"id": "2eVik7AR51M",
+"title": "Gate-level simulation with SDF: synchronizers and timing checks | CDC Lab Walkthrough"
+},
+{
+"id": "JBrl4N2wiCE",
+"title": "4×2 encoder | VHDL Lab Walkthrough"
+},
 {
 "id": "6QMOIsj5fVE",
 "title": "How Small Is a 3nm Transistor? Smaller Than a Virus"
