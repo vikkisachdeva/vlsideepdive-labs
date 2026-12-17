@@ -1,6 +1,14 @@
 {
-"updated": "2026-12-17T15:54:19+00:00",
+"updated": "2026-12-17T20:39:27+00:00",
 "videos": [
+{
+"id": "sVcoX8DVa6w",
+"title": "Samsung 16-Layer 3D DRAM vs SK hynix Capacitorless DRAM at IEDM 2026 | Silicon News Decoded 10"
+},
+{
+"id": "h84SKoqdkeA",
+"title": "What's Inside a Chip? Every Layer Explained, From Lid to Transistor"
+},
 {
 "id": "j-Ei3y5Ev1U",
 "title": "Pick a voltage per domain | Low Power Lab Walkthrough"

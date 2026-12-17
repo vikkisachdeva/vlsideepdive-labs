@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-17T15:54:13+00:00",
- "video_count": 849,
+ "updated": "2026-12-17T20:39:20+00:00",
+ "video_count": 853,
  "videos": [
+  {
+   "id": "sVcoX8DVa6w",
+   "title": "Samsung 16-Layer 3D DRAM vs SK hynix Capacitorless DRAM at IEDM 2026 | Silicon News Decoded 10",
+   "published": "2026-12-17T19:00:35+00:00"
+  },
+  {
+   "id": "h84SKoqdkeA",
+   "title": "What's Inside a Chip? Every Layer Explained, From Lid to Transistor",
+   "published": "2026-12-17T17:00:27+00:00"
+  },
   {
    "id": "j-Ei3y5Ev1U",
    "title": "Pick a voltage per domain | Low Power Lab Walkthrough",
    "published": "2026-12-17T15:30:13+00:00"
-  },
-  {
-   "id": "3WRnmracloY",
-   "title": "Google TPU7x vs Nvidia GB300: Up to 3.24x Tokens per Dollar on AI Agents | Silicon News Decoded 9",
-   "published": "2026-12-17T14:00:15+00:00"
-  },
-  {
-   "id": "gGdygvd6BI8",
-   "title": "BCD adder | Digital Logic Lab Walkthrough",
-   "published": "2026-12-17T13:30:23+00:00"
   }
  ]
 }
