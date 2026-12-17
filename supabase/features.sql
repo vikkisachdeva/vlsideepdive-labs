@@ -30,7 +30,9 @@ begin
   for k, v in select key, least(greatest(round((value #>> '{}')::numeric)::int, 0), 50) from jsonb_each(c) where jsonb_typeof(value) = 'number' loop
     update public.counters set n = counters.n + v where name = k;
   end loop;
-  for k in select key from jsonb_each(coalesce(l, '{}'::jsonb)) where key ~ '^[A-Za-z0-9_.-]{1,48}$' loop
+  -- The Verilog page's demo examples have no pass check, so they are not counted (Dec 17, 2026).
+  for k in select key from jsonb_each(coalesce(l, '{}'::jsonb)) where key ~ '^[A-Za-z0-9_.-]{1,48}$'
+      and key not in ('counter', 'mux', 'adder', 'fsm', 'cdc', 'fifo', 'sv') loop
     nl := nl + 1; exit when nl > 60;
     t := case when (l -> k ->> 't') = '1' then 1 else 0 end;
     s := case when (l -> k ->> 's') = '1' then 1 else 0 end;
