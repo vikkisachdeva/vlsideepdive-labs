@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-17T08:37:55+00:00",
+"updated": "2026-12-17T15:54:19+00:00",
 "videos": [
+{
+"id": "j-Ei3y5Ev1U",
+"title": "Pick a voltage per domain | Low Power Lab Walkthrough"
+},
+{
+"id": "3WRnmracloY",
+"title": "Google TPU7x vs Nvidia GB300: Up to 3.24x Tokens per Dollar on AI Agents | Silicon News Decoded 9"
+},
+{
+"id": "gGdygvd6BI8",
+"title": "BCD adder | Digital Logic Lab Walkthrough"
+},
+{
+"id": "X3iHFBvozFI",
+"title": "Advanced CDC Part 2 | Async FIFO, Gray Code & CDC Verification Deep Dive"
+},
+{
+"id": "FF0TIgUaf8I",
+"title": "How many power domains? | Low Power Lab Walkthrough"
+},
+{
+"id": "f5nrQI3hRzA",
+"title": "Goto [-›n] and non-consecutive [=n] repetition | SVA Lab Walkthrough"
+},
 {
 "id": "arddp5zm518",
 "title": "Reset across power-up | Low Power Lab Walkthrough"
