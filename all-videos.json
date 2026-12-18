@@ -1,6 +1,18 @@
 {
-"updated": "2026-12-18T14:06:17+00:00",
+"updated": "2026-12-18T19:04:05+00:00",
 "videos": [
+{
+"id": "KgzozwFMA6s",
+"title": "OpenAI Jalapeño Chip: 17x Tokens per Watt vs Nvidia Vera Rubin | Silicon News Decoded 12"
+},
+{
+"id": "7FNmCRuVLmw",
+"title": "Inside a GPU Die: What Each Part of Nvidia's H100 Chip Does"
+},
+{
+"id": "xN9Z22lvK_w",
+"title": "Switch in-rush vs wake-up time | Low Power Lab Walkthrough"
+},
 {
 "id": "cJBU0-595f4",
 "title": "Stanford & TSMC 1.5 nm Wires Beat Copper: Niobium Phosphide in Nature | Silicon News Decoded 11"
