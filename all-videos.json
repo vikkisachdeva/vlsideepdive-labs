@@ -1,6 +1,14 @@
 {
-"updated": "2026-12-17T20:39:27+00:00",
+"updated": "2026-12-18T06:48:32+00:00",
 "videos": [
+{
+"id": "7XDTF_hex4s",
+"title": "CTS settings: clustering and buffers | Physical Design Lab Walkthrough"
+},
+{
+"id": "Lowg5AXtlRw",
+"title": "Implication, if/else and solve...before | Verification Lab Walkthrough"
+},
 {
 "id": "sVcoX8DVa6w",
 "title": "Samsung 16-Layer 3D DRAM vs SK hynix Capacitorless DRAM at IEDM 2026 | Silicon News Decoded 10"
