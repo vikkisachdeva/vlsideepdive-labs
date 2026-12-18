@@ -1990,5 +1990,65 @@
   "t": "Clock latency, uncertainty and transition",
   "m": 1,
   "from": "2027-01-21T09:00+05:30"
+ },
+ "vh-d01-reg": {
+  "id": "R9f15dbrqiI",
+  "t": "Register",
+  "m": 1,
+  "from": "2027-01-21T11:00+05:30"
+ },
+ "sdc-c16": {
+  "id": "hFsKSYsWEyY",
+  "t": "Constraining clock domain crossings",
+  "m": 1,
+  "from": "2027-01-21T13:00+05:30"
+ },
+ "vh-d02-mux": {
+  "id": "_S1a8qZm814",
+  "t": "Generic multiplexer",
+  "m": 1,
+  "from": "2027-01-21T16:00+05:30"
+ },
+ "sdc-c17": {
+  "id": "pS_eVKWHFv4",
+  "t": "Write the SDC from scratch",
+  "m": 1,
+  "from": "2027-01-21T19:00+05:30"
+ },
+ "vh-d03-cnt": {
+  "id": "ZE_bky6EBQs",
+  "t": "Loadable counter",
+  "m": 1,
+  "from": "2027-01-22T09:00+05:30"
+ },
+ "sdc-c18": {
+  "id": "I0LZ3mkuBv0",
+  "t": "How much logic fits in one clock?",
+  "m": 1,
+  "from": "2027-01-22T11:00+05:30"
+ },
+ "vh-d04-ctrl": {
+  "id": "5S3MwCZQI_M",
+  "t": "Sequence controller (FSM)",
+  "m": 1,
+  "from": "2027-01-22T13:00+05:30"
+ },
+ "sdc-c19": {
+  "id": "1ESG5ip8Z6w",
+  "t": "I/O delays from datasheet numbers",
+  "m": 1,
+  "from": "2027-01-22T16:00+05:30"
+ },
+ "vh-d05-alu": {
+  "id": "xfq9qvC0HYU",
+  "t": "ALU",
+  "m": 1,
+  "from": "2027-01-22T19:00+05:30"
+ },
+ "sdc-c20": {
+  "id": "Iy9vVLn3D-c",
+  "t": "Clock interaction and a multicycle path",
+  "m": 1,
+  "from": "2027-01-23T09:00+05:30"
  }
 }
