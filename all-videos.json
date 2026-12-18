@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-18T06:48:32+00:00",
+"updated": "2026-12-18T14:06:17+00:00",
 "videos": [
+{
+"id": "cJBU0-595f4",
+"title": "Stanford & TSMC 1.5 nm Wires Beat Copper: Niobium Phosphide in Nature | Silicon News Decoded 11"
+},
+{
+"id": "V4jmkNXyfDo",
+"title": "Reconvergence in a state machine, waived by mistake | CDC Lab Walkthrough"
+},
+{
+"id": "FU8Sw6n-NF4",
+"title": "Power-gating break-even | Low Power Lab Walkthrough"
+},
+{
+"id": "0oJxThckEPw",
+"title": "4×2 priority encoder | VHDL Lab Walkthrough"
+},
+{
+"id": "OufV5bx15ug",
+"title": "DVFS operating points | Low Power Lab Walkthrough"
+},
+{
+"id": "IHmb2XWavtA",
+"title": "4×2 priority encoder | Verilog Lab Walkthrough"
+},
 {
 "id": "7XDTF_hex4s",
 "title": "CTS settings: clustering and buffers | Physical Design Lab Walkthrough"
