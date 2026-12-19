@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-19T08:22:32+00:00",
- "video_count": 870,
+ "updated": "2026-12-19T14:23:33+00:00",
+ "video_count": 876,
  "videos": [
   {
-   "id": "ssUTXLtT-Hs",
-   "title": "2-bit comparator | Digital Logic Lab Walkthrough",
-   "published": "2026-12-19T07:30:06+00:00"
+   "id": "79c3e_K4LSY",
+   "title": "KAIST Turns Chip Defects Into 4-Bit Memory: Sub-10 nm Pillars at 250°C | Silicon News Decoded 13",
+   "published": "2026-12-19T14:00:20+00:00"
   },
   {
-   "id": "7hB-D4Fb4ck",
-   "title": "throughout: a condition held for a whole sequence | SVA Lab Walkthrough",
-   "published": "2026-12-19T05:30:18+00:00"
+   "id": "FcUL26t6_cc",
+   "title": "Hold fixing after CTS | Physical Design Lab Walkthrough",
+   "published": "2026-12-19T13:30:18+00:00"
   },
   {
-   "id": "yidQsyvDtUQ",
-   "title": "CPPR | STA Lab Walkthrough",
-   "published": "2026-12-19T03:30:29+00:00"
+   "id": "loeMzsb-QPU",
+   "title": "Peak power and IR drop | Low Power Lab Walkthrough",
+   "published": "2026-12-19T12:00:07+00:00"
   }
  ]
 }

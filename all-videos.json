@@ -1,6 +1,26 @@
 {
-"updated": "2026-12-19T08:22:39+00:00",
+"updated": "2026-12-19T14:23:41+00:00",
 "videos": [
+{
+"id": "79c3e_K4LSY",
+"title": "KAIST Turns Chip Defects Into 4-Bit Memory: Sub-10 nm Pillars at 250°C | Silicon News Decoded 13"
+},
+{
+"id": "FcUL26t6_cc",
+"title": "Hold fixing after CTS | Physical Design Lab Walkthrough"
+},
+{
+"id": "loeMzsb-QPU",
+"title": "Peak power and IR drop | Low Power Lab Walkthrough"
+},
+{
+"id": "d3mWNQKvQSs",
+"title": "Array constraints: N numbers in [X:Y] adding up to Z (week 8 exercise) | Verification Lab"
+},
+{
+"id": "7QyNLc8ULN8",
+"title": "Memory low-power modes | Low Power Lab Walkthrough"
+},
 {
 "id": "ssUTXLtT-Hs",
 "title": "2-bit comparator | Digital Logic Lab Walkthrough"
