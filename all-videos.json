@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-19T14:23:41+00:00",
+"updated": "2026-12-19T19:10:55+00:00",
 "videos": [
+{
+"id": "9nhaENx_HZ0",
+"title": "Micron HBM4E: 16 Gbps Pins, 32Gb Dies and 4 Wafers per Bit, Explained | Silicon News Decoded 14"
+},
+{
+"id": "VRrEUNV1x5U",
+"title": "From Sand to Silicon Wafer: How Every Computer Chip Starts"
+},
+{
+"id": "c2PIBlWKQgQ",
+"title": "Anthropic's Claude Proved 123 Open-Source Libraries Can't Crash | Formal Verification Explained"
+},
+{
+"id": "xTXXNkd2eIA",
+"title": "Data gating: stop useless toggles | Low Power Lab Walkthrough"
+},
 {
 "id": "79c3e_K4LSY",
 "title": "KAIST Turns Chip Defects Into 4-Bit Memory: Sub-10 nm Pillars at 250°C | Silicon News Decoded 13"

@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-19T14:23:33+00:00",
- "video_count": 876,
+ "updated": "2026-12-19T19:10:48+00:00",
+ "video_count": 883,
  "videos": [
   {
-   "id": "79c3e_K4LSY",
-   "title": "KAIST Turns Chip Defects Into 4-Bit Memory: Sub-10 nm Pillars at 250°C | Silicon News Decoded 13",
-   "published": "2026-12-19T14:00:20+00:00"
+   "id": "9nhaENx_HZ0",
+   "title": "Micron HBM4E: 16 Gbps Pins, 32Gb Dies and 4 Wafers per Bit, Explained | Silicon News Decoded 14",
+   "published": "2026-12-19T19:00:19+00:00"
   },
   {
-   "id": "FcUL26t6_cc",
-   "title": "Hold fixing after CTS | Physical Design Lab Walkthrough",
-   "published": "2026-12-19T13:30:18+00:00"
+   "id": "VRrEUNV1x5U",
+   "title": "From Sand to Silicon Wafer: How Every Computer Chip Starts",
+   "published": "2026-12-19T16:00:11+00:00"
   },
   {
-   "id": "loeMzsb-QPU",
-   "title": "Peak power and IR drop | Low Power Lab Walkthrough",
-   "published": "2026-12-19T12:00:07+00:00"
+   "id": "c2PIBlWKQgQ",
+   "title": "Anthropic's Claude Proved 123 Open-Source Libraries Can't Crash | Formal Verification Explained",
+   "published": "2026-12-19T15:40:19+00:00"
   }
  ]
 }
