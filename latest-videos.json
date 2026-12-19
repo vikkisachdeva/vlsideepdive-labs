@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-18T19:03:58+00:00",
- "video_count": 867,
+ "updated": "2026-12-19T08:22:32+00:00",
+ "video_count": 870,
  "videos": [
   {
-   "id": "KgzozwFMA6s",
-   "title": "OpenAI Jalapeño Chip: 17x Tokens per Watt vs Nvidia Vera Rubin | Silicon News Decoded 12",
-   "published": "2026-12-18T19:00:01+00:00"
+   "id": "ssUTXLtT-Hs",
+   "title": "2-bit comparator | Digital Logic Lab Walkthrough",
+   "published": "2026-12-19T07:30:06+00:00"
   },
   {
-   "id": "7FNmCRuVLmw",
-   "title": "Inside a GPU Die: What Each Part of Nvidia's H100 Chip Does",
-   "published": "2026-12-18T17:00:24+00:00"
+   "id": "7hB-D4Fb4ck",
+   "title": "throughout: a condition held for a whole sequence | SVA Lab Walkthrough",
+   "published": "2026-12-19T05:30:18+00:00"
   },
   {
-   "id": "xN9Z22lvK_w",
-   "title": "Switch in-rush vs wake-up time | Low Power Lab Walkthrough",
-   "published": "2026-12-18T15:30:37+00:00"
+   "id": "yidQsyvDtUQ",
+   "title": "CPPR | STA Lab Walkthrough",
+   "published": "2026-12-19T03:30:29+00:00"
   }
  ]
 }

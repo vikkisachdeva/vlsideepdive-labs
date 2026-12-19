@@ -1,6 +1,18 @@
 {
-"updated": "2026-12-18T19:04:05+00:00",
+"updated": "2026-12-19T08:22:39+00:00",
 "videos": [
+{
+"id": "ssUTXLtT-Hs",
+"title": "2-bit comparator | Digital Logic Lab Walkthrough"
+},
+{
+"id": "7hB-D4Fb4ck",
+"title": "throughout: a condition held for a whole sequence | SVA Lab Walkthrough"
+},
+{
+"id": "yidQsyvDtUQ",
+"title": "CPPR | STA Lab Walkthrough"
+},
 {
 "id": "KgzozwFMA6s",
 "title": "OpenAI Jalapeño Chip: 17x Tokens per Watt vs Nvidia Vera Rubin | Silicon News Decoded 12"
