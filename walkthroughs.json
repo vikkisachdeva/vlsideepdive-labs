@@ -2050,5 +2050,65 @@
   "t": "Clock interaction and a multicycle path",
   "m": 1,
   "from": "2027-01-23T09:00+05:30"
+ },
+ "vh-d06-memtb": {
+  "id": "PoucxG8U3po",
+  "t": "Memory testbench with procedures",
+  "m": 1,
+  "from": "2027-01-23T11:00+05:30"
+ },
+ "sdc-c21": {
+  "id": "sCcOsVy26J4",
+  "t": "Real design: constrain a whole SoC",
+  "m": 1,
+  "from": "2027-01-23T13:00+05:30"
+ },
+ "vh-d07-struct": {
+  "id": "Kp-_3wI46vQ",
+  "t": "Bundling a bus with a record",
+  "m": 1,
+  "from": "2027-01-23T16:00+05:30"
+ },
+ "ver-v1": {
+  "id": "Dux-8utSmO4",
+  "t": "Same-clock MCP: the assertion holds",
+  "m": 1,
+  "from": "2027-01-23T19:00+05:30"
+ },
+ "vh-d08-cpu": {
+  "id": "wceoEgpdwwo",
+  "t": "VeriRISC CPU",
+  "m": 1,
+  "from": "2027-01-24T09:00+05:30"
+ },
+ "ver-v2": {
+  "id": "Q19UbuZF8bE",
+  "t": "Same-clock MCP: the SDC promises more than the design gives",
+  "m": 1,
+  "from": "2027-01-24T11:00+05:30"
+ },
+ "vh-d09-johnson": {
+  "id": "zeFmJZ3vuiY",
+  "t": "Johnson counter",
+  "m": 1,
+  "from": "2027-01-24T13:00+05:30"
+ },
+ "ver-v3": {
+  "id": "QOSaxKBmuKU",
+  "t": "Slow to fast MCP (-end): the assertion holds",
+  "m": 1,
+  "from": "2027-01-24T16:00+05:30"
+ },
+ "vh-d10-gen": {
+  "id": "tH-bSLnjmTU",
+  "t": "Ripple-carry adder with generate",
+  "m": 1,
+  "from": "2027-01-24T19:00+05:30"
+ },
+ "ver-v4": {
+  "id": "_j7d4LTUhns",
+  "t": "Slow to fast MCP: captured too early",
+  "m": 1,
+  "from": "2027-01-25T09:00+05:30"
  }
 }
