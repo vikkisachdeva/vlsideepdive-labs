@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-20T06:39:59+00:00",
- "video_count": 889,
+ "updated": "2026-12-20T13:34:55+00:00",
+ "video_count": 894,
  "videos": [
   {
-   "id": "HmG9SWXF7YY",
-   "title": "4-bit comparator | VHDL Lab Walkthrough",
-   "published": "2026-12-20T05:30:15+00:00"
+   "id": "GQAaS2RuST4",
+   "title": "within and intersect: windows and lengths | SVA Lab Walkthrough",
+   "published": "2026-12-20T13:30:35+00:00"
   },
   {
-   "id": "y9a8tZEeA3c",
-   "title": "OpenAI’s AI Wrote Kernels for Etched’s Chip: 97% of Roofline in 28 Hours | Chip Builders 1",
-   "published": "2026-12-20T04:04:26+00:00"
+   "id": "jonnYY86WpE",
+   "title": "Where clock gating pays | Low Power Lab Walkthrough",
+   "published": "2026-12-20T12:00:29+00:00"
   },
   {
-   "id": "b4rzqB9iipU",
-   "title": "4-bit comparator | Verilog Lab Walkthrough",
-   "published": "2026-12-20T03:30:13+00:00"
+   "id": "9Q0oa8P0TE4",
+   "title": "Timing ECO | STA Lab Walkthrough",
+   "published": "2026-12-20T10:30:36+00:00"
   }
  ]
 }

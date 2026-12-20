@@ -1,6 +1,26 @@
 {
-"updated": "2026-12-20T06:40:05+00:00",
+"updated": "2026-12-20T13:35:03+00:00",
 "videos": [
+{
+"id": "GQAaS2RuST4",
+"title": "within and intersect: windows and lengths | SVA Lab Walkthrough"
+},
+{
+"id": "jonnYY86WpE",
+"title": "Where clock gating pays | Low Power Lab Walkthrough"
+},
+{
+"id": "9Q0oa8P0TE4",
+"title": "Timing ECO | STA Lab Walkthrough"
+},
+{
+"id": "5MEh4GTP034",
+"title": "Clock gating with ICG cells | Low Power Lab Walkthrough"
+},
+{
+"id": "AFeQKpKGR7A",
+"title": "Fixing reconvergence: one control crosses, the rest is qualified data | CDC Lab Walkthrough"
+},
 {
 "id": "HmG9SWXF7YY",
 "title": "4-bit comparator | VHDL Lab Walkthrough"
