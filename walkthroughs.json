@@ -235,7 +235,7 @@
  },
  "sva-b4": {
   "id": "JE_wYFAAxrE",
-  "t": "Overlapping |-\u203a and non-overlapping |=\u203a implication",
+  "t": "Overlapping |-› and non-overlapping |=› implication",
   "m": 1,
   "from": "2026-11-30T19:00+05:30"
  },
@@ -661,13 +661,13 @@
  },
  "p2-dec24": {
   "id": "dUpYIMb-hfc",
-  "t": "2\u00d74 decoder",
+  "t": "2×4 decoder",
   "m": 1,
   "from": "2026-12-15T09:00+05:30"
  },
  "vh-p2-dec24": {
   "id": "motLKgAq_ZU",
-  "t": "2\u00d74 decoder",
+  "t": "2×4 decoder",
   "m": 1,
   "from": "2026-12-15T11:00+05:30"
  },
@@ -715,13 +715,13 @@
  },
  "p2-enc42": {
   "id": "1hJYPOSa_Cw",
-  "t": "4\u00d72 encoder",
+  "t": "4×2 encoder",
   "m": 1,
   "from": "2026-12-16T19:00+05:30"
  },
  "vh-p2-enc42": {
   "id": "JBrl4N2wiCE",
-  "t": "4\u00d72 encoder",
+  "t": "4×2 encoder",
   "m": 1,
   "from": "2026-12-17T09:00+05:30"
  },
@@ -745,7 +745,7 @@
  },
  "sva-s3": {
   "id": "f5nrQI3hRzA",
-  "t": "Goto [-\u203an] and non-consecutive [=n] repetition",
+  "t": "Goto [-›n] and non-consecutive [=n] repetition",
   "m": 1,
   "from": "2026-12-17T16:00+05:30"
  },
@@ -769,13 +769,13 @@
  },
  "p2-penc42": {
   "id": "IHmb2XWavtA",
-  "t": "4\u00d72 priority encoder",
+  "t": "4×2 priority encoder",
   "m": 1,
   "from": "2026-12-18T13:00+05:30"
  },
  "vh-p2-penc42": {
   "id": "0oJxThckEPw",
-  "t": "4\u00d72 priority encoder",
+  "t": "4×2 priority encoder",
   "m": 1,
   "from": "2026-12-18T16:00+05:30"
  },
@@ -1135,7 +1135,7 @@
  },
  "ws-lab15": {
   "id": "VrvBGFzEHvo",
-  "t": "ibex \u00b7 STA on a RISC-V core",
+  "t": "ibex · STA on a RISC-V core",
   "m": 1,
   "from": "2026-12-30T13:00+05:30"
  },
@@ -2110,5 +2110,65 @@
   "t": "Slow to fast MCP: captured too early",
   "m": 1,
   "from": "2027-01-25T09:00+05:30"
+ },
+ "vh-d11-dpram": {
+  "id": "Vd185Eih6ck",
+  "t": "Dual-port RAM",
+  "m": 1,
+  "from": "2027-01-25T11:00+05:30"
+ },
+ "ver-v5": {
+  "id": "q853KUFhm1Q",
+  "t": "Fast to slow MCP (-start): the assertion holds",
+  "m": 1,
+  "from": "2027-01-25T13:00+05:30"
+ },
+ "vh-d12-uart": {
+  "id": "DlWP9N7mPLw",
+  "t": "UART transmitter",
+  "m": 1,
+  "from": "2027-01-25T16:00+05:30"
+ },
+ "ver-v6": {
+  "id": "qby0uI8qGBk",
+  "t": "Fast to slow MCP: launched one cycle late",
+  "m": 1,
+  "from": "2027-01-25T19:00+05:30"
+ },
+ "ver-v7": {
+  "id": "gg3W10oGJi0",
+  "t": "MCP made safe by clock gating",
+  "m": 1,
+  "from": "2027-01-26T09:00+05:30"
+ },
+ "ver-v8": {
+  "id": "3y_tXa2ksgQ",
+  "t": "Clock gating MCP broken by burst mode",
+  "m": 1,
+  "from": "2027-01-26T11:00+05:30"
+ },
+ "ver-v9": {
+  "id": "G-fXN3K6tWQ",
+  "t": "Logically exclusive clocks through a clock mux",
+  "m": 1,
+  "from": "2027-01-26T13:00+05:30"
+ },
+ "ver-v10": {
+  "id": "-MrVUP93_Mo",
+  "t": "Logically exclusive by mistake: a real crossing disappears",
+  "m": 1,
+  "from": "2027-01-26T16:00+05:30"
+ },
+ "ver-v11": {
+  "id": "lMHz3GpUa3g",
+  "t": "Physically exclusive clocks on one port",
+  "m": 1,
+  "from": "2027-01-26T19:00+05:30"
+ },
+ "ver-v12": {
+  "id": "GLXSNMoi9o4",
+  "t": "Physically exclusive by mistake: online BIST",
+  "m": 1,
+  "from": "2027-01-27T09:00+05:30"
  }
 }
