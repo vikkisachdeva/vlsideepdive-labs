@@ -1,6 +1,26 @@
 {
-"updated": "2026-12-20T13:35:03+00:00",
+"updated": "2026-12-20T18:39:19+00:00",
 "videos": [
+{
+"id": "eFGqSMy89lE",
+"title": "imec, Samsung & ASML: Curved 18 nm Chip Wiring in One High-NA EUV Shot | Chip Builders 2"
+},
+{
+"id": "jWP711bNsxE",
+"title": "How One Wafer Becomes Hundreds of Chips (Testing, Dicing, Picking)"
+},
+{
+"id": "sp69cwNup-Y",
+"title": "Meta Muse Glimmer 1.5: 30B Open Model, 1M-Token Context on One GPU | AI News Decoded 2"
+},
+{
+"id": "ozblF-WSxsA",
+"title": "Operand isolation | Low Power Lab Walkthrough"
+},
+{
+"id": "z23zdiNq_RM",
+"title": "Intel Germanium Transistors: 3x Faster Holes, Sub-1 nm Gate at IEDM 2026 | Silicon News Decoded 15"
+},
 {
 "id": "GQAaS2RuST4",
 "title": "within and intersect: windows and lengths | SVA Lab Walkthrough"
