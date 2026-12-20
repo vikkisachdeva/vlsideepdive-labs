@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-19T19:10:48+00:00",
- "video_count": 883,
+ "updated": "2026-12-20T06:39:59+00:00",
+ "video_count": 889,
  "videos": [
   {
-   "id": "9nhaENx_HZ0",
-   "title": "Micron HBM4E: 16 Gbps Pins, 32Gb Dies and 4 Wafers per Bit, Explained | Silicon News Decoded 14",
-   "published": "2026-12-19T19:00:19+00:00"
+   "id": "HmG9SWXF7YY",
+   "title": "4-bit comparator | VHDL Lab Walkthrough",
+   "published": "2026-12-20T05:30:15+00:00"
   },
   {
-   "id": "VRrEUNV1x5U",
-   "title": "From Sand to Silicon Wafer: How Every Computer Chip Starts",
-   "published": "2026-12-19T16:00:11+00:00"
+   "id": "y9a8tZEeA3c",
+   "title": "OpenAI’s AI Wrote Kernels for Etched’s Chip: 97% of Roofline in 28 Hours | Chip Builders 1",
+   "published": "2026-12-20T04:04:26+00:00"
   },
   {
-   "id": "c2PIBlWKQgQ",
-   "title": "Anthropic's Claude Proved 123 Open-Source Libraries Can't Crash | Formal Verification Explained",
-   "published": "2026-12-19T15:40:19+00:00"
+   "id": "b4rzqB9iipU",
+   "title": "4-bit comparator | Verilog Lab Walkthrough",
+   "published": "2026-12-20T03:30:13+00:00"
   }
  ]
 }
