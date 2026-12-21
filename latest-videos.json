@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-20T22:35:43+00:00",
- "video_count": 907,
+ "updated": "2026-12-21T09:22:25+00:00",
+ "video_count": 911,
  "videos": [
   {
-   "id": "qOHRxi1nUNM",
-   "title": "OpenAI GPT-Live-1.2: ChatGPT Voice Now Sees, 41 Voices in 11 Languages | AI News Decoded 3",
-   "published": "2026-12-20T22:00:05+00:00"
+   "id": "LsIYoVh8ZKg",
+   "title": "Bus encoding: Gray code | Low Power Lab Walkthrough",
+   "published": "2026-12-21T08:30:00+00:00"
   },
   {
-   "id": "7kmSgCeRWAE",
-   "title": "TSMC Universal MRAM: Sub-10 ns Writes in a 128 Mb Chip at IEDM 2026 | Silicon News Decoded 16",
-   "published": "2026-12-20T19:00:10+00:00"
+   "id": "F-1_-eTCsHI",
+   "title": "Global routing and congestion | Physical Design Lab Walkthrough",
+   "published": "2026-12-21T07:30:13+00:00"
   },
   {
-   "id": "eFGqSMy89lE",
-   "title": "imec, Samsung & ASML: Curved 18 nm Chip Wiring in One High-NA EUV Shot | Chip Builders 2",
-   "published": "2026-12-20T18:00:16+00:00"
+   "id": "kwgNkOdNBs0",
+   "title": "Inline constraints, modes, pre/post_randomize and soft | Verification Lab Walkthrough",
+   "published": "2026-12-21T05:30:22+00:00"
   }
  ]
 }
