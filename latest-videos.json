@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-21T09:22:25+00:00",
- "video_count": 911,
+ "updated": "2026-12-21T19:17:22+00:00",
+ "video_count": 924,
  "videos": [
   {
-   "id": "LsIYoVh8ZKg",
-   "title": "Bus encoding: Gray code | Low Power Lab Walkthrough",
-   "published": "2026-12-21T08:30:00+00:00"
+   "id": "qdErUOVLhKM",
+   "title": "imec 40 nm Gate-Oxide FinFET Blocks 30 V for 3D NAND Flash at IEDM 2026 | Silicon News Decoded 18",
+   "published": "2026-12-21T19:00:18+00:00"
   },
   {
-   "id": "F-1_-eTCsHI",
-   "title": "Global routing and congestion | Physical Design Lab Walkthrough",
-   "published": "2026-12-21T07:30:13+00:00"
+   "id": "kXxXprKPTT8",
+   "title": "EUV Lithography Explained: How Chips Are Printed With Light",
+   "published": "2026-12-21T17:00:11+00:00"
   },
   {
-   "id": "kwgNkOdNBs0",
-   "title": "Inline constraints, modes, pre/post_randomize and soft | Verification Lab Walkthrough",
-   "published": "2026-12-21T05:30:22+00:00"
+   "id": "EE_B_aczYFc",
+   "title": "Glitch power: balance the logic | Low Power Lab Walkthrough",
+   "published": "2026-12-21T15:30:28+00:00"
   }
  ]
 }

@@ -1,6 +1,42 @@
 {
-"updated": "2026-12-21T09:22:32+00:00",
+"updated": "2026-12-21T19:17:32+00:00",
 "videos": [
+{
+"id": "qdErUOVLhKM",
+"title": "imec 40 nm Gate-Oxide FinFET Blocks 30 V for 3D NAND Flash at IEDM 2026 | Silicon News Decoded 18"
+},
+{
+"id": "kXxXprKPTT8",
+"title": "EUV Lithography Explained: How Chips Are Printed With Light"
+},
+{
+"id": "EE_B_aczYFc",
+"title": "Glitch power: balance the logic | Low Power Lab Walkthrough"
+},
+{
+"id": "yYrglz7o6VE",
+"title": "Nvidia Cascade-3: 30B Open Coding Model, 3B Active, 85.3 on Terminal Bench | AI News Decoded 4"
+},
+{
+"id": "TEbWmo6oWFo",
+"title": "CEA-Leti & ST Bond GaN RF Chips onto 300 mm Silicon at 10 µm Pitch | Silicon News Decoded 17"
+},
+{
+"id": "WOFWf-UtdKU",
+"title": "8-bit barrel shifter | VHDL Lab Walkthrough"
+},
+{
+"id": "VgEe7ajqrXQ",
+"title": "Async FIFO Constraints for VLSI Interviews | CDC-STA Deep Dive"
+},
+{
+"id": "LTROugYqTwM",
+"title": "Multi-Vt and memory bank gating | Low Power Lab Walkthrough"
+},
+{
+"id": "WCPY_R7NwR0",
+"title": "8-bit barrel shifter | Verilog Lab Walkthrough"
+},
 {
 "id": "LsIYoVh8ZKg",
 "title": "Bus encoding: Gray code | Low Power Lab Walkthrough"
