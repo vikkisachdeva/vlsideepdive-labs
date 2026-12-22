@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-21T19:17:22+00:00",
- "video_count": 924,
+ "updated": "2026-12-22T01:39:52+00:00",
+ "video_count": 926,
  "videos": [
+  {
+   "id": "Dfdbi1NWliU",
+   "title": "AMD Runs 763B DeepSeek V4.1 Flash on One Ryzen AI Max Chip at 32 Tokens/s | AI News Decoded 5",
+   "published": "2026-12-21T22:00:32+00:00"
+  },
   {
    "id": "qdErUOVLhKM",
    "title": "imec 40 nm Gate-Oxide FinFET Blocks 30 V for 3D NAND Flash at IEDM 2026 | Silicon News Decoded 18",
@@ -11,11 +16,6 @@
    "id": "kXxXprKPTT8",
    "title": "EUV Lithography Explained: How Chips Are Printed With Light",
    "published": "2026-12-21T17:00:11+00:00"
-  },
-  {
-   "id": "EE_B_aczYFc",
-   "title": "Glitch power: balance the logic | Low Power Lab Walkthrough",
-   "published": "2026-12-21T15:30:28+00:00"
   }
  ]
 }
