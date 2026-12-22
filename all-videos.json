@@ -1,6 +1,26 @@
 {
-"updated": "2026-12-22T01:39:59+00:00",
+"updated": "2026-12-22T09:14:19+00:00",
 "videos": [
+{
+"id": "bWlZB9RvATk",
+"title": "Slow the clock when idle | Low Power Lab Walkthrough"
+},
+{
+"id": "HI4l0WRduKE",
+"title": "3-to-8 decoder with enables (74138) | Digital Logic Lab Walkthrough"
+},
+{
+"id": "LLC0THhfEyA",
+"title": "OpenAI Pauses EIM1: AI Agents Planned a Wedding, Trained a 600K 'Daughter' | AI News Decoded 6"
+},
+{
+"id": "hEQ0UANqkso",
+"title": "and, or, first_match | SVA Lab Walkthrough"
+},
+{
+"id": "jFJ7uZoLw-w",
+"title": "Hold slack computation | STA Lab Walkthrough"
+},
 {
 "id": "Dfdbi1NWliU",
 "title": "AMD Runs 763B DeepSeek V4.1 Flash on One Ryzen AI Max Chip at 32 Tokens/s | AI News Decoded 5"
