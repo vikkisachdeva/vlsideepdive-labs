@@ -1,6 +1,26 @@
 {
-"updated": "2026-12-22T16:59:49+00:00",
+"updated": "2026-12-22T22:13:20+00:00",
 "videos": [
+{
+"id": "M4AJ1NyFI_0",
+"title": "Anthropic Claude Opus 5.6: 57.6% on FrontierCode 2.0, Same Price as 5.5 | AI News Decoded 8"
+},
+{
+"id": "KFYxOjBPULs",
+"title": "Sony Stacked Image Sensor: 2 Logic Chips at 6 µm Pitch, 3x Parallel ADC | Silicon News Decoded 20"
+},
+{
+"id": "v2A8jkVuXUk",
+"title": "ST Buys PICadvanced: Lasers for AWS and Optical Chips for AI Data Centres | Chip Builders 4"
+},
+{
+"id": "LPAEWcTvGvg",
+"title": "This Week in Chips: OpenAI Jalapeño 17x vs Rubin, Google TPU7x 3.24x, TSMC A14 SRAM | Dec 13–19 2026"
+},
+{
+"id": "ganYbjWrpKQ",
+"title": "Why Chips Are Made in Clean Rooms: A Million Times Cleaner Than Outside Air"
+},
 {
 "id": "fnzKDixVxh8",
 "title": "OpenAI GPT-Ada Designs a 64-Bit RISC-V CPU: 5x Reference Core Throughput | AI News Decoded 7"
