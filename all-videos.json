@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-22T09:14:19+00:00",
+"updated": "2026-12-22T16:59:49+00:00",
 "videos": [
+{
+"id": "fnzKDixVxh8",
+"title": "OpenAI GPT-Ada Designs a 64-Bit RISC-V CPU: 5x Reference Core Throughput | AI News Decoded 7"
+},
+{
+"id": "AuoGze-IU98",
+"title": "KAIST 3D Chip Power: GaN Switches + 138 fF/µm² Capacitors Run 33°C Cooler | Silicon News Decoded 19"
+},
+{
+"id": "rXgwO6g29G8",
+"title": "Detailed routing | Physical Design Lab Walkthrough"
+},
+{
+"id": "lp6gfw9QraY",
+"title": "Capstone: write the whole UPF | Low Power Lab Walkthrough"
+},
+{
+"id": "J1oSD48jIoY",
+"title": "NXP Quantum-Safe Chips: 50x Bigger Signatures, Secure Boot in 17 ms | Chip Builders 3"
+},
+{
+"id": "v5_MdYnYFWk",
+"title": "Packages and system tasks: counting up or down (week 9 exercise) | Verification Lab Walkthrough"
+},
 {
 "id": "bWlZB9RvATk",
 "title": "Slow the clock when idle | Low Power Lab Walkthrough"

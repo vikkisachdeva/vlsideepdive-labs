@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-22T09:14:13+00:00",
- "video_count": 932,
+ "updated": "2026-12-22T16:59:40+00:00",
+ "video_count": 941,
  "videos": [
   {
-   "id": "bWlZB9RvATk",
-   "title": "Slow the clock when idle | Low Power Lab Walkthrough",
-   "published": "2026-12-22T08:30:11+00:00"
+   "id": "fnzKDixVxh8",
+   "title": "OpenAI GPT-Ada Designs a 64-Bit RISC-V CPU: 5x Reference Core Throughput | AI News Decoded 7",
+   "published": "2026-12-22T15:30:06+00:00"
   },
   {
-   "id": "HI4l0WRduKE",
-   "title": "3-to-8 decoder with enables (74138) | Digital Logic Lab Walkthrough",
-   "published": "2026-12-22T07:30:28+00:00"
+   "id": "AuoGze-IU98",
+   "title": "KAIST 3D Chip Power: GaN Switches + 138 fF/µm² Capacitors Run 33°C Cooler | Silicon News Decoded 19",
+   "published": "2026-12-22T14:00:20+00:00"
   },
   {
-   "id": "LLC0THhfEyA",
-   "title": "OpenAI Pauses EIM1: AI Agents Planned a Wedding, Trained a 600K 'Daughter' | AI News Decoded 6",
-   "published": "2026-12-22T07:26:48+00:00"
+   "id": "rXgwO6g29G8",
+   "title": "Detailed routing | Physical Design Lab Walkthrough",
+   "published": "2026-12-22T13:30:33+00:00"
   }
  ]
 }
