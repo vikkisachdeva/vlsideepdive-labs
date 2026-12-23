@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-23T10:30:31+00:00",
+"updated": "2026-12-23T17:59:49+00:00",
 "videos": [
+{
+"id": "axT3qNzbGV4",
+"title": "How AI Chips Stack 16 Memory Chips in Under a Millimeter (HBM Explained)"
+},
+{
+"id": "4A1lQQgt2r8",
+"title": "Mistral 5 Flash Scores 42/42 on Olympiad Math for Under $1, Explained | AI News Decoded 9"
+},
+{
+"id": "ei0oCH5k364",
+"title": "Congress Passes Biggest Chip Export Package 331-0: 5 Bills Explained | Silicon News Decoded 23"
+},
+{
+"id": "5pzV6bgYhmQ",
+"title": "Intel Crescent Island: 160 GB AI Chip, 2 Million+ Reported Commitments | Silicon News Decoded 21"
+},
+{
+"id": "32pCj_ZwMyg",
+"title": "Full adder from a decoder | Digital Logic Lab Walkthrough"
+},
+{
+"id": "DcqpFy8-Vlc",
+"title": "Named sequences, arguments and .triggered | SVA Lab Walkthrough"
+},
 {
 "id": "D_QmPCexbv8",
 "title": "Multiple modes | STA Lab Walkthrough"
@@ -218,124 +242,12 @@
 "title": "KAIST Turns Chip Defects Into 4-Bit Memory: Sub-10 nm Pillars at 250°C | Silicon News Decoded 13"
 },
 {
-"id": "FcUL26t6_cc",
-"title": "Hold fixing after CTS | Physical Design Lab Walkthrough"
-},
-{
-"id": "loeMzsb-QPU",
-"title": "Peak power and IR drop | Low Power Lab Walkthrough"
-},
-{
-"id": "d3mWNQKvQSs",
-"title": "Array constraints: N numbers in [X:Y] adding up to Z (week 8 exercise) | Verification Lab"
-},
-{
-"id": "7QyNLc8ULN8",
-"title": "Memory low-power modes | Low Power Lab Walkthrough"
-},
-{
-"id": "ssUTXLtT-Hs",
-"title": "2-bit comparator | Digital Logic Lab Walkthrough"
-},
-{
-"id": "7hB-D4Fb4ck",
-"title": "throughout: a condition held for a whole sequence | SVA Lab Walkthrough"
-},
-{
-"id": "yidQsyvDtUQ",
-"title": "CPPR | STA Lab Walkthrough"
-},
-{
-"id": "KgzozwFMA6s",
-"title": "OpenAI Jalapeño Chip: 17x Tokens per Watt vs Nvidia Vera Rubin | Silicon News Decoded 12"
-},
-{
 "id": "7FNmCRuVLmw",
 "title": "Inside a GPU Die: What Each Part of Nvidia's H100 Chip Does"
 },
 {
 "id": "xN9Z22lvK_w",
 "title": "Switch in-rush vs wake-up time | Low Power Lab Walkthrough"
-},
-{
-"id": "cJBU0-595f4",
-"title": "Stanford & TSMC 1.5 nm Wires Beat Copper: Niobium Phosphide in Nature | Silicon News Decoded 11"
-},
-{
-"id": "V4jmkNXyfDo",
-"title": "Reconvergence in a state machine, waived by mistake | CDC Lab Walkthrough"
-},
-{
-"id": "FU8Sw6n-NF4",
-"title": "Power-gating break-even | Low Power Lab Walkthrough"
-},
-{
-"id": "0oJxThckEPw",
-"title": "4×2 priority encoder | VHDL Lab Walkthrough"
-},
-{
-"id": "OufV5bx15ug",
-"title": "DVFS operating points | Low Power Lab Walkthrough"
-},
-{
-"id": "IHmb2XWavtA",
-"title": "4×2 priority encoder | Verilog Lab Walkthrough"
-},
-{
-"id": "7XDTF_hex4s",
-"title": "CTS settings: clustering and buffers | Physical Design Lab Walkthrough"
-},
-{
-"id": "Lowg5AXtlRw",
-"title": "Implication, if/else and solve...before | Verification Lab Walkthrough"
-},
-{
-"id": "sVcoX8DVa6w",
-"title": "Samsung 16-Layer 3D DRAM vs SK hynix Capacitorless DRAM at IEDM 2026 | Silicon News Decoded 10"
-},
-{
-"id": "h84SKoqdkeA",
-"title": "What's Inside a Chip? Every Layer Explained, From Lid to Transistor"
-},
-{
-"id": "j-Ei3y5Ev1U",
-"title": "Pick a voltage per domain | Low Power Lab Walkthrough"
-},
-{
-"id": "3WRnmracloY",
-"title": "Google TPU7x vs Nvidia GB300: Up to 3.24x Tokens per Dollar on AI Agents | Silicon News Decoded 9"
-},
-{
-"id": "gGdygvd6BI8",
-"title": "BCD adder | Digital Logic Lab Walkthrough"
-},
-{
-"id": "X3iHFBvozFI",
-"title": "Advanced CDC Part 2 | Async FIFO, Gray Code & CDC Verification Deep Dive"
-},
-{
-"id": "FF0TIgUaf8I",
-"title": "How many power domains? | Low Power Lab Walkthrough"
-},
-{
-"id": "f5nrQI3hRzA",
-"title": "Goto [-›n] and non-consecutive [=n] repetition | SVA Lab Walkthrough"
-},
-{
-"id": "arddp5zm518",
-"title": "Reset across power-up | Low Power Lab Walkthrough"
-},
-{
-"id": "8ZGiTXlsiCA",
-"title": "More setup slack examples | STA Lab Walkthrough"
-},
-{
-"id": "2eVik7AR51M",
-"title": "Gate-level simulation with SDF: synchronizers and timing checks | CDC Lab Walkthrough"
-},
-{
-"id": "JBrl4N2wiCE",
-"title": "4×2 encoder | VHDL Lab Walkthrough"
 },
 {
 "id": "6QMOIsj5fVE",

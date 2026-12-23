@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-23T10:30:23+00:00",
- "video_count": 953,
+ "updated": "2026-12-23T17:59:39+00:00",
+ "video_count": 963,
  "videos": [
   {
-   "id": "D_QmPCexbv8",
-   "title": "Multiple modes | STA Lab Walkthrough",
-   "published": "2026-12-23T07:30:30+00:00"
+   "id": "axT3qNzbGV4",
+   "title": "How AI Chips Stack 16 Memory Chips in Under a Millimeter (HBM Explained)",
+   "published": "2026-12-23T17:00:06+00:00"
   },
   {
-   "id": "Sv1recIHCVI",
-   "title": "ALU | VHDL Lab Walkthrough",
-   "published": "2026-12-23T05:30:26+00:00"
+   "id": "4A1lQQgt2r8",
+   "title": "Mistral 5 Flash Scores 42/42 on Olympiad Math for Under $1, Explained | AI News Decoded 9",
+   "published": "2026-12-23T15:30:15+00:00"
   },
   {
-   "id": "8axdT-qGCwQ",
-   "title": "ALU | Verilog Lab Walkthrough",
-   "published": "2026-12-23T03:30:13+00:00"
+   "id": "ei0oCH5k364",
+   "title": "Congress Passes Biggest Chip Export Package 331-0: 5 Bills Explained | Silicon News Decoded 23",
+   "published": "2026-12-23T14:29:35+00:00"
   }
  ]
 }
