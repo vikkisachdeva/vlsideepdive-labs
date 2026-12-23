@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-23T17:59:39+00:00",
- "video_count": 963,
+ "updated": "2026-12-23T23:17:31+00:00",
+ "video_count": 969,
  "videos": [
   {
-   "id": "axT3qNzbGV4",
-   "title": "How AI Chips Stack 16 Memory Chips in Under a Millimeter (HBM Explained)",
-   "published": "2026-12-23T17:00:06+00:00"
+   "id": "y-nKJhvcw6g",
+   "title": "Google DeepMind Security Agent: 4x Fewer Attacks on AI Agents, Explained | AI News Decoded 10",
+   "published": "2026-12-23T22:00:29+00:00"
   },
   {
-   "id": "4A1lQQgt2r8",
-   "title": "Mistral 5 Flash Scores 42/42 on Olympiad Math for Under $1, Explained | AI News Decoded 9",
-   "published": "2026-12-23T15:30:15+00:00"
+   "id": "BqCvSwoIrcM",
+   "title": "TSMC 3D DRAM on Logic: 115x Memory Bandwidth by 2029, Explained | Silicon News Decoded 22",
+   "published": "2026-12-23T19:00:13+00:00"
   },
   {
-   "id": "ei0oCH5k364",
-   "title": "Congress Passes Biggest Chip Export Package 331-0: 5 Bills Explained | Silicon News Decoded 23",
-   "published": "2026-12-23T14:29:35+00:00"
+   "id": "s26Qe5aQgNQ",
+   "title": "Mirafra Ramanujan: 22 nm Arm + RISC-V SoC Works on First Silicon | Chip Builders 5",
+   "published": "2026-12-23T18:00:31+00:00"
   }
  ]
 }
