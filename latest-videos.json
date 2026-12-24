@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-24T11:44:58+00:00",
- "video_count": 973,
+ "updated": "2026-12-24T18:59:15+00:00",
+ "video_count": 983,
  "videos": [
   {
-   "id": "mdXY1StNspw",
-   "title": "D latch | VHDL Lab Walkthrough",
-   "published": "2026-12-24T10:30:28+00:00"
+   "id": "roZ1f3JPNk4",
+   "title": "wafer.space Run 2 Chips Arrive: 1,000 Custom 180 nm Chips for $7,000 | Chip Builders 6",
+   "published": "2026-12-24T18:00:35+00:00"
   },
   {
-   "id": "tnyODimAQQs",
-   "title": "D latch | Verilog Lab Walkthrough",
-   "published": "2026-12-24T07:30:06+00:00"
+   "id": "TjwO5VoYfoA",
+   "title": "Chiplets Explained: Why Chips Are Now Built Like LEGO",
+   "published": "2026-12-24T17:00:20+00:00"
   },
   {
-   "id": "ozuL9GaI1eo",
-   "title": "Fillers, antennas and extraction | Physical Design Lab Walkthrough",
-   "published": "2026-12-24T05:30:08+00:00"
+   "id": "KW3fqTx00t4",
+   "title": "Anthropic OSS Scanner: 85,077 Bug Reports, 21,337 Patched, Explained | AI News Decoded 11",
+   "published": "2026-12-24T15:30:10+00:00"
   }
  ]
 }

@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-24T11:45:05+00:00",
+"updated": "2026-12-24T18:59:23+00:00",
 "videos": [
+{
+"id": "roZ1f3JPNk4",
+"title": "wafer.space Run 2 Chips Arrive: 1,000 Custom 180 nm Chips for $7,000 | Chip Builders 6"
+},
+{
+"id": "TjwO5VoYfoA",
+"title": "Chiplets Explained: Why Chips Are Now Built Like LEGO"
+},
+{
+"id": "KW3fqTx00t4",
+"title": "Anthropic OSS Scanner: 85,077 Bug Reports, 21,337 Patched, Explained | AI News Decoded 11"
+},
+{
+"id": "4x88DOMP2Bo",
+"title": "Samsung Exynos 2700: 2nm Chip Hits 4.24 GHz, Up to 33% Faster GPU | Silicon News Decoded 24"
+},
+{
+"id": "3TBdLyiM6D4",
+"title": "Multiple corners and derates | STA Lab Walkthrough"
+},
+{
+"id": "XoTVyNcOHd8",
+"title": "Comprehensive all Advanced CDC Deep Dive | MTBF, Handshake, Gray Code & Async FIFO Explained"
+},
 {
 "id": "mdXY1StNspw",
 "title": "D latch | VHDL Lab Walkthrough"
