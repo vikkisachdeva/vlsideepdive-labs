@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-24T03:30:16+00:00",
+"updated": "2026-12-24T11:45:05+00:00",
 "videos": [
+{
+"id": "mdXY1StNspw",
+"title": "D latch | VHDL Lab Walkthrough"
+},
+{
+"id": "tnyODimAQQs",
+"title": "D latch | Verilog Lab Walkthrough"
+},
+{
+"id": "ozuL9GaI1eo",
+"title": "Fillers, antennas and extraction | Physical Design Lab Walkthrough"
+},
+{
+"id": "ojGBFn1e-Es",
+"title": "FIFO verification 1: test plan and directed tests | Verification Lab Walkthrough"
+},
 {
 "id": "y-nKJhvcw6g",
 "title": "Google DeepMind Security Agent: 4x Fewer Attacks on AI Agents, Explained | AI News Decoded 10"

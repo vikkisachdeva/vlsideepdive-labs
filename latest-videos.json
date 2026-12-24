@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-24T03:30:09+00:00",
- "video_count": 970,
+ "updated": "2026-12-24T11:44:58+00:00",
+ "video_count": 973,
  "videos": [
   {
-   "id": "ojGBFn1e-Es",
-   "title": "FIFO verification 1: test plan and directed tests | Verification Lab Walkthrough",
-   "published": "2026-12-24T03:30:01+00:00"
+   "id": "mdXY1StNspw",
+   "title": "D latch | VHDL Lab Walkthrough",
+   "published": "2026-12-24T10:30:28+00:00"
   },
   {
-   "id": "y-nKJhvcw6g",
-   "title": "Google DeepMind Security Agent: 4x Fewer Attacks on AI Agents, Explained | AI News Decoded 10",
-   "published": "2026-12-23T22:00:29+00:00"
+   "id": "tnyODimAQQs",
+   "title": "D latch | Verilog Lab Walkthrough",
+   "published": "2026-12-24T07:30:06+00:00"
   },
   {
-   "id": "BqCvSwoIrcM",
-   "title": "TSMC 3D DRAM on Logic: 115x Memory Bandwidth by 2029, Explained | Silicon News Decoded 22",
-   "published": "2026-12-23T19:00:13+00:00"
+   "id": "ozuL9GaI1eo",
+   "title": "Fillers, antennas and extraction | Physical Design Lab Walkthrough",
+   "published": "2026-12-24T05:30:08+00:00"
   }
  ]
 }
