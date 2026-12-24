@@ -12557,5 +12557,119 @@
     "What is the role of a cache?"
    ]
   ]
+ },
+ {
+  "company": "Broadcom",
+  "role": "DV",
+  "level": "",
+  "date": "2026-10",
+  "site": "Taro",
+  "title": "Broadcom Design Verification Los Angeles interview",
+  "url": "https://www.jointaro.com/interviews/companies/broadcom/experiences/design-verification-los-angeles-california-october-1-2026-no-offer-positive-01ae9d53/",
+  "qs": [
+   [
+    "Interview",
+    "What is clock jitter and clock skew?"
+   ],
+   [
+    "Interview",
+    "How are the sequencer and the driver connected? Explain the process in detail."
+   ]
+  ]
+ },
+ {
+  "company": "Apple",
+  "role": "RTL design",
+  "level": "",
+  "date": "2026-11",
+  "site": "Taro",
+  "title": "Apple ASIC Design Engineer Sunnyvale interview",
+  "url": "https://www.jointaro.com/interviews/companies/apple/experiences/asic-design-engineer-sunnyvale-california-november-1-2026-no-offer-neutral-323d3313/",
+  "qs": [
+   [
+    "Interview",
+    "Use a MUX to build an AND gate or an OR gate."
+   ],
+   [
+    "Interview",
+    "Write Verilog for a sequence detector."
+   ]
+  ]
+ },
+ {
+  "company": "Apple",
+  "role": "DV",
+  "level": "New grad",
+  "date": "2026-10",
+  "site": "Taro",
+  "title": "Apple Design Verification Engineer Cupertino interview",
+  "url": "https://www.jointaro.com/interviews/companies/apple/experiences/design-verification-engineer-cupertino-california-october-21-2026-no-offer-negative-ca2b2779/",
+  "qs": [
+   [
+    "Interview",
+    "Design a pattern detector FSM."
+   ],
+   [
+    "Interview",
+    "Design a priority encoder."
+   ],
+   [
+    "Interview",
+    "Design a CDC FIFO."
+   ],
+   [
+    "Interview",
+    "Computer architecture questions on hazards and cache/memory topics such as MESI."
+   ]
+  ]
+ },
+ {
+  "company": "NXP",
+  "role": "DV",
+  "level": "Intern",
+  "date": "2026-09",
+  "site": "Taro",
+  "title": "NXP ASIC Design Verification Engineer Intern Bengaluru interview",
+  "url": "https://www.jointaro.com/interviews/companies/nxp-semiconductors/experiences/asic-design-verification-engineer-intern-bengaluru-karnataka-september-1-2026-no-offer-positive-664d25a0/",
+  "qs": [
+   [
+    "Interview",
+    "Explain the working of a FIFO in detail."
+   ]
+  ]
+ },
+ {
+  "company": "AMD",
+  "role": "DV",
+  "level": "",
+  "date": "2026-07",
+  "site": "Taro",
+  "title": "AMD DV Engineer San Jose interview",
+  "url": "https://www.jointaro.com/interviews/companies/amd/experiences/dv-engineer-san-jose-california-july-20-2026-no-offer-neutral-5adc72d3/",
+  "qs": [
+   [
+    "Interview",
+    "What do you know about UVM?"
+   ]
+  ]
+ },
+ {
+  "company": "Qualcomm",
+  "role": "DFT",
+  "level": "",
+  "date": "2026-09",
+  "site": "Taro",
+  "title": "Qualcomm DFT Engineer Bengaluru interview",
+  "url": "https://www.jointaro.com/interviews/companies/qualcomm/experiences/dft-engineer-bengaluru-karnataka-september-18-2026-no-offer-positive-3f10f5e9/",
+  "qs": [
+   [
+    "Interview",
+    "What is the difference between a latch and a flip-flop?"
+   ],
+   [
+    "Interview",
+    "What is the difference between blocking and non-blocking statements?"
+   ]
+  ]
  }
 ]
