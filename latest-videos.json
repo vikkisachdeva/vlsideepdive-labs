@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-24T18:59:15+00:00",
- "video_count": 983,
+ "updated": "2026-12-24T23:37:39+00:00",
+ "video_count": 987,
  "videos": [
+  {
+   "id": "NpSWweFF6wc",
+   "title": "Epoch AI: Laptop-Size Open Models Trail Frontier AI by 11 Months, Explained | AI News Decoded 12",
+   "published": "2026-12-24T22:00:02+00:00"
+  },
+  {
+   "id": "QjBpbkBdhps",
+   "title": "Kioxia Self-Healing SSD for Space: Flash Repaired by Heat at Up to 150°C | Silicon News Decoded 25",
+   "published": "2026-12-24T19:00:22+00:00"
+  },
   {
    "id": "roZ1f3JPNk4",
    "title": "wafer.space Run 2 Chips Arrive: 1,000 Custom 180 nm Chips for $7,000 | Chip Builders 6",
    "published": "2026-12-24T18:00:35+00:00"
-  },
-  {
-   "id": "TjwO5VoYfoA",
-   "title": "Chiplets Explained: Why Chips Are Now Built Like LEGO",
-   "published": "2026-12-24T17:00:20+00:00"
-  },
-  {
-   "id": "KW3fqTx00t4",
-   "title": "Anthropic OSS Scanner: 85,077 Bug Reports, 21,337 Patched, Explained | AI News Decoded 11",
-   "published": "2026-12-24T15:30:10+00:00"
   }
  ]
 }
