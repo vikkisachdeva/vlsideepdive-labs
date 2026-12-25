@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-25T06:33:12+00:00",
+"updated": "2026-12-25T14:56:17+00:00",
 "videos": [
+{
+"id": "2_649MiuYRw",
+"title": "MIT: AI Chips at 120 mV Could Use 40x Less Energy, Explained | Silicon News Decoded 26"
+},
+{
+"id": "1HRbXE9h8HU",
+"title": "D latch with asynchronous reset | Verilog Lab Walkthrough"
+},
+{
+"id": "aH_H6jIx3qc",
+"title": "Signoff STA with extracted parasitics | Physical Design Lab Walkthrough"
+},
+{
+"id": "f5An16S-59M",
+"title": "FIFO verification 2: random tests and coverage closure | Verification Lab Walkthrough"
+},
 {
 "id": "RWyJajlubGU",
 "title": "8-to-3 encoder and priority encoder | Digital Logic Lab Walkthrough"

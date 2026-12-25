@@ -1,18 +1,21 @@
 {
- "updated": "2026-12-25T06:33:06+00:00",
- "video_count": 991,
+ "updated": "2026-12-25T14:56:10+00:00",
+ "video_count": 996,
  "videos": [
   {
-   "id": "RWyJajlubGU",
-   "title": "8-to-3 encoder and priority encoder | Digital Logic Lab Walkthrough"
+   "id": "2_649MiuYRw",
+   "title": "MIT: AI Chips at 120 mV Could Use 40x Less Energy, Explained | Silicon News Decoded 26",
+   "published": "2026-12-25T14:00:21+00:00"
   },
   {
-   "id": "LxQVZunxbss",
-   "title": "OpenAI Wedding AI Agents: Safety Off on Purpose, 2 Proposed Marriage | AI News Decoded 13"
+   "id": "1HRbXE9h8HU",
+   "title": "D latch with asynchronous reset | Verilog Lab Walkthrough",
+   "published": "2026-12-25T13:30:19+00:00"
   },
   {
-   "id": "Or2eGISn7-g",
-   "title": "$stable, $changed: a valid/ready handshake | SVA Lab Walkthrough"
+   "id": "aH_H6jIx3qc",
+   "title": "Signoff STA with extracted parasitics | Physical Design Lab Walkthrough",
+   "published": "2026-12-25T10:30:37+00:00"
   }
  ]
 }
