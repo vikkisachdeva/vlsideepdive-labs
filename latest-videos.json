@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-25T14:56:10+00:00",
- "video_count": 996,
+ "updated": "2026-12-25T20:42:35+00:00",
+ "video_count": 1005,
  "videos": [
   {
-   "id": "2_649MiuYRw",
-   "title": "MIT: AI Chips at 120 mV Could Use 40x Less Energy, Explained | Silicon News Decoded 26",
-   "published": "2026-12-25T14:00:21+00:00"
+   "id": "sbdhCrSCuXY",
+   "title": "AMD Piledriver CPUs: AI-Found GCC Fixes Make One Loop 6.5x Faster | Silicon News Decoded 27",
+   "published": "2026-12-25T19:00:20+00:00"
   },
   {
-   "id": "1HRbXE9h8HU",
-   "title": "D latch with asynchronous reset | Verilog Lab Walkthrough",
-   "published": "2026-12-25T13:30:19+00:00"
+   "id": "NloXLb0SzY4",
+   "title": "Inside Chips This Week: Sand to Wafer, EUV Light, 16-Layer AI Memory | Dec 19–25 2026",
+   "published": "2026-12-25T18:00:11+00:00"
   },
   {
-   "id": "aH_H6jIx3qc",
-   "title": "Signoff STA with extracted parasitics | Physical Design Lab Walkthrough",
-   "published": "2026-12-25T10:30:37+00:00"
+   "id": "QBheIyHeGRY",
+   "title": "Fraunhofer EMFT Strips Chips Layer by Layer, at a Few nm, to Prove Patent Copying | Chip Builders 7",
+   "published": "2026-12-25T18:00:10+00:00"
   }
  ]
 }
