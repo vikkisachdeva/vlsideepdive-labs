@@ -78,6 +78,13 @@ def explicit(q):
         if lid in labs and re.search(rx, q, re.I) and not any(lid in o['u'] for o in out):
             out.append({'t': labs[lid]['n'], 'u': labs[lid]['u'], 'k': 'lab'})
     return out
+# Course videos shown on every question of a topic (Vikas, 25 Dec 2026: Advanced CDC video on the CDC questions).
+TOPIC_VIDEO = {'CDC & metastability': ('Advanced CDC Deep Dive: MTBF, Handshake, Gray Code and Async FIFO', 'XoTVyNcOHd8')}
+def with_topic_video(topic, ls):
+    tv = TOPIC_VIDEO.get(topic)
+    if tv and not any(tv[1] in l['u'] for l in ls):
+        ls = [l for l in ls if l['k'] != 'video' or len(ls) < 3][:3] + [{'t': tv[0], 'u': 'https://www.youtube.com/watch?v=' + tv[1], 'k': 'video'}]
+    return ls
 def all_links(q):
     out = explicit(q)
     for l in links(q):
@@ -157,7 +164,7 @@ for s in S:
     for rnd, q in s['qs']:
         topic = 'Behavioral & projects' if rnd in ('Behavioral', 'Hiring manager', 'HR') else next(n for n, rx in TOPICS if re.search(rx, q, re.I))
         Q.append({'q': q, 'c': s['company'], 'r': s.get('role', ''), 'rd': rnd, 'lv': s.get('level', ''), 'y': s.get('date', '')[:4],
-                  'tp': topic, 'src': s['url'], 'sn': s.get('site', ''), 'st': s.get('title', ''), 'p': [] if topic == 'Behavioral & projects' else all_links(q)})
+                  'tp': topic, 'src': s['url'], 'sn': s.get('site', ''), 'st': s.get('title', ''), 'p': [] if topic == 'Behavioral & projects' else with_topic_video(topic, all_links(q))})
         if not Q[-1]['p'] or Q[-1]['tp'] == 'Behavioral & projects': Q[-1]['h'] = tip(q, topic)
         _a = ANS.get(re.sub(r'[^a-z0-9]+', ' ', q.lower()).strip())
         if _a and Q[-1]['tp'] != 'Behavioral & projects': Q[-1]['a'] = _a
