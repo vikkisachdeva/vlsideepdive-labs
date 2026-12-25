@@ -1,21 +1,18 @@
 {
- "updated": "2026-12-24T23:37:39+00:00",
- "video_count": 987,
+ "updated": "2026-12-25T06:33:06+00:00",
+ "video_count": 991,
  "videos": [
   {
-   "id": "NpSWweFF6wc",
-   "title": "Epoch AI: Laptop-Size Open Models Trail Frontier AI by 11 Months, Explained | AI News Decoded 12",
-   "published": "2026-12-24T22:00:02+00:00"
+   "id": "RWyJajlubGU",
+   "title": "8-to-3 encoder and priority encoder | Digital Logic Lab Walkthrough"
   },
   {
-   "id": "QjBpbkBdhps",
-   "title": "Kioxia Self-Healing SSD for Space: Flash Repaired by Heat at Up to 150°C | Silicon News Decoded 25",
-   "published": "2026-12-24T19:00:22+00:00"
+   "id": "LxQVZunxbss",
+   "title": "OpenAI Wedding AI Agents: Safety Off on Purpose, 2 Proposed Marriage | AI News Decoded 13"
   },
   {
-   "id": "roZ1f3JPNk4",
-   "title": "wafer.space Run 2 Chips Arrive: 1,000 Custom 180 nm Chips for $7,000 | Chip Builders 6",
-   "published": "2026-12-24T18:00:35+00:00"
+   "id": "Or2eGISn7-g",
+   "title": "$stable, $changed: a valid/ready handshake | SVA Lab Walkthrough"
   }
  ]
 }
