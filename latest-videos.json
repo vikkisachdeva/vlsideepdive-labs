@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-25T20:42:35+00:00",
- "video_count": 1005,
+ "updated": "2026-12-26T01:24:37+00:00",
+ "video_count": 1007,
  "videos": [
+  {
+   "id": "89zw2uzQQVk",
+   "title": "Tencent Hy4.1 Flash: 220B Open-Weight Model, 12B Active Per Token, Explained | AI News Decoded 14",
+   "published": "2026-12-25T22:00:06+00:00"
+  },
   {
    "id": "sbdhCrSCuXY",
    "title": "AMD Piledriver CPUs: AI-Found GCC Fixes Make One Loop 6.5x Faster | Silicon News Decoded 27",
@@ -11,11 +16,6 @@
    "id": "NloXLb0SzY4",
    "title": "Inside Chips This Week: Sand to Wafer, EUV Light, 16-Layer AI Memory | Dec 19–25 2026",
    "published": "2026-12-25T18:00:11+00:00"
-  },
-  {
-   "id": "QBheIyHeGRY",
-   "title": "Fraunhofer EMFT Strips Chips Layer by Layer, at a Few nm, to Prove Patent Copying | Chip Builders 7",
-   "published": "2026-12-25T18:00:10+00:00"
   }
  ]
 }
