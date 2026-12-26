@@ -1,6 +1,18 @@
 {
-"updated": "2026-12-26T01:24:44+00:00",
+"updated": "2026-12-26T08:50:15+00:00",
 "videos": [
+{
+"id": "hR2fEVRvnR8",
+"title": "$past and the expression width gotcha | SVA Lab Walkthrough"
+},
+{
+"id": "2kIEHg3GbvA",
+"title": "Multiple clocks and multicycle paths | STA Lab Walkthrough"
+},
+{
+"id": "e5YkXMCu-k4",
+"title": "D latch with asynchronous reset | VHDL Lab Walkthrough"
+},
 {
 "id": "89zw2uzQQVk",
 "title": "Tencent Hy4.1 Flash: 220B Open-Weight Model, 12B Active Per Token, Explained | AI News Decoded 14"
