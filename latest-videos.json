@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-26T08:50:06+00:00",
- "video_count": 1010,
+ "updated": "2026-12-26T15:46:41+00:00",
+ "video_count": 1018,
  "videos": [
   {
-   "id": "hR2fEVRvnR8",
-   "title": "$past and the expression width gotcha | SVA Lab Walkthrough",
-   "published": "2026-12-26T07:30:28+00:00"
+   "id": "LZChmaN0aUg",
+   "title": "Nvidia nano-code2video: 515 AI Agents Build a 40-Second 3D Film for $4,518 | AI News Decoded 15",
+   "published": "2026-12-26T15:30:01+00:00"
   },
   {
-   "id": "2kIEHg3GbvA",
-   "title": "Multiple clocks and multicycle paths | STA Lab Walkthrough",
-   "published": "2026-12-26T05:30:39+00:00"
+   "id": "r65PiJxj3b4",
+   "title": "MIT Dovetail: AI Agents Prove 10 Assertions on a 1.3M-Bit RISC-V Core | Silicon News Decoded 28",
+   "published": "2026-12-26T14:00:27+00:00"
   },
   {
-   "id": "e5YkXMCu-k4",
-   "title": "D latch with asynchronous reset | VHDL Lab Walkthrough",
-   "published": "2026-12-26T03:30:35+00:00"
+   "id": "30UPVCl97yY",
+   "title": "Taiwan Index -7.5% in December, TSMC Over 40% of It: The Tech Behind It | Chip Stocks Decoded 5",
+   "published": "2026-12-26T13:30:19+00:00"
   }
  ]
 }
