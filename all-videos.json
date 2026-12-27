@@ -1,6 +1,14 @@
 {
-"updated": "2026-12-26T23:49:12+00:00",
+"updated": "2026-12-27T06:05:45+00:00",
 "videos": [
+{
+"id": "CaIrMLiDLt0",
+"title": "D flip-flop | Verilog Lab Walkthrough"
+},
+{
+"id": "Wja0BHSvxOo",
+"title": "IR drop and electromigration | Physical Design Lab Walkthrough"
+},
 {
 "id": "eSbrmDBAqts",
 "title": "CMU FlashCUA: AI Agent Controls a PC in 100 ms per Step on One Nvidia B300 | AI News Decoded 16"

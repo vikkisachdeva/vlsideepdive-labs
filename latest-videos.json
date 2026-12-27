@@ -1,21 +1,18 @@
 {
- "updated": "2026-12-26T23:49:03+00:00",
- "video_count": 1027,
+ "updated": "2026-12-27T06:05:35+00:00",
+ "video_count": 1029,
  "videos": [
   {
+   "id": "CaIrMLiDLt0",
+   "title": "D flip-flop | Verilog Lab Walkthrough"
+  },
+  {
+   "id": "Wja0BHSvxOo",
+   "title": "IR drop and electromigration | Physical Design Lab Walkthrough"
+  },
+  {
    "id": "eSbrmDBAqts",
-   "title": "CMU FlashCUA: AI Agent Controls a PC in 100 ms per Step on One Nvidia B300 | AI News Decoded 16",
-   "published": "2026-12-26T22:00:31+00:00"
-  },
-  {
-   "id": "DDeoTXRBL-4",
-   "title": "UCLA + imec: Hybrid-Bonding Yield Up 19.9 Points by Reassigning Chip Pads | Silicon News Decoded 29",
-   "published": "2026-12-26T19:00:15+00:00"
-  },
-  {
-   "id": "lfzoi_KLUvk",
-   "title": "Siemens AI Agent Runs a 6-Step Chip Test Flow in Tessent, Explained | Chip Builders 8",
-   "published": "2026-12-26T18:00:35+00:00"
+   "title": "CMU FlashCUA: AI Agent Controls a PC in 100 ms per Step on One Nvidia B300 | AI News Decoded 16"
   }
  ]
 }
