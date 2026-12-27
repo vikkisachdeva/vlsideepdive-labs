@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-27T13:42:03+00:00",
- "video_count": 1034,
+ "updated": "2026-12-27T18:58:38+00:00",
+ "video_count": 1042,
  "videos": [
   {
-   "id": "l3HaNWvMTk0",
-   "title": "Micron Up 166%, Nvidia Down 24% in 2026: The Tech Behind It | Chip Stocks Decoded 6",
-   "published": "2026-12-27T13:30:34+00:00"
+   "id": "qzs2mYYGQs4",
+   "title": "KPTA: UVM on Free Icarus Verilog, 90% Done, and a GPLv2 vs GPLv3 Catch | Chip Builders 9",
+   "published": "2026-12-27T18:00:14+00:00"
   },
   {
-   "id": "zzJF-0iozaY",
-   "title": "System functions: $onehot, $onehot0, $isunknown, $countones | SVA Lab Walkthrough",
-   "published": "2026-12-27T13:30:11+00:00"
+   "id": "IqW416TUGGs",
+   "title": "How a Transistor Works: The Tiny Switch Inside Every Chip, Zoomed In",
+   "published": "2026-12-27T16:00:11+00:00"
   },
   {
-   "id": "s5FIRPhb_K0",
-   "title": "Half-cycle paths | STA Lab Walkthrough",
-   "published": "2026-12-27T10:30:02+00:00"
+   "id": "Ev_gg1Bp5io",
+   "title": "Meta Memor: 6B Spatial AI Model Reads 1,024 Camera Views in One Pass | AI News Decoded 17",
+   "published": "2026-12-27T15:30:11+00:00"
   }
  ]
 }
