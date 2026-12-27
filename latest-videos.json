@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-27T18:58:38+00:00",
- "video_count": 1042,
+ "updated": "2026-12-27T22:59:33+00:00",
+ "video_count": 1047,
  "videos": [
   {
-   "id": "qzs2mYYGQs4",
-   "title": "KPTA: UVM on Free Icarus Verilog, 90% Done, and a GPLv2 vs GPLv3 Catch | Chip Builders 9",
-   "published": "2026-12-27T18:00:14+00:00"
+   "id": "4WFJ9lk9er4",
+   "title": "Fermion Neutrino-2: 26B AI Model in 4.8 GB, 102 Tokens/s on a MacBook Air | AI News Decoded 18",
+   "published": "2026-12-27T22:00:38+00:00"
   },
   {
-   "id": "IqW416TUGGs",
-   "title": "How a Transistor Works: The Tiny Switch Inside Every Chip, Zoomed In",
-   "published": "2026-12-27T16:00:11+00:00"
+   "id": "ojs7q20gFcg",
+   "title": "AI This Week: Claude Opus 5.6 Hits 57.6%, OpenAI GPT-Ada 5x CPU, Nvidia Cascade-3 | Dec 20–26 2026",
+   "published": "2026-12-27T20:00:19+00:00"
   },
   {
-   "id": "Ev_gg1Bp5io",
-   "title": "Meta Memor: 6B Spatial AI Model Reads 1,024 Camera Views in One Pass | AI News Decoded 17",
-   "published": "2026-12-27T15:30:11+00:00"
+   "id": "AtklF1yWeLY",
+   "title": "Google + Micron: AI Agents Find the Faulty Fab Tool, 94% Sensor Accuracy | Silicon News Decoded 31",
+   "published": "2026-12-27T19:00:06+00:00"
   }
  ]
 }

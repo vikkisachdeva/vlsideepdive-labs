@@ -1,6 +1,18 @@
 {
-"updated": "2026-12-27T18:58:47+00:00",
+"updated": "2026-12-27T22:59:41+00:00",
 "videos": [
+{
+"id": "4WFJ9lk9er4",
+"title": "Fermion Neutrino-2: 26B AI Model in 4.8 GB, 102 Tokens/s on a MacBook Air | AI News Decoded 18"
+},
+{
+"id": "ojs7q20gFcg",
+"title": "AI This Week: Claude Opus 5.6 Hits 57.6%, OpenAI GPT-Ada 5x CPU, Nvidia Cascade-3 | Dec 20–26 2026"
+},
+{
+"id": "AtklF1yWeLY",
+"title": "Google + Micron: AI Agents Find the Faulty Fab Tool, 94% Sensor Accuracy | Silicon News Decoded 31"
+},
 {
 "id": "qzs2mYYGQs4",
 "title": "KPTA: UVM on Free Icarus Verilog, 90% Done, and a GPLv2 vs GPLv3 Catch | Chip Builders 9"
