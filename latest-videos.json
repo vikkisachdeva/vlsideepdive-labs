@@ -1,18 +1,21 @@
 {
- "updated": "2026-12-27T06:05:35+00:00",
- "video_count": 1029,
+ "updated": "2026-12-27T13:42:03+00:00",
+ "video_count": 1034,
  "videos": [
   {
-   "id": "CaIrMLiDLt0",
-   "title": "D flip-flop | Verilog Lab Walkthrough"
+   "id": "l3HaNWvMTk0",
+   "title": "Micron Up 166%, Nvidia Down 24% in 2026: The Tech Behind It | Chip Stocks Decoded 6",
+   "published": "2026-12-27T13:30:34+00:00"
   },
   {
-   "id": "Wja0BHSvxOo",
-   "title": "IR drop and electromigration | Physical Design Lab Walkthrough"
+   "id": "zzJF-0iozaY",
+   "title": "System functions: $onehot, $onehot0, $isunknown, $countones | SVA Lab Walkthrough",
+   "published": "2026-12-27T13:30:11+00:00"
   },
   {
-   "id": "eSbrmDBAqts",
-   "title": "CMU FlashCUA: AI Agent Controls a PC in 100 ms per Step on One Nvidia B300 | AI News Decoded 16"
+   "id": "s5FIRPhb_K0",
+   "title": "Half-cycle paths | STA Lab Walkthrough",
+   "published": "2026-12-27T10:30:02+00:00"
   }
  ]
 }

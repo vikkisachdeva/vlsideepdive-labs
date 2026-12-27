@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-27T06:05:45+00:00",
+"updated": "2026-12-27T13:42:13+00:00",
 "videos": [
+{
+"id": "l3HaNWvMTk0",
+"title": "Micron Up 166%, Nvidia Down 24% in 2026: The Tech Behind It | Chip Stocks Decoded 6"
+},
+{
+"id": "zzJF-0iozaY",
+"title": "System functions: $onehot, $onehot0, $isunknown, $countones | SVA Lab Walkthrough"
+},
+{
+"id": "s5FIRPhb_K0",
+"title": "Half-cycle paths | STA Lab Walkthrough"
+},
+{
+"id": "X67k0t2JrQM",
+"title": "D flip-flop | VHDL Lab Walkthrough"
+},
 {
 "id": "CaIrMLiDLt0",
 "title": "D flip-flop | Verilog Lab Walkthrough"
