@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-27T22:59:41+00:00",
+"updated": "2026-12-28T11:57:11+00:00",
 "videos": [
+{
+"id": "a3mfbmko400",
+"title": "DFF, async active-high reset | Verilog Lab Walkthrough"
+},
+{
+"id": "PaaggKTw4hE",
+"title": "Physical verification: DRC, antenna, connectivity | Physical Design Lab Walkthrough"
+},
+{
+"id": "gDzMN0Wq95c",
+"title": "Project 1: a layered FIFO verification environment | Verification Lab Walkthrough"
+},
+{
+"id": "clChtEXML2Y",
+"title": "Boolean function on an 8-to-1 mux (74151) | Digital Logic Lab Walkthrough"
+},
 {
 "id": "4WFJ9lk9er4",
 "title": "Fermion Neutrino-2: 26B AI Model in 4.8 GB, 102 Tokens/s on a MacBook Air | AI News Decoded 18"
@@ -63,7 +79,7 @@
 },
 {
 "id": "lfzoi_KLUvk",
-"title": "Siemens AI Agent Runs a 6-Step Chip Test Flow in Tessent, Explained | Chip Builders 8"
+"title": "Siemens Hands Chip Test Design to an AI Agent: 6 Steps in Tessent | Chip Builders 8"
 },
 {
 "id": "v31CzVKWLAw",
