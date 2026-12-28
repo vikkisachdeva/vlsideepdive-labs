@@ -1,6 +1,6 @@
 // Count game visitors (learners) and players (hands-on learners) with the site's shared counters in /lb.js.
 (function () {
-  const s = document.createElement('script'); s.src = '/lb.js?v=1bf1628bdc'; s.defer = true; document.head.appendChild(s);
+  const s = document.createElement('script'); s.src = '/lb.js?v=8c8980b67c'; s.defer = true; document.head.appendChild(s);
   let sent = false;
   function played(e) {
     if (sent || !e.target.closest || e.target.closest('a')) return;
