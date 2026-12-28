@@ -1,6 +1,42 @@
 {
-"updated": "2026-12-28T11:57:11+00:00",
+"updated": "2026-12-28T22:46:45+00:00",
 "videos": [
+{
+"id": "R59pVz1hfiI",
+"title": "Mistral 5 Nano Gains 11 Points on Coding Agent Index With Same Weights | AI News Decoded 20"
+},
+{
+"id": "6T3VnjRF7QA",
+"title": "KAIST Adelia 4 nm LLM Chip: 65.72 Tokens/s on LLaMA-30B From 5.28 mm² | Silicon News Decoded 33"
+},
+{
+"id": "Xl6rP3IUkqc",
+"title": "A 64-Bit RISC-V CPU Built With Only Free Tools: Code to Chip Layout | Chip Builders 10"
+},
+{
+"id": "B5-S5-Heg5U",
+"title": "Why Chips Need a Clock: The Heartbeat Inside Every Processor"
+},
+{
+"id": "UphMclrbbLQ",
+"title": "Ant Group Ling-3.3-flash: 560B Open AI Model, Only 25B Active Per Token | AI News Decoded 19"
+},
+{
+"id": "A1ka4vSe9ZQ",
+"title": "Penn State: 200 2D Transistors Wired From the Side, 1 Contact for 3 Sheets | Silicon News Decoded 32"
+},
+{
+"id": "hMabnqLIU1Q",
+"title": "DFF, async active-high reset | VHDL Lab Walkthrough"
+},
+{
+"id": "hksaalZNwx4",
+"title": "Samsung -2.7%, SK hynix -3.7% on US Chip Bill: The Tech Behind It | Chip Stocks Decoded 7"
+},
+{
+"id": "g3DmEF8Vq7g",
+"title": "Clock Domain Crossing (CDC) Full Course | Zero to Hero in 7 Hours"
+},
 {
 "id": "a3mfbmko400",
 "title": "DFF, async active-high reset | Verilog Lab Walkthrough"
