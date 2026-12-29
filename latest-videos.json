@@ -1,18 +1,21 @@
 {
- "updated": "2026-12-29T04:44:28+00:00",
- "video_count": 1068,
+ "updated": "2026-12-29T13:45:15+00:00",
+ "video_count": 1074,
  "videos": [
   {
-   "id": "3-b9Qsqymt4",
-   "title": "Debugging \"no paths\" | STA Lab Walkthrough"
+   "id": "NVvCzFDgaK8",
+   "title": "Timing ECO after routing | Physical Design Lab Walkthrough",
+   "published": "2026-12-29T13:30:29+00:00"
   },
   {
-   "id": "R59pVz1hfiI",
-   "title": "Mistral 5 Nano Gains 11 Points on Coding Agent Index With Same Weights | AI News Decoded 20"
+   "id": "s7PFRM8ARWQ",
+   "title": "ASML +4.3%, Lam +3.8% as Chip Index Flips Higher: The Tech Behind It | Chip Stocks Decoded 9",
+   "published": "2026-12-29T13:30:03+00:00"
   },
   {
-   "id": "6T3VnjRF7QA",
-   "title": "KAIST Adelia 4 nm LLM Chip: 65.72 Tokens/s on LLaMA-30B From 5.28 mm² | Silicon News Decoded 33"
+   "id": "m_eKWOsyvoQ",
+   "title": "Project 2: round-robin arbiter verification | Verification Lab Walkthrough",
+   "published": "2026-12-29T10:30:31+00:00"
   }
  ]
 }

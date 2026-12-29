@@ -1,6 +1,26 @@
 {
-"updated": "2026-12-29T04:44:37+00:00",
+"updated": "2026-12-29T13:45:25+00:00",
 "videos": [
+{
+"id": "NVvCzFDgaK8",
+"title": "Timing ECO after routing | Physical Design Lab Walkthrough"
+},
+{
+"id": "s7PFRM8ARWQ",
+"title": "ASML +4.3%, Lam +3.8% as Chip Index Flips Higher: The Tech Behind It | Chip Stocks Decoded 9"
+},
+{
+"id": "m_eKWOsyvoQ",
+"title": "Project 2: round-robin arbiter verification | Verification Lab Walkthrough"
+},
+{
+"id": "WKswklAw3sA",
+"title": "Binary to Gray code converter | Digital Logic Lab Walkthrough"
+},
+{
+"id": "HxLDf200HcI",
+"title": "not, and if/else in properties | SVA Lab Walkthrough"
+},
 {
 "id": "3-b9Qsqymt4",
 "title": "Debugging \"no paths\" | STA Lab Walkthrough"
