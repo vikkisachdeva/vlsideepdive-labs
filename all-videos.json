@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-29T13:45:25+00:00",
+"updated": "2026-12-29T21:23:32+00:00",
 "videos": [
+{
+"id": "UxAEcrgBwoI",
+"title": "Huawei Patent: Sub-21 nm Chip Wiring Without EUV Using 6x DUV Patterning | Silicon News Decoded 35"
+},
+{
+"id": "8opYLMy7ow0",
+"title": "PRYZM Chipotle: Open-Source AI Chip Hits 150 MHz on an FPGA, Routed at 130 nm | Chip Builders 11"
+},
+{
+"id": "FE5yhHgn2bI",
+"title": "How Much Power Does One Transistor Use? Billionths of a Watt, Explained"
+},
+{
+"id": "SZaCJFMQfso",
+"title": "MiniMax M4 Designs a 55 nm AI Chip: 7.4M Gates, 7 Chinese EDA Tools, Explained | AI News Decoded 21"
+},
+{
+"id": "gy_5sXzbDmU",
+"title": "Where $8.5B a Year Goes in an AI Data Center | Chip Stocks Decoded 8"
+},
+{
+"id": "3QJSokUHKtg",
+"title": "SK hynix HBM4E Mass Production: 32GB From 8 Dies, Over 16 Gbps Per Pin | Silicon News Decoded 34"
+},
 {
 "id": "NVvCzFDgaK8",
 "title": "Timing ECO after routing | Physical Design Lab Walkthrough"
