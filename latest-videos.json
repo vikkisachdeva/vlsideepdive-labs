@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-30T02:50:05+00:00",
- "video_count": 1088,
+ "updated": "2026-12-30T10:57:41+00:00",
+ "video_count": 1092,
  "videos": [
   {
-   "id": "9ScmtGWM8aA",
-   "title": "LLaVA-OneVision-2.5: Open 9B Video AI Watches 30 fps Streams, 187 ms Delay | AI News Decoded 22",
-   "published": "2026-12-29T22:00:38+00:00"
+   "id": "UxFcqNDZEcM",
+   "title": "Local variables: data integrity through a pipeline | SVA Lab Walkthrough",
+   "published": "2026-12-30T10:30:23+00:00"
   },
   {
-   "id": "UxAEcrgBwoI",
-   "title": "Huawei Patent: Sub-21 nm Chip Wiring Without EUV Using 6x DUV Patterning | Silicon News Decoded 35",
-   "published": "2026-12-29T19:00:36+00:00"
+   "id": "VrvBGFzEHvo",
+   "title": "ibex · STA on a RISC-V core | STA Lab Walkthrough",
+   "published": "2026-12-30T07:30:37+00:00"
   },
   {
-   "id": "8opYLMy7ow0",
-   "title": "PRYZM Chipotle: Open-Source AI Chip Hits 150 MHz on an FPGA, Routed at 130 nm | Chip Builders 11",
-   "published": "2026-12-29T18:00:11+00:00"
+   "id": "ibQf0cD-WDU",
+   "title": "Negative-edge DFF, async active-high reset | VHDL Lab Walkthrough",
+   "published": "2026-12-30T05:30:10+00:00"
   }
  ]
 }
