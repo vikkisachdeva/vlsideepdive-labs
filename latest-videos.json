@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-29T21:23:24+00:00",
- "video_count": 1086,
+ "updated": "2026-12-30T02:50:05+00:00",
+ "video_count": 1088,
  "videos": [
+  {
+   "id": "9ScmtGWM8aA",
+   "title": "LLaVA-OneVision-2.5: Open 9B Video AI Watches 30 fps Streams, 187 ms Delay | AI News Decoded 22",
+   "published": "2026-12-29T22:00:38+00:00"
+  },
   {
    "id": "UxAEcrgBwoI",
    "title": "Huawei Patent: Sub-21 nm Chip Wiring Without EUV Using 6x DUV Patterning | Silicon News Decoded 35",
@@ -11,11 +16,6 @@
    "id": "8opYLMy7ow0",
    "title": "PRYZM Chipotle: Open-Source AI Chip Hits 150 MHz on an FPGA, Routed at 130 nm | Chip Builders 11",
    "published": "2026-12-29T18:00:11+00:00"
-  },
-  {
-   "id": "FE5yhHgn2bI",
-   "title": "How Much Power Does One Transistor Use? Billionths of a Watt, Explained",
-   "published": "2026-12-29T17:00:20+00:00"
   }
  ]
 }
