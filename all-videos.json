@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-30T10:57:50+00:00",
+"updated": "2026-12-30T18:34:34+00:00",
 "videos": [
+{
+"id": "MfyuLTgsf3o",
+"title": "Innatera Pulsar: Brain-Like Chip Runs on 400 µW, Due in a 2027 Baby Monitor | Chip Builders 12"
+},
+{
+"id": "JffESoaEHU0",
+"title": "Why Your Phone Chip Has Big and Small Cores (big.LITTLE Explained)"
+},
+{
+"id": "2ouhPhdMW98",
+"title": "Sand AI MAGI-2: 482B Open Video Model Needs 8 GPUs With 240 GB Each | AI News Decoded 23"
+},
+{
+"id": "OjsZznOTdiw",
+"title": "Mythic Vanguard Analog AI Chip: 120 TOPS/W Claim, 30M Flash Cells | Silicon News Decoded 36"
+},
+{
+"id": "B5Kib9m6MRg",
+"title": "Micron -4.5%, 7th Straight Drop on Memory Price Outlook: The Tech Behind It | Chip Stocks Decoded 10"
+},
+{
+"id": "Fm5irPmnvzg",
+"title": "BCD to 7-segment decoder | Digital Logic Lab Walkthrough"
+},
 {
 "id": "UxFcqNDZEcM",
 "title": "Local variables: data integrity through a pipeline | SVA Lab Walkthrough"
