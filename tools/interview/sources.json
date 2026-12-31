@@ -12671,5 +12671,36 @@
     "What is the difference between blocking and non-blocking statements?"
    ]
   ]
+ },
+ {
+  "company": "Qualcomm",
+  "role": "Digital design",
+  "level": "Intern (on-campus)",
+  "date": "2025-12",
+  "site": "Medium",
+  "title": "Qualcomm Hardware Internship Interview: Beyond the Resume",
+  "url": "https://medium.com/@yrsingh605/qualcomm-hardware-internship-interview-beyond-the-resume-c1e64e241611",
+  "qs": [
+   [
+    "Technical",
+    "Explain the complete working of CMOS circuits, including the pull-up and pull-down networks."
+   ],
+   [
+    "Technical",
+    "Why is CMOS preferred?"
+   ],
+   [
+    "Technical",
+    "Explain setup time and hold time."
+   ],
+   [
+    "Technical",
+    "What are the reasons for timing violations, and how do you satisfy the timing constraints?"
+   ],
+   [
+    "Technical",
+    "Write Verilog code on paper for a specific module from your project."
+   ]
+  ]
  }
 ]
