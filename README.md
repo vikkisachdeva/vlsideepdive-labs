@@ -25,6 +25,10 @@ Static timing analysis in the browser with [OpenSTA](https://github.com/parallax
 
 To add a new lab, put it in its own folder and add one entry to the `LABS` list in `labs.js`.
 
+## RISC-V labs (`/rv/`)
+
+24 labs for the RISC-V CPU Design & Verification course, in five tracks: ISA building blocks (fields, encoder, immediates, ALU, register file, branches, byte loads), assembly programs written with Verilog tasks and run on a real core, the single-cycle processor, multicycle and pipelined processors (FSM, forwarding, hazards), and verification (scoreboard, coverage, constrained-random, debug capstone). Lab ideas follow the structure of *Digital Design and Computer Architecture: RISC-V Edition* by Sarah Harris and David Harris (https://pages.hmc.edu/harris/ddca/ddcarv.html); every design, program and testbench is our own. Source: `tools/rv/` (`rvlib.py` assembler + reference ISS that produces the expected values, `cores.py` the RTL, `tbgen.py` testbench generator, `g_*.py` the labs). Check locally with `python3 tools/rv/labcheck.py` (needs `iverilog`); put them in the site with `python3 tools/rv/inject.py .` (after `tools/soc/inject.py`) and `python3 tools/rv/integrate.py .`; browser check `node tools/rv/check.js`. Videos for each track are in `rv/videos.txt`: add the RISC-V design and verification series (P1 to P4) there as they publish.
+
 ## Low power (UPF) labs: `/lp/`
 
 36 labs for the video "Complete Zero to Hero on Low Power Design & Verification with UPF" in five tracks:

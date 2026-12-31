@@ -1,0 +1,314 @@
+[
+ {
+  "id": "rv-fields",
+  "title": "Instruction field detective",
+  "group": "RISC-V ISA: fields, immediates and ALU",
+  "gid": "rv-isa",
+  "n": 1,
+  "tasks": [
+   "Look at the format table: where do rs1, rs2, rd, funct3 and funct7 sit in the word?",
+   "Fix the field slices in rv_fields and the format of the missing opcode.",
+   "Run: the testbench decodes 12 real instructions and prints which field is wrong."
+  ],
+  "problem": "Every RISC-V instruction is one 32-bit word, cut into fields at fixed bit positions. This decoder was written from memory and four things are wrong: two register fields, the funct7 width and one instruction format."
+ },
+ {
+  "id": "rv-enc",
+  "title": "Assemble by hand",
+  "group": "RISC-V ISA: fields, immediates and ALU",
+  "gid": "rv-isa",
+  "n": 2,
+  "tasks": [
+   "Read the S and B rows of the format table: the immediate is split into pieces.",
+   "Fix the S-type and B-type concatenations in rv_enc.",
+   "Run: 12 instructions are checked against known machine code."
+  ],
+  "problem": "An assembler turns add x5, x6, x7 into a 32-bit word. This module builds the word from fields and an immediate. R, I, U and J words are right but the S-type and B-type words have the immediate pieces in the wrong places."
+ },
+ {
+  "id": "rv-imm",
+  "title": "Immediate generator",
+  "group": "RISC-V ISA: fields, immediates and ALU",
+  "gid": "rv-isa",
+  "n": 3,
+  "tasks": [
+   "For B-type write the immediate as {sign, imm[11], imm[10:5], imm[4:1], 0} and find each piece in the instruction.",
+   "Do the same for J-type: {sign, imm[19:12], imm[11], imm[10:1], 0}.",
+   "Run: 14 real instructions (positive, negative and large offsets) are checked."
+  ],
+  "problem": "The immediate generator pulls the constant out of an instruction and sign-extends it. I, S and U types work; the B-type (branch) and J-type (jal) immediates have their bits in the wrong order."
+ },
+ {
+  "id": "rv-alu",
+  "title": "The ALU: three wrong operations",
+  "group": "RISC-V ISA: fields, immediates and ALU",
+  "gid": "rv-isa",
+  "n": 4,
+  "tasks": [
+   "Check each operation against the table of alucontrol codes in the comments.",
+   "Fix sub, sltu and sra. Remember sra must keep the sign: use $signed and >>>.",
+   "Run: every operation is tested with normal, negative and corner values."
+  ],
+  "problem": "The ALU of a RISC-V core does ten operations. This one has three bugs: subtraction is backwards, sltu compares as signed numbers and sra shifts in zeros instead of copies of the sign bit."
+ },
+ {
+  "id": "rv-regfile",
+  "title": "Register file and x0",
+  "group": "RISC-V ISA: fields, immediates and ALU",
+  "gid": "rv-isa",
+  "n": 5,
+  "tasks": [
+   "Make writes to x0 do nothing.",
+   "Make both read ports return 0 for x0.",
+   "Make read port 2 use address a2. Run: simultaneous reads, a disabled write and x0 are all checked."
+  ],
+  "problem": "The register file has two read ports and one write port, and register x0 is wired to zero. This one lets x0 be written and port 2 reads the wrong register."
+ },
+ {
+  "id": "rv-branch",
+  "title": "Branch comparator",
+  "group": "RISC-V ISA: fields, immediates and ALU",
+  "gid": "rv-isa",
+  "n": 6,
+  "tasks": [
+   "Find the two wrong lines: bge is signed, bltu is unsigned.",
+   "Fix them with $signed(...) or plain compares.",
+   "Run: all six conditions are tested with equal, signed-negative and unsigned-large operands."
+  ],
+  "problem": "Six branch instructions share one comparator: beq, bne, blt, bge, bltu and bgeu. Two of them mix up signed and unsigned compares."
+ },
+ {
+  "id": "rv-lsu",
+  "title": "Bytes and halves: lb, lh, sb, sh",
+  "group": "RISC-V ISA: fields, immediates and ALU",
+  "gid": "rv-isa",
+  "n": 7,
+  "tasks": [
+   "sb must enable only the lane addr[1:0] points to.",
+   "lb must sign-extend the byte; lbu must zero-extend it.",
+   "lh must choose the upper half when addr[1] is set. Run: all lane and extension combinations are checked."
+  ],
+  "problem": "Memory is 32 bits wide but the ISA can load and store single bytes and halfwords. The load/store unit must pick the right lane, sign- or zero-extend, and drive the right byte enables for stores."
+ },
+ {
+  "id": "rv-asm-div9",
+  "title": "Assembly: divisible by 9?",
+  "group": "RISC-V assembly programs",
+  "gid": "rv-asm",
+  "n": 1,
+  "tasks": [
+   "Look at the program: it loads the number, puts 9 in t0 and stores the result. The loop is missing.",
+   "Add the loop: a label, BLT (stop when a0 < 9), SUB, JAL back.",
+   "Run: nine different inputs are tried. Open the waveform to watch a0 count down."
+  ],
+  "problem": "Write your first RISC-V program. Read a number from address 0x200, decide whether it is divisible by 9 using only repeated subtraction, and store 1 (yes) or 0 (no) at 0x204. The program is written with tasks that emit one instruction each, then runs on a real RV32I core in the testbench."
+ },
+ {
+  "id": "rv-asm-sum",
+  "title": "Assembly: sum an array",
+  "group": "RISC-V assembly programs",
+  "gid": "rv-asm",
+  "n": 2,
+  "tasks": [
+   "Study the loop: BEQ exits when the counter hits zero.",
+   "Add the two missing instructions: the sum += element, and the pointer advance by 4 bytes.",
+   "Run: arrays of five, one, zero and eight numbers (with negatives) are tested."
+  ],
+  "problem": "Sum n words that start at address 0x300 (n is at 0x200) and store the sum at 0x204. This is the classic pointer loop: load, add, advance the pointer, count down."
+ },
+ {
+  "id": "rv-asm-gcd",
+  "title": "Assembly: a function and the stack",
+  "group": "RISC-V assembly programs",
+  "gid": "rv-asm",
+  "n": 3,
+  "tasks": [
+   "Read the calling convention in the comments: s0 is callee-saved, so gcd must restore it.",
+   "Add the SW that saves s0 on the stack in the prologue and the LW that restores it in the epilogue.",
+   "Run: five gcd calls, each checks the answer, s0 and sp."
+  ],
+  "problem": "The main program calls gcd(a, b) with JAL and expects the answer in a0. The gcd function is written, but it uses s0, a saved register, without saving it. After the call the caller finds its own s0 destroyed."
+ },
+ {
+  "id": "rv-asm-sort",
+  "title": "Assembly: bubble sort",
+  "group": "RISC-V assembly programs",
+  "gid": "rv-asm",
+  "n": 4,
+  "tasks": [
+   "Read the inner loop: a2 = a[i-1], a3 = a[i], skip when already in order.",
+   "Write the swap: two SW instructions, then set the swapped flag t0 = 1.",
+   "Run: mixed, sorted, reversed and negative arrays are tested."
+  ],
+  "problem": "A bubble sort over n words at 0x300 (signed). The loop structure, the compare and the pass logic are done. The swap is missing, so the array never changes."
+ },
+ {
+  "id": "rv-maindec",
+  "title": "Main decoder: the control table",
+  "group": "Single-cycle processor",
+  "gid": "rv-sc",
+  "n": 1,
+  "tasks": [
+   "Compare each case line of rv_maindec with the table above.",
+   "Fix the three wrong rows. Think about what each signal does: does sw write memory? what does jal put in rd? what does auipc add to the immediate?",
+   "Run: every instruction class is compared with the table."
+  ],
+  "problem": "The main decoder turns the 7-bit opcode into the control signals of the single-cycle datapath. Three rows of the control table are wrong: sw, jal and auipc."
+ },
+ {
+  "id": "rv-aludec",
+  "title": "ALU decoder: funct3 and funct7",
+  "group": "Single-cycle processor",
+  "gid": "rv-sc",
+  "n": 2,
+  "tasks": [
+   "Read the comments: sub needs BOTH an R-type opcode (opb5) and funct7 bit 5.",
+   "Fix the three lines. For shifts, funct7 bit 5 = 1 means arithmetic (sra).",
+   "Run: all 96 input combinations are checked."
+  ],
+  "problem": "The ALU decoder picks the ALU operation from aluop, funct3 and bit 5 of funct7. Three decodings are wrong: addi acts like sub, srl and sra are swapped, and sltu acts like slt."
+ },
+ {
+  "id": "rv-sc-luixor",
+  "title": "Extend the processor: lui and xor",
+  "group": "Single-cycle processor",
+  "gid": "rv-sc",
+  "n": 3,
+  "tasks": [
+   "TODO 1 in rv_maindec: add the lui row (regwrite, alusrc, asrc = 2 so the ALU adds the immediate to zero, immsrc = 3).",
+   "TODO 2 in rv_aludec: add xor (funct3 = 100) to alucontrol 4.",
+   "Run: five results are compared with the reference model. Open the waveform to follow lui through the datapath."
+  ],
+  "problem": "The single-cycle processor is complete except for two things: the main decoder has no lui and the ALU decoder does not know xor (although the ALU itself does). Extend the control logic so the program at the bottom of the testbench runs. This is the classic Harris and Harris exercise, rebuilt with our own program."
+ },
+ {
+  "id": "rv-sc-jump",
+  "title": "jal, jalr and the link register",
+  "group": "Single-cycle processor",
+  "gid": "rv-sc",
+  "n": 4,
+  "tasks": [
+   "Fix the write-back mux: resultsrc = 2 selects PC+4.",
+   "Fix pcnext for jalr: the target is the ALU result with bit 0 cleared.",
+   "Run: a program calls a function with jal and returns with jalr."
+  ],
+  "problem": "Function calls need jal (jump and link) and jalr (return through a register). In this core the link register gets the ALU result instead of PC+4, and jalr jumps to the PC-relative target instead of rs1 + imm."
+ },
+ {
+  "id": "rv-mc-fsm",
+  "title": "Multicycle controller: the FSM",
+  "group": "Multicycle and pipelined processors",
+  "gid": "rv-mp",
+  "n": 1,
+  "tasks": [
+   "Read the table of states above.",
+   "Fix the three states in rv_mc_ctrl.",
+   "Run: the testbench compares the packed control outputs cycle by cycle and names the instruction and state that disagree."
+  ],
+  "problem": "In the multicycle processor one instruction takes several clock cycles and a finite state machine steps through them. The testbench checks every control output in every state of lw, sw, add, sub, sra, slt, addi, xori, beq and jal. Three states are wrong: after MEMADR the next states are swapped, ALUWB does not write the register file, and BEQ never updates the PC."
+ },
+ {
+  "id": "rv-mc-cpu",
+  "title": "Multicycle processor: the datapath",
+  "group": "Multicycle and pipelined processors",
+  "gid": "rv-mp",
+  "n": 2,
+  "tasks": [
+   "Use the waveform of pc and state to see which instruction goes wrong.",
+   "Fix the three lines in rv_mc.",
+   "Run: a test program (arithmetic, loops, loads, stores, a jal) is run with a unified instruction/data memory and every result checked."
+  ],
+  "problem": "The controller is correct but the multicycle datapath has three bugs: PC + 4 is computed with the wrong constant, a store writes rs1 instead of rs2, and OldPC is overwritten every cycle so branches and jal go to the wrong place."
+ },
+ {
+  "id": "rv-fwd",
+  "title": "Pipeline forwarding unit",
+  "group": "Multicycle and pipelined processors",
+  "gid": "rv-mp",
+  "n": 3,
+  "tasks": [
+   "MEM is newer than WB: if both match rs1e, MEM wins.",
+   "Never forward register x0, and only forward when the older instruction really writes (regwrite = 1).",
+   "Run: 50 directed and random situations are compared with the reference."
+  ],
+  "problem": "In a 5-stage pipeline an instruction often needs a result that has not been written back yet. The forwarding unit decides, for each ALU input in EX, whether to take the register file value, the value in WB or the value in MEM. This one has three mistakes."
+ },
+ {
+  "id": "rv-loaduse",
+  "title": "Pipeline hazards: load-use stall and flush",
+  "group": "Multicycle and pipelined processors",
+  "gid": "rv-mp",
+  "n": 4,
+  "tasks": [
+   "The stall must not trigger when the load writes x0.",
+   "On a taken branch/jump flush the decode stage as well.",
+   "A stall must insert a bubble into EX (flushe). Run: 108 combinations of registers, loads and branches."
+  ],
+  "problem": "Some hazards cannot be solved by forwarding: a lw result exists only at the end of MEM, so an instruction that needs it in the next cycle has to wait one cycle (stall). A taken branch or jump discovered in EX has to flush the two wrong-path instructions behind it."
+ },
+ {
+  "id": "rv-pipe-cpu",
+  "title": "Pipelined processor: find three bugs",
+  "group": "Multicycle and pipelined processors",
+  "gid": "rv-mp",
+  "n": 5,
+  "tasks": [
+   "Run the testbench first: the memory words that are wrong tell you which feature is broken (link register? branch after addi? write-then-read?).",
+   "Fix the three lines marked in the TODO.",
+   "Run again until the test program, with all kinds of hazards, gives the right results."
+  ],
+  "problem": "The whole 5-stage pipeline with forwarding, stalls and flushes is here, with three bugs hidden in it: jal results are forwarded wrongly, the register file is written at the wrong clock edge, and the branch compares un-forwarded values."
+ },
+ {
+  "id": "rv-ver-sb",
+  "title": "Verification: write a scoreboard",
+  "group": "RISC-V verification",
+  "gid": "rv-ver",
+  "n": 1,
+  "tasks": [
+   "Read how the testbench feeds one good design and three faulty ones (A: sub acts like add, B: bltu goes the wrong way, C: auipc forgets to write).",
+   "Compare the whole packet in rv_scoreboard, ignoring wdata when no register is written.",
+   "Run: every bug must be flagged at exactly the first instruction where the packets differ, and the good design must never be flagged."
+  ],
+  "problem": "Verification asks one question: does the design do what the reference model says? A scoreboard compares the design's retire packets (pc, destination register, write enable, data) with the reference model's. This one looks only at the data, so it misses two of three bugs."
+ },
+ {
+  "id": "rv-ver-cov",
+  "title": "Verification: functional coverage",
+  "group": "RISC-V verification",
+  "gid": "rv-ver",
+  "n": 2,
+  "tasks": [
+   "Fix the counter of lw (it is a load, not an I-type) and of jalr (not jal).",
+   "A RAW pair means an instruction reads the register written by the one right before; x0 never counts.",
+   "Run: 122 instructions from five programs are counted and compared with the reference count."
+  ],
+  "problem": "Tests pass, but how do you know they exercised the design? A coverage collector counts what the test program did: how many instructions of each class and how many read-after-write pairs. This one puts loads and jalr under the wrong class and counts x0 dependencies."
+ },
+ {
+  "id": "rv-ver-rand",
+  "title": "Verification: constrained-random stimulus",
+  "group": "RISC-V verification",
+  "gid": "rv-ver",
+  "n": 3,
+  "tasks": [
+   "Make funct7 of the R-type legal: 0x00, or 0x20 only for sub (funct3 = 0) and sra (funct3 = 5).",
+   "Make the immediate of slli / srli / srai legal (upper bits 0, or 0x20 for srai).",
+   "Run: 2000 instructions are checked for legality, class balance and variety."
+  ],
+  "problem": "Directed tests only cover what you thought of. A constrained-random generator produces many legal instructions that exercise unexpected combinations. The generator below produces R-type and I-type instructions with random funct7 and immediates, so it emits illegal instructions (a sub with funct3 = 1, shifts with garbage in the immediate)."
+ },
+ {
+  "id": "rv-cap",
+  "title": "Capstone: debug the processor",
+  "group": "RISC-V verification",
+  "gid": "rv-ver",
+  "n": 4,
+  "tasks": [
+   "Run and read which result words are wrong.",
+   "Work backwards: which instruction produces each wrong word, and which module handles it?",
+   "Fix all three bugs. Do not rewrite modules: the bugs are one line each."
+  ],
+  "problem": "No hints this time. A single-cycle core runs a program that tests lui, auipc, signed and unsigned branches, jal and jalr, and some of the results are wrong. Three independent bugs are hidden in three different modules. Use the testbench output and the waveform like a real verification engineer."
+ }
+]

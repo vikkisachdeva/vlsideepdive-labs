@@ -23,6 +23,8 @@ const LABS = [
     desc: "Floorplan, placement, CTS, routing and signoff with OpenROAD on Sky130: real layouts and reports for every setting, live signoff STA, and a RISC-V project." },
   { id: "soc", title: "SoC & AXI labs", href: "/soc/", tag: "SoC architecture · AXI · 18 labs · quizzes",
     desc: "SoC architecture hands-on: memory maps and boot, AHB-Lite pipelining and wait states, UART baud, NVIC priorities, AXI handshakes, bursts, WSTRB, IDs, arbiters, an AXI-Lite register block and a mini-SoC bring-up." },
+  { id: "rv", title: "RISC-V labs", href: "/rv/", tag: "RISC-V · CPU design · 24 labs · quizzes",
+    desc: "Build and debug a RISC-V CPU in your browser: instruction fields and immediates, the ALU, assembly programs, single-cycle, multicycle and pipelined processors, forwarding and hazards, and verification. Inspired by Harris and Harris, Digital Design and Computer Architecture: RISC-V Edition." },
   { id: "lp", title: "Low power (UPF) labs", href: "/lp/", tag: "Low power · UPF · 36 labs · quizzes",
     desc: "Low-power design and verification with UPF: static checks for isolation, level shifters and retention, power-aware simulation, domain and voltage planning, and clock gating with measured power savings." },
   { id: "interview", title: "Interview questions by company", href: "/interview/", tag: "Interview prep",
@@ -60,6 +62,7 @@ const HOME_CARDS = [
     desc: "Signoff skills: validating constraints, clocks, timing exceptions, OCV and CRPR, latches, ECO fixes and multi-corner signoff." },
   labById("pd"),
   labById("soc"),
+  labById("rv"),
   labById("lp"),
 ];
 
@@ -69,7 +72,7 @@ const HOME_CARDS = [
   if (nav) {
     // Short labels for the tab bar; the full titles stay on the cards.
     const SHORT = { logic: "Logic design", verilog: "Verilog", systemverilog: "SystemVerilog", vhdl: "VHDL", sva: "SVA & coverage", dv: "DV",
-      synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", lp: "Low power", interview: "Interview Qs", tips: "Tips" };
+      synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", rv: "RISC-V", lp: "Low power", interview: "Interview Qs", tips: "Tips" };
     const inner = document.createElement("div");
     inner.className = "labs-in";
     const home = document.createElement("a");
@@ -110,7 +113,7 @@ const HOME_CARDS = [
 })();
 
 // Accounts and leaderboards (/lb.js), on every page
-(function () { const s = document.createElement("script"); s.src = "/lb.js?v=96094ba5f5"; s.defer = true; document.head.appendChild(s); })();
+(function () { const s = document.createElement("script"); s.src = "/lb.js?v=e2c2b37b57"; s.defer = true; document.head.appendChild(s); })();
 
 // Tip box inside a lab: <div class="lab-tip" data-topics="STA,Constraints"></div>
 // Tips come from /tips/tips.md. A tip's "Labs:" line ties it to lab ids: those tips show first
@@ -477,7 +480,7 @@ window.vddQuizNudge = function () {
   nav.appendChild(btn);
 
   const TOOL = { logic: "Logic design", verilog: "Verilog", systemverilog: "SystemVerilog", vhdl: "VHDL", sva: "SVA & coverage", dv: "Design verification",
-    synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", lp: "Low power", iq: "Interview labs" };
+    synth: "Synthesis", cdc: "CDC", sta: "STA & SDC", pd: "Physical design", soc: "SoC & AXI", rv: "RISC-V", lp: "Low power", iq: "Interview labs" };
   let items = null, loading = null;
   const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   function load() {

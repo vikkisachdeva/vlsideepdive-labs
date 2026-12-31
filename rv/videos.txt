@@ -1,0 +1,16 @@
+# RISC-V labs: videos per track. Add the four-part series (RISC-V design and verification P1-P4) as they publish.
+[rv-isa]
+https://www.youtube.com/watch?v=Bw8A6dpyl1U | RISC-V CPU Design & Verification - Complete Course (5.6 Hours): ISA to Pipeline to Ibex RTL
+https://www.youtube.com/watch?v=wxZnWl2Zrsc | Evolution of RISC V Architecture
+https://www.youtube.com/watch?v=wmDRisaKqiY | RISC-V Explained: Is it a Threat to x86 and ARM?
+[rv-asm]
+https://www.youtube.com/watch?v=Bw8A6dpyl1U | RISC-V CPU Design & Verification - Complete Course (5.6 Hours): ISA to Pipeline to Ibex RTL
+[rv-sc]
+https://www.youtube.com/watch?v=Bw8A6dpyl1U | RISC-V CPU Design & Verification - Complete Course (5.6 Hours): ISA to Pipeline to Ibex RTL
+[rv-mp]
+https://www.youtube.com/watch?v=Bw8A6dpyl1U | RISC-V CPU Design & Verification - Complete Course (5.6 Hours): ISA to Pipeline to Ibex RTL
+https://www.youtube.com/watch?v=4Ah33jIGTZs | RISC-V Pipelined Processor and Read after Write (RAW) Hazards
+[rv-ver]
+https://www.youtube.com/watch?v=Bw8A6dpyl1U | RISC-V CPU Design & Verification - Complete Course (5.6 Hours): ISA to Pipeline to Ibex RTL
+https://www.youtube.com/watch?v=fm42-SsctHw | riscv-dv in miniature: random RISC-V instructions vs an ISS | Verification Lab Walkthrough
+https://www.youtube.com/watch?v=8dtqTPIv2do | VeriRISC CPU | SystemVerilog Lab Walkthrough
