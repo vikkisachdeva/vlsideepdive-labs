@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-30T18:34:23+00:00",
- "video_count": 1103,
+ "updated": "2026-12-31T00:31:38+00:00",
+ "video_count": 1107,
  "videos": [
+  {
+   "id": "qsz7KJZdrRE",
+   "title": "Ant Group LLaDA3.0-Live: Open 7.9B Voice AI Stops in 0.6 s When Interrupted | AI News Decoded 24",
+   "published": "2026-12-30T22:00:21+00:00"
+  },
+  {
+   "id": "n5w2Nw5RXZI",
+   "title": "Nvidia AI Chips Use 7% of World EUV Capacity, 8.7% by Mid-2027: Epoch AI | Silicon News Decoded 37",
+   "published": "2026-12-30T19:00:22+00:00"
+  },
   {
    "id": "MfyuLTgsf3o",
    "title": "Innatera Pulsar: Brain-Like Chip Runs on 400 µW, Due in a 2027 Baby Monitor | Chip Builders 12",
    "published": "2026-12-30T18:00:18+00:00"
-  },
-  {
-   "id": "JffESoaEHU0",
-   "title": "Why Your Phone Chip Has Big and Small Cores (big.LITTLE Explained)",
-   "published": "2026-12-30T17:00:16+00:00"
-  },
-  {
-   "id": "2ouhPhdMW98",
-   "title": "Sand AI MAGI-2: 482B Open Video Model Needs 8 GPUs With 240 GB Each | AI News Decoded 23",
-   "published": "2026-12-30T15:30:00+00:00"
   }
  ]
 }
