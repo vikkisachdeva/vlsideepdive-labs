@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-31T08:03:28+00:00",
- "video_count": 1110,
+ "updated": "2026-12-31T16:32:42+00:00",
+ "video_count": 1119,
  "videos": [
   {
-   "id": "KAbdKlH9xfg",
-   "title": "DFF, async active-low reset | Verilog Lab Walkthrough",
-   "published": "2026-12-31T07:30:33+00:00"
+   "id": "qFUkjgVFFFY",
+   "title": "Google Says Attacker Copied Code From 2 Gemini 4 Models on Dec 24-25 | AI News Decoded 25",
+   "published": "2026-12-31T15:30:08+00:00"
   },
   {
-   "id": "PM0DfxI2d1g",
-   "title": "MiniSoC: the full flow on a RISC-V core | Physical Design Lab Walkthrough",
-   "published": "2026-12-31T05:30:20+00:00"
+   "id": "KHsCk0A-gaA",
+   "title": "Broadcom 3,000 W AI Chip: Frore LiquidJet Cools 400 W/cm² Hot Spots | Silicon News Decoded 38",
+   "published": "2026-12-31T14:00:14+00:00"
   },
   {
-   "id": "L3n7tPnFybM",
-   "title": "Project 3: APB register block | Verification Lab Walkthrough",
-   "published": "2026-12-31T03:30:22+00:00"
+   "id": "8thDx_-NX3E",
+   "title": "Nvidia -2.5% as Customers Weigh Rival AI Chips: The Tech Behind It | Chip Stocks Decoded 11",
+   "published": "2026-12-31T13:30:18+00:00"
   }
  ]
 }

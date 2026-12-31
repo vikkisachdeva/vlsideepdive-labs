@@ -1,6 +1,30 @@
 {
-"updated": "2026-12-31T08:03:37+00:00",
+"updated": "2026-12-31T16:32:49+00:00",
 "videos": [
+{
+"id": "qFUkjgVFFFY",
+"title": "Google Says Attacker Copied Code From 2 Gemini 4 Models on Dec 24-25 | AI News Decoded 25"
+},
+{
+"id": "KHsCk0A-gaA",
+"title": "Broadcom 3,000 W AI Chip: Frore LiquidJet Cools 400 W/cm² Hot Spots | Silicon News Decoded 38"
+},
+{
+"id": "8thDx_-NX3E",
+"title": "Nvidia -2.5% as Customers Weigh Rival AI Chips: The Tech Behind It | Chip Stocks Decoded 11"
+},
+{
+"id": "an2IIPckSzE",
+"title": "Analysis flow and timing summary | STA Lab Walkthrough"
+},
+{
+"id": "gMBdfVMXEQI",
+"title": "RISC-V Design & Verification Part 1: ISA, Architecture vs Microarchitecture, CISC vs RISC"
+},
+{
+"id": "36xrpDqvUoU",
+"title": "DFF, async active-low reset | VHDL Lab Walkthrough"
+},
 {
 "id": "KAbdKlH9xfg",
 "title": "DFF, async active-low reset | Verilog Lab Walkthrough"
