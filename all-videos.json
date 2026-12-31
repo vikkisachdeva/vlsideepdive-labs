@@ -1,6 +1,22 @@
 {
-"updated": "2026-12-31T16:32:49+00:00",
+"updated": "2026-12-31T22:43:40+00:00",
 "videos": [
+{
+"id": "lzB2uuzKUaQ",
+"title": "China Telecom Xing4.1-Flash: 285B Open Model Trained on 8,192 Huawei Chips | AI News Decoded 26"
+},
+{
+"id": "Q19yeHvaIEY",
+"title": "Innosilicon DRAM-on-Logic Chip Claims 32 TB/s, Equal to 16 HBM4 Stacks | Silicon News Decoded 39"
+},
+{
+"id": "n1MY-g3499A",
+"title": "ETH Zurich Test: AI Scores 98% on Analogue Circuit Questions, Up From 29% | Chip Builders 13"
+},
+{
+"id": "TLjgeL1Ti80",
+"title": "What Is a CPU Cache? Why a Tiny Memory Makes Chips So Fast (L1, L2, L3)"
+},
 {
 "id": "qFUkjgVFFFY",
 "title": "Google Says Attacker Copied Code From 2 Gemini 4 Models on Dec 24-25 | AI News Decoded 25"
