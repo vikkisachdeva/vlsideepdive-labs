@@ -1,6 +1,18 @@
 {
-"updated": "2026-12-31T00:31:48+00:00",
+"updated": "2026-12-31T08:03:37+00:00",
 "videos": [
+{
+"id": "KAbdKlH9xfg",
+"title": "DFF, async active-low reset | Verilog Lab Walkthrough"
+},
+{
+"id": "PM0DfxI2d1g",
+"title": "MiniSoC: the full flow on a RISC-V core | Physical Design Lab Walkthrough"
+},
+{
+"id": "L3n7tPnFybM",
+"title": "Project 3: APB register block | Verification Lab Walkthrough"
+},
 {
 "id": "qsz7KJZdrRE",
 "title": "Ant Group LLaDA3.0-Live: Open 7.9B Voice AI Stops in 0.6 s When Interrupted | AI News Decoded 24"
@@ -123,7 +135,7 @@
 },
 {
 "id": "A1ka4vSe9ZQ",
-"title": "Penn State: 200 2D Transistors Wired From the Side, 1 Contact for 3 Sheets | Silicon News Decoded 32"
+"title": "Penn State Wires 3 Atom-Thin Transistor Layers With 1 Side Contact | Silicon News Decoded 32"
 },
 {
 "id": "hMabnqLIU1Q",
@@ -135,7 +147,7 @@
 },
 {
 "id": "g3DmEF8Vq7g",
-"title": "Clock Domain Crossing (CDC) Full Course | Zero to Hero in 7 Hours"
+"title": "Clock Domain Crossing (CDC) Full Course | Zero to Hero in 4.5 Hours"
 },
 {
 "id": "a3mfbmko400",
