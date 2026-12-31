@@ -273,3 +273,185 @@ dict(id="rv-asm-sort", title="Assembly: bubble sort",
  quiz=[dict(q="Which branch is right for a signed compare 'a3 >= a2'?", options=["BGE", "BGEU", "BEQ", "BNE"], answer=0, explain="BGE is the signed greater-or-equal; BGEU treats the operands as unsigned."),
        dict(q="Why is the swapped flag needed?", options=["To end the sort as soon as a full pass changed nothing", "To count comparisons", "To avoid loading twice", "Because SW needs it"], answer=0, explain="If a pass makes no swap, the array is sorted.")]),
 ]
+
+
+# ================= more assembly labs (Harris lab 10 and 11 topics, our own programs) =================
+B2L_SOL = HEAD + """  task code; begin
+    LW   (a0, zero, 12'h200);       // a0 = a big-endian word
+    ANDI (t0, a0, 12'hFF);          // byte 0 ...
+    SLLI (t0, t0, 24);              // ... goes to byte 3
+    SRLI (t1, a0, 8);
+    ANDI (t1, t1, 12'hFF);          // byte 1 ...
+    SLLI (t1, t1, 16);              // ... goes to byte 2
+    SRLI (t2, a0, 16);
+    ANDI (t2, t2, 12'hFF);          // byte 2 ...
+    SLLI (t2, t2, 8);               // ... goes to byte 1
+    SRLI (t3, a0, 24);              // byte 3 goes to byte 0
+    OR   (a1, t0, t1);
+    OR   (a1, a1, t2);
+    OR   (a1, a1, t3);
+    SW   (a1, zero, 12'h204);       // byte-swapped word
+    HALT;
+  end endtask
+""" + ASMLIB
+B2L_BAD = once(B2L_SOL, """    SRLI (t1, a0, 8);
+    ANDI (t1, t1, 12'hFF);          // byte 1 ...
+    SLLI (t1, t1, 16);              // ... goes to byte 2
+    SRLI (t2, a0, 16);
+    ANDI (t2, t2, 12'hFF);          // byte 2 ...
+    SLLI (t2, t2, 8);               // ... goes to byte 1
+""", """    // TODO: do the same for byte 1 (shift right 8, mask, shift left 16) in t1
+    //       and for byte 2 (shift right 16, mask, shift left 8) in t2
+    ADDI (t1, zero, 0);
+    ADDI (t2, zero, 0);
+""")
+def _bs(v): return int.from_bytes(v.to_bytes(4, 'big'), 'little')
+B2L_TESTS = [("swap 0x%08x" % v, {0x200: v}, {0x204: _bs(v)}) for v in (0x12345678, 0xAABBCCDD, 0x000000FF, 0x80000001, 0xDEADBEEF, 0)]
+
+DF_SOL = HEAD + """  integer L_div9, L_loop, L_done;
+  task code; begin
+    // ---- main: call div9(x) where x is at 0x200, store the answer at 0x204
+    LW   (a0, zero, 12'h200);       // argument goes in a0
+    JAL  (ra, L_div9);              // call: ra = address of the next instruction
+    SW   (a0, zero, 12'h204);       // the function returns its answer in a0
+    SW   (ra, zero, 12'h208);       // ra still holds the return address
+    HALT;
+    // ---- int div9(unsigned x): 1 if x is divisible by 9, else 0
+    L_div9 = n;
+    ADDI (t0, zero, 9);
+    L_loop = n;
+    BLT  (a0, t0, L_done);
+    SUB  (a0, a0, t0);
+    JAL  (zero, L_loop);
+    L_done = n;
+    SLTIU(a0, a0, 1);
+    JALR (zero, ra, 0);             // return
+  end endtask
+""" + ASMLIB
+DF_BAD = once(DF_SOL, "    JAL  (ra, L_div9);              // call: ra = address of the next instruction\n", "    // TODO: call the function with JAL, keeping the return address in ra\n")
+DF_TESTS = []
+for v in (27, 28, 0, 81, 5, 72):
+    DF_TESTS.append(("div9(%d)" % v, {0x200: v}, {0x204: int(v % 9 == 0)}))
+
+SF_SOL = HEAD + """  integer L_sort, L_outer, L_inner, L_noswap, L_endinner;
+  task code; begin
+    // ---- main: sort(base = 0x300, n = 0x200) and check that s0 is untouched
+    ADDI (s0, zero, 12'h77);
+    ADDI (sp, zero, 12'h3F0);
+    ADDI (a0, zero, 12'h300);       // argument 1: pointer to the array
+    LW   (a1, zero, 12'h200);       // argument 2: number of elements
+    JAL  (ra, L_sort);
+    SW   (s0, zero, 12'h204);       // s0 must still be 0x77
+    SW   (sp, zero, 12'h208);       // sp must be 0x3F0 again
+    HALT;
+    // ---- void sort(int *a /*a0*/, int n /*a1*/): bubble sort; uses s0 as the swapped flag
+    L_sort = n;
+    ADDI (sp, sp, -16);
+    SW   (s0, sp, 12);              // save s0 because we use it
+    L_outer = n;
+    ADDI (s0, zero, 0);             // swapped = 0
+    ADDI (t1, zero, 1);             // i = 1
+    L_inner = n;
+    BGE  (t1, a1, L_endinner);
+    SLLI (t2, t1, 2);
+    ADD  (t2, t2, a0);
+    LW   (a2, t2, -4);
+    LW   (a3, t2, 0);
+    BGE  (a3, a2, L_noswap);
+    SW   (a3, t2, -4);
+    SW   (a2, t2, 0);
+    ADDI (s0, zero, 1);
+    L_noswap = n;
+    ADDI (t1, t1, 1);
+    JAL  (zero, L_inner);
+    L_endinner = n;
+    BNE  (s0, zero, L_outer);
+    LW   (s0, sp, 12);              // restore s0
+    ADDI (sp, sp, 16);
+    JALR (zero, ra, 0);
+  end endtask
+""" + ASMLIB
+SF_BAD = once(SF_SOL, """    ADDI (a0, zero, 12'h300);       // argument 1: pointer to the array
+    LW   (a1, zero, 12'h200);       // argument 2: number of elements
+""", """    // TODO: put the arguments in the argument registers:
+    //       a0 = the array address 0x300, a1 = the number of elements (word at 0x200)
+""")
+SF_TESTS = []
+for name, arr in (("5 numbers", [9, -2, 4, 4, 0]), ("sorted", [1, 2, 3, 4]), ("reverse", [8, 7, 6, 5, 4, 3])):
+    init = {0x200: len(arr)}
+    for i, v in enumerate(arr): init[0x300 + 4 * i] = v & M32
+    exp = {0x300 + 4 * i: v & M32 for i, v in enumerate(sorted(arr))}; exp[0x204] = 0x77; exp[0x208] = 0x3F0
+    SF_TESTS.append(("sort " + name, init, exp))
+
+FACT_SOL = HEAD + """  integer L_fact, L_base, L_mul, L_muldone, L_ep;
+  task code; begin
+    // ---- main
+    LW   (a0, zero, 12'h200);
+    ADDI (sp, zero, 12'h3F0);
+    JAL  (ra, L_fact);
+    SW   (a0, zero, 12'h204);       // n!
+    SW   (sp, zero, 12'h208);       // sp must be back at 0x3F0
+    HALT;
+    // ---- unsigned fact(unsigned n): n < 2 ? 1 : n * fact(n - 1)    (no multiply instruction: add in a loop)
+    L_fact = n;
+    ADDI (sp, sp, -8);
+    SW   (ra, sp, 4);               // save the return address: we call ourselves
+    SW   (a0, sp, 0);               // save n: the recursive call changes a0
+    ADDI (t0, zero, 2);
+    BLT  (a0, t0, L_base);          // n < 2: result is 1
+    ADDI (a0, a0, -1);
+    JAL  (ra, L_fact);              // a0 = fact(n - 1)
+    LW   (t1, sp, 0);               // t1 = n
+    ADDI (t2, zero, 0);             // t2 = 0
+    L_mul = n;
+    BEQ  (t1, zero, L_muldone);
+    ADD  (t2, t2, a0);              // t2 += fact(n-1), n times
+    ADDI (t1, t1, -1);
+    JAL  (zero, L_mul);
+    L_muldone = n;
+    ADDI (a0, t2, 0);
+    JAL  (zero, L_ep);
+    L_base = n;
+    ADDI (a0, zero, 1);
+    L_ep = n;
+    LW   (ra, sp, 4);               // restore ra and free the frame
+    ADDI (sp, sp, 8);
+    JALR (zero, ra, 0);
+  end endtask
+""" + ASMLIB
+FACT_BAD = once(FACT_SOL, "    SW   (a0, sp, 0);               // save n: the recursive call changes a0\n", "    // TODO: save n on the stack too (SW a0 at sp + 0)\n")
+FACT_TESTS = [("fact(%d)" % v, {0x200: v}, {0x204: __import__('math').factorial(v), 0x208: 0x3F0}) for v in (0, 1, 2, 3, 5, 6, 7)]
+
+LABS += [
+dict(id="rv-asm-big2little", title="Assembly: swap the bytes of a word",
+ problem="Convert a 32-bit word from big-endian to little-endian: read it from 0x200, reverse its four bytes and store the result at 0x204. Byte 0 is done; bytes 1 and 2 are missing.",
+ tasks=["See how byte 0 is moved: mask with ANDI, move with SLLI.", "Do bytes 1 and 2 the same way: shift right to bring the byte down, mask it, shift left to its new place.", "Run: six values are swapped and compared."],
+ learn="Shifts and masks are the RISC-V way to take a word apart. Endianness only matters when bytes cross a boundary, as in network protocols or files.",
+ html=TIPS, design=B2L_BAD, sol=B2L_SOL, tb=asm_tb(B2L_TESTS, 300),
+ quiz=[dict(q="Which instruction keeps only the low byte of a register?", options=["ANDI rd, rs, 0xFF", "ORI rd, rs, 0xFF", "SLLI rd, rs, 8", "SRLI rd, rs, 24"], answer=0, explain="AND with 0xFF clears everything except bits 7:0."),
+       dict(q="RISC-V memory is little-endian. Where is the least significant byte of a word?", options=["At the lowest address", "At the highest address", "In the middle", "It depends on the register"], answer=0, explain="Little-endian stores the least significant byte first, at the lowest address.")]),
+
+dict(id="rv-asm-div9fn", title="Assembly: write the function call",
+ problem="Turn the divisible-by-9 loop into a function. The function itself is done: argument in a0, result in a0, return with jalr. The call in main is missing.",
+ tasks=["Put the argument in a0 (it is already loaded).", "Call the function with JAL ra, label.", "Run: the answer must come back in a0 and ra must still hold the return address afterwards."],
+ learn="A call is just a jump that remembers where to come back: JAL writes PC+4 into ra, and JALR x0, ra, 0 jumps back. Arguments and results travel in a0 to a7.",
+ html=TIPS, design=DF_BAD, sol=DF_SOL, tb=asm_tb(DF_TESTS, 400),
+ quiz=[dict(q="Which register holds the return address by convention?", options=["ra (x1)", "sp (x2)", "a0 (x10)", "t0 (x5)"], answer=0, explain="ra is x1: jal ra, f links there and ret jumps back through it."),
+       dict(q="Where does a function put its return value?", options=["a0", "ra", "sp", "x0"], answer=0, explain="a0 (and a1 for 64-bit results) is the return-value register.")]),
+
+dict(id="rv-asm-sortfn", title="Assembly: pass arguments to a sort function",
+ problem="The bubble sort is now a function sort(a0 = array address, a1 = count). It saves and restores s0, which it uses. The caller forgot to set up the arguments.",
+ tasks=["Load a0 with the address 0x300 (ADDI from zero).", "Load a1 with the element count from 0x200.", "Run: arrays are sorted, s0 is still 0x77 and sp is back to 0x3F0 afterwards."],
+ learn="The convention is a contract: the caller sets a0..a7, the callee keeps s0..s11 and sp. When both follow it, any function can call any other.",
+ html=TIPS, design=SF_BAD, sol=SF_SOL, tb=asm_tb(SF_TESTS, 1500),
+ quiz=[dict(q="Which registers can a function overwrite freely?", options=["t0 to t6 and a0 to a7", "s0 to s11", "sp", "ra only"], answer=0, explain="Temporaries and argument registers are caller-saved: the caller expects them to change."),
+       dict(q="Why does sort save s0 on the stack?", options=["It uses s0 and s0 is callee-saved", "To pass an argument", "Because the stack is faster", "To hold the return address"], answer=0, explain="A callee that uses s0 must restore it before returning.")]),
+
+dict(id="rv-asm-fact", title="Assembly: recursive factorial",
+ problem="fact(n) = n * fact(n - 1) with fact(0) = fact(1) = 1, written as a recursive function with a stack frame. RV32I has no multiply, so the product is an addition loop. The function forgets to save n before it calls itself.",
+ tasks=["Read the prologue: ra is saved because the function calls itself.", "Add the missing SW that saves n (a0) at sp + 0.", "Run: 0! to 7! are checked and sp must come back to 0x3F0."],
+ learn="Recursion needs a stack frame per call: the return address and everything you still need after the call. Without saving n, the recursive call destroys it.",
+ html=TIPS, design=FACT_BAD, sol=FACT_SOL, tb=asm_tb(FACT_TESTS, 2500),
+ quiz=[dict(q="What happens if a recursive function does not save ra?", options=["It returns to the wrong place after the inner call", "Nothing", "The stack grows", "n changes"], answer=0, explain="The inner jal overwrites ra, so the outer return would loop back inside the function."),
+       dict(q="How deep does fact(5) recurse?", options=["5 calls below the first", "1 call", "25 calls", "No recursion"], answer=0, explain="fact(5) calls fact(4) ... fact(1): five stack frames in total.")]),
+]

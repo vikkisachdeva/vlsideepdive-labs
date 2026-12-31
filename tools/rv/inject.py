@@ -3,12 +3,13 @@ usage: python3 inject.py <repo>"""
 import json, os, re, sys, importlib
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = sys.argv[1]
 sys.path.insert(0, HERE)
-ORDER = ['g_isa', 'g_asm', 'g_sc', 'g_mp', 'g_ver']
+ORDER = ['g_isa', 'g_asm', 'g_sc', 'g_mp', 'g_ver', 'g_hdl']
 NOTE = {
  'rv-isa': "From the RISC-V course, Part 1 and 2: instruction fields, immediates, the ALU, the register file, branches and byte loads. Each lab has something broken: fix it, run, get PASS.",
  'rv-asm': "Assembly programs, Part 2: write the loops yourself with a tiny assembler built from Verilog tasks. The program then runs on a real RISC-V core.",
  'rv-sc': "The single-cycle processor, Part 2: control tables, the ALU decoder, adding instructions and function calls.",
  'rv-mp': "Multicycle and pipelined processors, Part 3: the FSM controller, forwarding, load-use stalls and flushes.",
+ 'rv-hdl': "RTL writing, from the Harris and Harris HDL companion topics: fix and write combinational blocks, flops, FSMs, counters, memories and a register file in Verilog.",
  'rv-ver': "Verification, Part 4: scoreboard, coverage, constrained-random stimulus and a debug capstone.",
 }
 groups, labs, about, quiz, meta = [], [], {}, {}, []

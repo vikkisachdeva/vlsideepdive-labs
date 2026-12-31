@@ -143,6 +143,58 @@
   "problem": "A bubble sort over n words at 0x300 (signed). The loop structure, the compare and the pass logic are done. The swap is missing, so the array never changes."
  },
  {
+  "id": "rv-asm-big2little",
+  "title": "Assembly: swap the bytes of a word",
+  "group": "RISC-V assembly programs",
+  "gid": "rv-asm",
+  "n": 5,
+  "tasks": [
+   "See how byte 0 is moved: mask with ANDI, move with SLLI.",
+   "Do bytes 1 and 2 the same way: shift right to bring the byte down, mask it, shift left to its new place.",
+   "Run: six values are swapped and compared."
+  ],
+  "problem": "Convert a 32-bit word from big-endian to little-endian: read it from 0x200, reverse its four bytes and store the result at 0x204. Byte 0 is done; bytes 1 and 2 are missing."
+ },
+ {
+  "id": "rv-asm-div9fn",
+  "title": "Assembly: write the function call",
+  "group": "RISC-V assembly programs",
+  "gid": "rv-asm",
+  "n": 6,
+  "tasks": [
+   "Put the argument in a0 (it is already loaded).",
+   "Call the function with JAL ra, label.",
+   "Run: the answer must come back in a0 and ra must still hold the return address afterwards."
+  ],
+  "problem": "Turn the divisible-by-9 loop into a function. The function itself is done: argument in a0, result in a0, return with jalr. The call in main is missing."
+ },
+ {
+  "id": "rv-asm-sortfn",
+  "title": "Assembly: pass arguments to a sort function",
+  "group": "RISC-V assembly programs",
+  "gid": "rv-asm",
+  "n": 7,
+  "tasks": [
+   "Load a0 with the address 0x300 (ADDI from zero).",
+   "Load a1 with the element count from 0x200.",
+   "Run: arrays are sorted, s0 is still 0x77 and sp is back to 0x3F0 afterwards."
+  ],
+  "problem": "The bubble sort is now a function sort(a0 = array address, a1 = count). It saves and restores s0, which it uses. The caller forgot to set up the arguments."
+ },
+ {
+  "id": "rv-asm-fact",
+  "title": "Assembly: recursive factorial",
+  "group": "RISC-V assembly programs",
+  "gid": "rv-asm",
+  "n": 8,
+  "tasks": [
+   "Read the prologue: ra is saved because the function calls itself.",
+   "Add the missing SW that saves n (a0) at sp + 0.",
+   "Run: 0! to 7! are checked and sp must come back to 0x3F0."
+  ],
+  "problem": "fact(n) = n * fact(n - 1) with fact(0) = fact(1) = 1, written as a recursive function with a stack frame. RV32I has no multiply, so the product is an addition loop. The function forgets to save n before it calls itself."
+ },
+ {
   "id": "rv-maindec",
   "title": "Main decoder: the control table",
   "group": "Single-cycle processor",
@@ -310,5 +362,237 @@
    "Fix all three bugs. Do not rewrite modules: the bugs are one line each."
   ],
   "problem": "No hints this time. A single-cycle core runs a program that tests lui, auipc, signed and unsigned branches, jal and jalr, and some of the results are wrong. Three independent bugs are hidden in three different modules. Use the testbench output and the waveform like a real verification engineer."
+ },
+ {
+  "id": "rv-hdl-flopenr",
+  "title": "Register with enable and reset",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 1,
+  "tasks": [
+   "Look at the nesting of if statements.",
+   "Reset must win over everything, enable only matters after that.",
+   "Run: 300 random cycles are compared with a reference."
+  ],
+  "problem": "The register file, PC and pipeline registers are all this block: a flip-flop with a synchronous reset and an enable. Here the reset is ignored whenever en = 0."
+ },
+ {
+  "id": "rv-hdl-async",
+  "title": "Asynchronous reset",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 2,
+  "tasks": [
+   "Add the reset to the sensitivity list: `posedge reset`.",
+   "Run: reset is raised in the middle of a clock cycle and q must clear at once."
+  ],
+  "problem": "Some blocks must reset without a clock, for example at power-up. This flop was written with a synchronous reset: raising reset between clock edges does nothing until the next edge."
+ },
+ {
+  "id": "rv-hdl-sync",
+  "title": "Two-flop synchroniser",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 3,
+  "tasks": [
+   "Find where q is assigned.",
+   "q must take the value of the first flop n1.",
+   "Run: q must equal d delayed by exactly two cycles."
+  ],
+  "problem": "A signal from another clock domain can change right at the clock edge and make a flop metastable. The standard fix is two flops in a row. This one drives q from the first-stage input instead of the second flop."
+ },
+ {
+  "id": "rv-hdl-priority",
+  "title": "Priority circuit with casez",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 4,
+  "tasks": [
+   "Remember: casez takes the first matching case.",
+   "Order the cases so that a[3] is checked first.",
+   "Run: all 16 inputs are checked."
+  ],
+  "problem": "A priority circuit marks the most important request. Here the cases are ordered so that the LOWEST set bit wins."
+ },
+ {
+  "id": "rv-hdl-sevenseg",
+  "title": "Seven-segment decoder",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 5,
+  "tasks": [
+   "Which segments does a 4 light? A 9? An E?",
+   "Fix the case items.",
+   "Run: all 16 digits are checked."
+  ],
+  "problem": "A hex digit goes to a seven-segment display. Three digits are wrong or missing. Compare each pattern with the picture."
+ },
+ {
+  "id": "rv-hdl-div3",
+  "title": "FSM: divide by 3",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 6,
+  "tasks": [
+   "Draw the three states in a ring: S0 to S1 to S2 to S0.",
+   "Fix the next-state logic.",
+   "Run: y is checked for 30 cycles."
+  ],
+  "problem": "A Moore FSM with three states makes y high one cycle out of three. The state diagram has a wrong arrow."
+ },
+ {
+  "id": "rv-hdl-moore",
+  "title": "FSM: pattern detector (Moore)",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 7,
+  "tasks": [
+   "Follow the arrows from S2.",
+   "Fix S2 on input 1.",
+   "Run: 300 random inputs are compared with a shift-register model."
+  ],
+  "problem": "Detect an input 0 followed by a 1. The Moore output is high in the cycle AFTER the 1 was seen. One transition is wrong: after the pattern, another 1 must not keep y high."
+ },
+ {
+  "id": "rv-hdl-mealy",
+  "title": "FSM: pattern detector (Mealy)",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 8,
+  "tasks": [
+   "Look at the assign y.",
+   "y must be high only when the state says 'last was 0' AND the input is 1.",
+   "Run: y is checked right after each input change."
+  ],
+  "problem": "The same pattern detector as a Mealy machine reacts in the same cycle in which the 1 arrives. This one forgot that a Mealy output depends on the input too."
+ },
+ {
+  "id": "rv-hdl-counter",
+  "title": "Counter with load and enable",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 9,
+  "tasks": [
+   "The order of the else-if chain is the priority.",
+   "Load must be checked before counting.",
+   "Run: 400 random cycles including wrap-around."
+  ],
+  "problem": "A 4-bit counter with reset, parallel load and enable. The if / else order lets counting beat loading."
+ },
+ {
+  "id": "rv-hdl-shiftreg",
+  "title": "Shift register with parallel load",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 10,
+  "tasks": [
+   "For a left shift, drop q[7] and bring sin in at bit 0.",
+   "Fix the shift line.",
+   "Run: load, shift and sout are compared."
+  ],
+  "problem": "A shift register with parallel load, used for serial links and UARTs. Bits are shifted the wrong way for the output taken from bit 7."
+ },
+ {
+  "id": "rv-hdl-ram",
+  "title": "RAM: write enable and read",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 11,
+  "tasks": [
+   "Find the always block that writes the memory.",
+   "Write only when we is high.",
+   "Run: random reads and writes are compared with a model."
+  ],
+  "problem": "A 64-word RAM with a synchronous write and an asynchronous read, the model of a data memory. The write enable is missing, so it writes on every clock edge."
+ },
+ {
+  "id": "rv-hdl-mul",
+  "title": "Signed and unsigned multiplier",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 12,
+  "tasks": [
+   "Where is the signed product built?",
+   "Use $signed(a) * $signed(b).",
+   "Run: corner cases and 3000 random pairs."
+  ],
+  "problem": "Multiplying in Verilog is easy, but signed numbers are not: the operands must be declared or cast as signed. The signed product here treats the bits as unsigned."
+ },
+ {
+  "id": "rv-hdl-w-mux4",
+  "title": "Write it: 4:1 multiplexer",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 13,
+  "tasks": [
+   "Choose assign with ?: or an always @* with case.",
+   "Run: each select value is checked with random data."
+  ],
+  "problem": "Write the RTL from the specification in the comment. The starter compiles but outputs zero."
+ },
+ {
+  "id": "rv-hdl-w-adder",
+  "title": "Write it: ripple-carry adder",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 14,
+  "tasks": [
+   "Declare a carry vector c[8:0] with c[0] = cin.",
+   "Instantiate rv_fa in a generate for loop.",
+   "Run: 1000 additions including carry out."
+  ],
+  "problem": "A full adder module is given. Build an 8-bit adder out of eight of them with a generate loop."
+ },
+ {
+  "id": "rv-hdl-w-decoder",
+  "title": "Write it: 3-to-8 decoder with enable",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 15,
+  "tasks": [
+   "Start from all zeros so no latch is inferred.",
+   "Set the selected bit only when en is high.",
+   "Run: all 16 combinations are checked."
+  ],
+  "problem": "Write a decoder that raises exactly one output for the address, or none when disabled. It is the heart of every register-file write and bus address decoder."
+ },
+ {
+  "id": "rv-hdl-w-cmp",
+  "title": "Write it: signed and unsigned comparator",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 16,
+  "tasks": [
+   "Use ==, < and >.",
+   "For the signed outputs, cast both operands with $signed().",
+   "Run: 2000 random pairs plus the 0x80 versus 0x7F corner."
+  ],
+  "problem": "Write a comparator with both unsigned (eq, lt, gt) and signed (slt, sgt) results, exactly what a RISC-V branch unit needs for blt, bltu, bge and bgeu."
+ },
+ {
+  "id": "rv-hdl-w-regfile",
+  "title": "Write it: register file with zero register",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 17,
+  "tasks": [
+   "Declare reg [15:0] r [0:7] and write on the clock when we is high and wa is not 0.",
+   "Read combinationally; return 0 for address 0.",
+   "Run: random reads and writes are compared with a model."
+  ],
+  "problem": "Write a small register file: two read ports, one write port, and register 0 hard-wired to zero. This is the register file of a RISC-V core, only smaller."
+ },
+ {
+  "id": "rv-hdl-w-rom",
+  "title": "Write it: ROM with an initial block",
+  "group": "HDL building blocks",
+  "gid": "rv-hdl",
+  "n": 18,
+  "tasks": [
+   "Declare a 16 x 8 array.",
+   "Fill it in an initial block with a for loop.",
+   "Read it with an assign."
+  ],
+  "problem": "Write a 16-word ROM that holds 3 + 7 x address. Instruction memories are ROMs filled the same way, from a file or a formula."
  }
 ]
