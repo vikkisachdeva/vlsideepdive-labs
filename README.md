@@ -40,4 +40,4 @@ static checks (11), simulation checks (8), architecture & PPA (7), power-saving 
 - `python3 tools/lp/integrate.py` refreshes the cache-busting hashes after any change.
 
 
-The RISC-V page also has an RTL writing group (`g_hdl.py`, 18 labs: fix and write-it-yourself Verilog blocks) and four more assembly labs (byte swap, function call, sort function, recursive factorial). The home page shows an extra "RTL writing labs" card (`HOME_CARDS` in `labs.js`). The home-page leaderboard was removed and `/leaderboard/` redirects to `/`.
+The RISC-V page also has an RTL writing group (`g_hdl.py`, 18 labs: fix and write-it-yourself Verilog blocks) and four more assembly labs (byte swap, function call, sort function, recursive factorial). Twelve more "Write the RISC-V RTL" labs (`g_rtl.py`: empty module, you write it) are in the same page; there is one RISC-V card on the home page (58 labs). The home-page leaderboard was removed and `/leaderboard/` redirects to `/`.

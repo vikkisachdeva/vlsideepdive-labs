@@ -364,6 +364,162 @@
   "problem": "No hints this time. A single-cycle core runs a program that tests lui, auipc, signed and unsigned branches, jal and jalr, and some of the results are wrong. Three independent bugs are hidden in three different modules. Use the testbench output and the waveform like a real verification engineer."
  },
  {
+  "id": "rv-w-fields",
+  "title": "Write it: instruction field splitter",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 1,
+  "tasks": [
+   "Use the format table: each field is a fixed range of bits.",
+   "Decode the opcode to a format number in an always @* block, with a default.",
+   "Run: a mix of instructions of every format is checked."
+  ],
+  "problem": "Write the module that slices a 32-bit instruction into opcode, rd, funct3, rs1, rs2 and funct7 and names its format (R, I, S, B, U, J)."
+ },
+ {
+  "id": "rv-w-imm",
+  "title": "Write it: immediate generator",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 2,
+  "tasks": [
+   "Pick the bits for each format from the table: B and J are scrambled.",
+   "Sign extend from instr[31].",
+   "Run: random instructions of each type are checked."
+  ],
+  "problem": "Write the immediate generator for the I, S, B, U and J formats, with sign extension."
+ },
+ {
+  "id": "rv-w-alu",
+  "title": "Write it: the ALU",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 3,
+  "tasks": [
+   "Use a case on alucontrol.",
+   "Signed compare needs $signed, arithmetic shift needs >>>.",
+   "Run: random operands for every operation."
+  ],
+  "problem": "Write the ALU with add, sub, and, or, xor, slt, sltu, sll, srl and sra, plus the zero flag."
+ },
+ {
+  "id": "rv-w-regfile",
+  "title": "Write it: the 32-register file",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 4,
+  "tasks": [
+   "Declare reg [31:0] rf [0:31].",
+   "Write on the clock edge when we is high and the address is not 0.",
+   "Read combinationally and return 0 for address 0."
+  ],
+  "problem": "Write the RISC-V register file: 32 registers, two read ports, one write port, x0 is always 0."
+ },
+ {
+  "id": "rv-w-branch",
+  "title": "Write it: branch comparator",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 5,
+  "tasks": [
+   "funct3 selects the condition.",
+   "blt and bge are signed, bltu and bgeu unsigned.",
+   "Run: random operand pairs for every condition."
+  ],
+  "problem": "Write the comparator that decides whether beq, bne, blt, bge, bltu or bgeu is taken, from funct3."
+ },
+ {
+  "id": "rv-w-lsu",
+  "title": "Write it: load / store unit",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 6,
+  "tasks": [
+   "Stores: shift the data to the right byte lane and set the byte enables.",
+   "Loads: pick the byte or half-word from the address low bits.",
+   "Run: every size and alignment is checked."
+  ],
+  "problem": "Write the unit that sits between the core and a word memory: byte enables and data lanes for stores, extraction and sign extension for loads."
+ },
+ {
+  "id": "rv-w-maindec",
+  "title": "Write it: main decoder",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 7,
+  "tasks": [
+   "Make a table: one row per opcode, one column per control signal.",
+   "Use a case on opcode with a default.",
+   "Run: every instruction type is checked."
+  ],
+  "problem": "Write the main control decoder: from the opcode, produce the control signals of the single-cycle processor."
+ },
+ {
+  "id": "rv-w-aludec",
+  "title": "Write it: ALU decoder",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 8,
+  "tasks": [
+   "aluop 0 is add, 1 is sub, 2 means look at the function bits.",
+   "funct7[5] separates add from sub and srl from sra.",
+   "Careful: for I-type instructions that bit is part of the immediate (except for shifts)."
+  ],
+  "problem": "Write the second-level decoder: from aluop, funct3 and funct7 bit 5, choose the ALU operation."
+ },
+ {
+  "id": "rv-w-sc",
+  "title": "Write it: wire up the single-cycle core",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 9,
+  "tasks": [
+   "Draw the datapath first and name every wire.",
+   "PC + 4 or PC + immediate (branch and jal) or the ALU result (jalr).",
+   "Run: a test program executes and its results are compared."
+  ],
+  "problem": "All the blocks exist: decoders, ALU, register file, immediate generator, comparator. Wire them into the single-cycle processor: PC register, next-PC mux, operand muxes and the write-back mux."
+ },
+ {
+  "id": "rv-w-mcfsm",
+  "title": "Write it: multicycle controller FSM",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 10,
+  "tasks": [
+   "Start from the state diagram: fetch, decode, then a path per instruction class.",
+   "Use a state register and next-state logic in separate blocks.",
+   "Run: a test program runs on the multicycle core and results are compared."
+  ],
+  "problem": "Write the controller of the multicycle processor as a finite state machine: fetch, decode, execute, memory, write-back states and their control outputs."
+ },
+ {
+  "id": "rv-w-fwd",
+  "title": "Write it: forwarding unit",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 11,
+  "tasks": [
+   "Compare rs1 and rs2 of the EX stage with rd of MEM and WB.",
+   "MEM has priority over WB (it is the newer value).",
+   "Never forward from x0 and only when that stage writes a register."
+  ],
+  "problem": "Write the forwarding unit of the pipeline: send the result from the MEM or WB stage straight to the ALU inputs instead of waiting for the register file."
+ },
+ {
+  "id": "rv-w-hazctl",
+  "title": "Write it: stall and flush control",
+  "group": "Write the RISC-V RTL",
+  "gid": "rv-rtl",
+  "n": 12,
+  "tasks": [
+   "Load-use: a load in EX whose rd matches rs1 or rs2 in ID.",
+   "Stall holds PC and IF/ID and inserts a bubble in ID/EX.",
+   "A taken branch or jump flushes IF/ID and ID/EX."
+  ],
+  "problem": "Write the hazard controller: stall the front of the pipeline for one cycle on a load-use hazard, and flush the two wrong-path instructions after a taken branch or jump."
+ },
+ {
   "id": "rv-hdl-flopenr",
   "title": "Register with enable and reset",
   "group": "HDL building blocks",

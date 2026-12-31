@@ -16,3 +16,5 @@ https://www.youtube.com/watch?v=fm42-SsctHw | riscv-dv in miniature: random RISC
 https://www.youtube.com/watch?v=8dtqTPIv2do | VeriRISC CPU | SystemVerilog Lab Walkthrough
 [rv-hdl]
 https://www.youtube.com/watch?v=Bw8A6dpyl1U | RISC-V CPU Design & Verification - Complete Course (5.6 Hours): ISA to Pipeline to Ibex RTL
+[rv-rtl]
+https://www.youtube.com/watch?v=Bw8A6dpyl1U | RISC-V CPU Design & Verification - Complete Course (5.6 Hours): ISA to Pipeline to Ibex RTL
