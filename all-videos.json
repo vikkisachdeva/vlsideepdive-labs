@@ -1,6 +1,18 @@
 {
-"updated": "2027-01-01T03:51:49+00:00",
+"updated": "2027-01-01T12:58:52+00:00",
 "videos": [
+{
+"id": "2-KrtofOSRI",
+"title": "DFF, async active-high set | Verilog Lab Walkthrough"
+},
+{
+"id": "bEltyUkUJYo",
+"title": "Project 4: UART with error injection | Verification Lab Walkthrough"
+},
+{
+"id": "E30AJfKMIew",
+"title": "SR latch from NAND gates | Digital Logic Lab Walkthrough"
+},
 {
 "id": "6jdhySB6HCE",
 "title": "Local variables: matching IDs out of order | SVA Lab Walkthrough"
@@ -131,7 +143,7 @@
 },
 {
 "id": "3QJSokUHKtg",
-"title": "SK hynix HBM4E Mass Production: 32GB From 8 Dies, Over 16 Gbps Per Pin | Silicon News Decoded 34"
+"title": "SK hynix Starts HBM4E Mass Production: Why 32GB From 8 Dies Matters | Silicon News Decoded 34"
 },
 {
 "id": "NVvCzFDgaK8",

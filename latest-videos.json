@@ -1,18 +1,21 @@
 {
- "updated": "2027-01-01T03:51:39+00:00",
- "video_count": 1128,
+ "updated": "2027-01-01T12:58:41+00:00",
+ "video_count": 1131,
  "videos": [
   {
-   "id": "6jdhySB6HCE",
-   "title": "Local variables: matching IDs out of order | SVA Lab Walkthrough"
+   "id": "2-KrtofOSRI",
+   "title": "DFF, async active-high set | Verilog Lab Walkthrough",
+   "published": "2027-01-01T10:30:29+00:00"
   },
   {
-   "id": "lzB2uuzKUaQ",
-   "title": "China Telecom Xing4.1-Flash: 285B Open Model Trained on 8,192 Huawei Chips | AI News Decoded 26"
+   "id": "bEltyUkUJYo",
+   "title": "Project 4: UART with error injection | Verification Lab Walkthrough",
+   "published": "2027-01-01T07:30:09+00:00"
   },
   {
-   "id": "Q19yeHvaIEY",
-   "title": "Innosilicon DRAM-on-Logic Chip Claims 32 TB/s, Equal to 16 HBM4 Stacks | Silicon News Decoded 39"
+   "id": "E30AJfKMIew",
+   "title": "SR latch from NAND gates | Digital Logic Lab Walkthrough",
+   "published": "2027-01-01T05:30:19+00:00"
   }
  ]
 }
