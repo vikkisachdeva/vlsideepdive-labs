@@ -1,6 +1,42 @@
 {
-"updated": "2027-01-01T12:58:52+00:00",
+"updated": "2027-01-01T20:55:53+00:00",
 "videos": [
+{
+"id": "S9S7u0QrSSI",
+"title": "BSC Sargantana 4.0: Open RISC-V Core Up to 1.69 GHz, One Step From RVA23 | Silicon News Decoded 41"
+},
+{
+"id": "NpcUeyYdEig",
+"title": "Inside Chips This Week: 19 Billion Switches, CPU Cache, How Flash Remembers | Dec 26–Jan 1, 2027"
+},
+{
+"id": "atCky_pftgw",
+"title": "MIPS: One Engineer, Six Months, a Custom AI Processor With 350x Fewer Cycles | Chip Builders 14"
+},
+{
+"id": "mGZeIL2RntI",
+"title": "How Flash Memory Stores Your Photos Without Power (Trapped Electrons Explained)"
+},
+{
+"id": "0eBwPulGQZw",
+"title": "River AI River-1-Base: 2.66T Open Model Trained on 2,304 Nvidia GPUs for $7.5M | AI News Decoded 27"
+},
+{
+"id": "-2VXGrXQ6xk",
+"title": "System Level Design Full Course: System Thinking for Chip Design (3+ Hours)"
+},
+{
+"id": "Vh8X9DVeK6A",
+"title": "GlobalFoundries FDX Fusion: 7nm-Class Chips With No EUV, From 2028 | Silicon News Decoded 40"
+},
+{
+"id": "zFNLVOcJQPg",
+"title": "Korea Chip Exports +258%, Micron Down 9 Days: The Tech Behind It | Chip Stocks Decoded 12"
+},
+{
+"id": "8_p_2YW0jhE",
+"title": "DFF, async active-high set | VHDL Lab Walkthrough"
+},
 {
 "id": "2-KrtofOSRI",
 "title": "DFF, async active-high set | Verilog Lab Walkthrough"

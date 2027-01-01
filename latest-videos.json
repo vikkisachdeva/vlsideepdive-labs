@@ -1,21 +1,21 @@
 {
- "updated": "2027-01-01T12:58:41+00:00",
- "video_count": 1131,
+ "updated": "2027-01-01T20:55:42+00:00",
+ "video_count": 1146,
  "videos": [
   {
-   "id": "2-KrtofOSRI",
-   "title": "DFF, async active-high set | Verilog Lab Walkthrough",
-   "published": "2027-01-01T10:30:29+00:00"
+   "id": "S9S7u0QrSSI",
+   "title": "BSC Sargantana 4.0: Open RISC-V Core Up to 1.69 GHz, One Step From RVA23 | Silicon News Decoded 41",
+   "published": "2027-01-01T19:00:24+00:00"
   },
   {
-   "id": "bEltyUkUJYo",
-   "title": "Project 4: UART with error injection | Verification Lab Walkthrough",
-   "published": "2027-01-01T07:30:09+00:00"
+   "id": "NpcUeyYdEig",
+   "title": "Inside Chips This Week: 19 Billion Switches, CPU Cache, How Flash Remembers | Dec 26–Jan 1, 2027",
+   "published": "2027-01-01T18:00:39+00:00"
   },
   {
-   "id": "E30AJfKMIew",
-   "title": "SR latch from NAND gates | Digital Logic Lab Walkthrough",
-   "published": "2027-01-01T05:30:19+00:00"
+   "id": "atCky_pftgw",
+   "title": "MIPS: One Engineer, Six Months, a Custom AI Processor With 350x Fewer Cycles | Chip Builders 14",
+   "published": "2027-01-01T18:00:28+00:00"
   }
  ]
 }
