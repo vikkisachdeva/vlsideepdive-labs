@@ -1,21 +1,21 @@
 {
- "updated": "2027-01-02T09:22:22+00:00",
- "video_count": 1151,
+ "updated": "2027-01-02T16:29:13+00:00",
+ "video_count": 1161,
  "videos": [
   {
-   "id": "Og0UlwoV1h4",
-   "title": "SR, JK, D and T flip-flops | Digital Logic Lab Walkthrough",
-   "published": "2027-01-02T07:30:18+00:00"
+   "id": "oyPUMbIfFu8",
+   "title": "How DRAM Works: Why Your Computer's Memory Forgets 16 Times a Second",
+   "published": "2027-01-02T16:00:23+00:00"
   },
   {
-   "id": "XmvgRwhBB1E",
-   "title": "until, eventually and liveness at the end of a test | SVA Lab Walkthrough",
-   "published": "2027-01-02T05:30:28+00:00"
+   "id": "ZzoPbYMIc5U",
+   "title": "Arcee AI Neo-Flash-Base: 426B Open Model Runs 24 Layers 3 Times, on 2,016 GPUs | AI News Decoded 29",
+   "published": "2027-01-02T15:30:21+00:00"
   },
   {
-   "id": "ZcHnzcUaTgY",
-   "title": "Validating constraints | STA Lab Walkthrough",
-   "published": "2027-01-02T03:30:25+00:00"
+   "id": "qBhA7UTZ9Gk",
+   "title": "Peking University Prints 4 nm Features With Electrons in Open Air | Silicon News Decoded 42",
+   "published": "2027-01-02T14:00:00+00:00"
   }
  ]
 }

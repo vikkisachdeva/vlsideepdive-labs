@@ -1,6 +1,30 @@
 {
-"updated": "2027-01-02T09:22:30+00:00",
+"updated": "2027-01-02T16:29:22+00:00",
 "videos": [
+{
+"id": "oyPUMbIfFu8",
+"title": "How DRAM Works: Why Your Computer's Memory Forgets 16 Times a Second"
+},
+{
+"id": "ZzoPbYMIc5U",
+"title": "Arcee AI Neo-Flash-Base: 426B Open Model Runs 24 Layers 3 Times, on 2,016 GPUs | AI News Decoded 29"
+},
+{
+"id": "qBhA7UTZ9Gk",
+"title": "Peking University Prints 4 nm Features With Electrons in Open Air | Silicon News Decoded 42"
+},
+{
+"id": "v2srh51XfNM",
+"title": "DFF, sync active-high reset | VHDL Lab Walkthrough"
+},
+{
+"id": "vk8yAahSS94",
+"title": "Nvidia Ends 2026 at $134.85, CES 2027 Next: The Tech Behind It | Chip Stocks Decoded 13"
+},
+{
+"id": "NyaG-6g-ZxI",
+"title": "DFF, sync active-high reset | Verilog Lab Walkthrough"
+},
 {
 "id": "Og0UlwoV1h4",
 "title": "SR, JK, D and T flip-flops | Digital Logic Lab Walkthrough"
