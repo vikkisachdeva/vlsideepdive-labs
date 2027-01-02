@@ -1,6 +1,18 @@
 {
-"updated": "2027-01-02T02:03:17+00:00",
+"updated": "2027-01-02T09:22:30+00:00",
 "videos": [
+{
+"id": "Og0UlwoV1h4",
+"title": "SR, JK, D and T flip-flops | Digital Logic Lab Walkthrough"
+},
+{
+"id": "XmvgRwhBB1E",
+"title": "until, eventually and liveness at the end of a test | SVA Lab Walkthrough"
+},
+{
+"id": "ZcHnzcUaTgY",
+"title": "Validating constraints | STA Lab Walkthrough"
+},
 {
 "id": "FK3zT-jpkWw",
 "title": "LastKV Cuts AI Cache Memory 10x: UW-Madison and Adobe Method, Explained | AI News Decoded 28"

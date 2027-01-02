@@ -1,21 +1,21 @@
 {
- "updated": "2027-01-02T02:03:08+00:00",
- "video_count": 1148,
+ "updated": "2027-01-02T09:22:22+00:00",
+ "video_count": 1151,
  "videos": [
   {
-   "id": "FK3zT-jpkWw",
-   "title": "LastKV Cuts AI Cache Memory 10x: UW-Madison and Adobe Method, Explained | AI News Decoded 28",
-   "published": "2027-01-01T22:00:17+00:00"
+   "id": "Og0UlwoV1h4",
+   "title": "SR, JK, D and T flip-flops | Digital Logic Lab Walkthrough",
+   "published": "2027-01-02T07:30:18+00:00"
   },
   {
-   "id": "S9S7u0QrSSI",
-   "title": "BSC Sargantana 4.0: Open RISC-V Core Up to 1.69 GHz, One Step From RVA23 | Silicon News Decoded 41",
-   "published": "2027-01-01T19:00:24+00:00"
+   "id": "XmvgRwhBB1E",
+   "title": "until, eventually and liveness at the end of a test | SVA Lab Walkthrough",
+   "published": "2027-01-02T05:30:28+00:00"
   },
   {
-   "id": "NpcUeyYdEig",
-   "title": "Inside Chips This Week: 19 Billion Switches, CPU Cache, How Flash Remembers | Dec 26–Jan 1, 2027",
-   "published": "2027-01-01T18:00:39+00:00"
+   "id": "ZcHnzcUaTgY",
+   "title": "Validating constraints | STA Lab Walkthrough",
+   "published": "2027-01-02T03:30:25+00:00"
   }
  ]
 }
